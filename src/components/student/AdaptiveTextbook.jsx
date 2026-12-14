@@ -19,7 +19,8 @@ import {
 
 import { 
   parseMarkdownElements, 
-  convertMarkdownBold, 
+  parseBoldSegments, 
+  stripMarkdownBold, 
   getEnhancementButtons 
 } from '../../utils/markdownParsing';
 
@@ -409,10 +410,7 @@ const AdaptiveTextbook = ({ content, onContentSave, subject = 'science', userMBT
           </div>
         );
 
-      case 'paragraph':
-        // ✅ FIXED: Proper thinking messages and animations with correct header context
-        const htmlContent = convertMarkdownBold(element.content);
-        
+      case 'paragraph': {
         // Show thinking message while enhancing
         if (isEnhancing[currentHeader]) {
           return (
@@ -422,12 +420,12 @@ const AdaptiveTextbook = ({ content, onContentSave, subject = 'science', userMBT
           );
         }
         
-        // ✨ NEW: Show typewriter effect for enhanced content
+        // Show typewriter effect for enhanced content (plain text to avoid raw HTML tags)
         if (typewriterSections[currentHeader] && !completedTypewriters[currentHeader]) {
           return (
             <p key={elementKey} className={`${styles.paragraph} ${styles.typewriterParagraph}`}>
               <TypewriterText 
-                text={htmlContent}
+                text={stripMarkdownBold(element.content)}
                 speed={25}
                 onComplete={() => handleTypewriterComplete(currentHeader)}
                 className={styles.typewriterContent}
@@ -436,16 +434,25 @@ const AdaptiveTextbook = ({ content, onContentSave, subject = 'science', userMBT
           );
         }
         
-        // Regular paragraph rendering
+        // Regular paragraph rendering using safe React nodes
+        const segments = parseBoldSegments(element.content);
         return (
           <p
             key={elementKey}
             className={`${styles.paragraph} ${
               currentHeader === recentlyEnhancedHeader ? styles.enhancedReveal : ''
             }`}
-            dangerouslySetInnerHTML={{ __html: htmlContent }}
-          />
+          >
+            {segments.map((seg, segIdx) =>
+              seg.bold ? (
+                <strong key={segIdx}>{seg.text}</strong>
+              ) : (
+                <React.Fragment key={segIdx}>{seg.text}</React.Fragment>
+              )
+            )}
+          </p>
         );
+      }
 
       default:
         return null;

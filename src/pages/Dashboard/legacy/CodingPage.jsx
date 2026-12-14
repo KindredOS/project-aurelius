@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { HfInference } from "@huggingface/inference";
 
-const client = new HfInference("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");
+const client = new HfInference(import.meta.env.VITE_HF_TOKEN || "");
 
 const CodingPage = () => {
     const [selectedTopic, setSelectedTopic] = useState('overview');
@@ -26,7 +26,7 @@ const CodingPage = () => {
                 // Placeholder for Python code execution logic
                 result = "Python code executed successfully.";
             } else if (language === 'javascript') {
-                result = new Function(codeInput)();
+                result = "Client-side JavaScript execution is disabled for security.";
             } else if (language === 'cplusplus') {
                 // Placeholder for C++ code execution logic
                 result = "C++ code executed successfully.";

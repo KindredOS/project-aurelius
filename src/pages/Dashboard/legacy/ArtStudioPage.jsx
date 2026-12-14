@@ -83,7 +83,7 @@ const ArtStudioPage = () => {
                 "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-3.5-large",
                 {
                     headers: {
-                        Authorization: "Bearer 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", // Replace with a real API key
+                        Authorization: `Bearer ${import.meta.env.VITE_HF_TOKEN || ""}`,
                         "Content-Type": "application/json",
                     },
                     method: "POST",

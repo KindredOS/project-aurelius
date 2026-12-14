@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { HfInference } from '@huggingface/inference'; // Import Hugging Face inference library
 
-const client = new HfInference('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'); // Replace with your API key
+const client = new HfInference(import.meta.env.VITE_HF_TOKEN || '');
 
 const StoryBookPage = () => {
     const navigate = useNavigate(); // Use React Router's useNavigate hook

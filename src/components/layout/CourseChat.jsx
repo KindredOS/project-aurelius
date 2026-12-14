@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { HfInference } from "@huggingface/inference";
 
-const client = new HfInference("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");
+const client = new HfInference(import.meta.env.VITE_HF_TOKEN || "");
 
 function CourseChat({ chatVisible, toggleChat }) {
   const [userMessage, setUserMessage] = useState("");

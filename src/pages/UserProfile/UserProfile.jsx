@@ -8,9 +8,10 @@ import { fetchUserMBTI } from '../../api/ApiMaster';
 import SubscribeModal from '../../components/SubscribeModal';
 import identityTypes from './IdentityTypes.json';
 import SubscriptionCard from '../../components/SubscriptionCard';
+import kindredLogo from '../../assets/images/kindred-logo.png';
 
-// Optional: local avatar placeholder to avoid external DNS failures
-const DEFAULT_AVATAR = '/assets/avatar-placeholder.png';
+// Local avatar fallback to avoid missing asset error loops
+const DEFAULT_AVATAR = kindredLogo;
 
 const UserProfile = ({ user, setUser }) => {
   const [subscription, setSubscription] = useState({ plan: 'Basic', status: 'Free Plan' });
@@ -121,7 +122,10 @@ const UserProfile = ({ user, setUser }) => {
               src={user.avatar || DEFAULT_AVATAR}
               alt="User Avatar"
               style={{ width: '100%', height: '100%' }}
-              onError={(e) => { e.currentTarget.src = DEFAULT_AVATAR; }}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = DEFAULT_AVATAR;
+              }}
             />
           </div>
           <button

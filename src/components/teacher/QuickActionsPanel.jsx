@@ -1,18 +1,18 @@
 import React from 'react';
 import styles from './QuickActionsPanel.module.css';
-import { FaFlag, FaCommentDots, FaDownload } from 'react-icons/fa';
+import { Flag, MessageSquare, Download } from 'lucide-react';
 
 function QuickActionsPanel() {
   return (
     <div className={styles.footerMenu}>
       <button className={styles.iconButton} title="View Flagged Students">
-        <FaFlag />
+        <Flag size={16} />
       </button>
       <button className={styles.iconButton} title="Send Feedback">
-        <FaCommentDots />
+        <MessageSquare size={16} />
       </button>
       <button className={styles.iconButton} title="Export Reports">
-        <FaDownload />
+        <Download size={16} />
       </button>
     </div>
   );

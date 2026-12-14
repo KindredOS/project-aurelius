@@ -4,13 +4,64 @@ import { containsInteractiveElement } from './specialElements.js';
 import { removeSpecialElements } from './specialElements.js';
 
 /**
- * Converts markdown bold syntax to HTML
+ * Escapes HTML special characters to prevent raw HTML injection
+ * @param {string} text - Raw input text
+ * @returns {string} - HTML-escaped text
+ */
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+/**
+ * Splits text into plain and bold segments for safe React rendering
  * @param {string} text - Text with markdown bold syntax
- * @returns {string} - Text with HTML bold tags
+ * @returns {Array<{text: string, bold: boolean}>}
+ */
+export function parseBoldSegments(text) {
+  if (!text) return [];
+  const segments = [];
+  const regex = /\*\*(.*?)\*\*/g;
+  let lastIndex = 0;
+  let match;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ text: text.slice(lastIndex, match.index), bold: false });
+    }
+    segments.push({ text: match[1], bold: true });
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    segments.push({ text: text.slice(lastIndex), bold: false });
+  }
+
+  return segments;
+}
+
+/**
+ * Strips markdown bold markers for plain-text streaming displays
+ * @param {string} text - Text with markdown bold syntax
+ * @returns {string}
+ */
+export function stripMarkdownBold(text) {
+  if (!text) return '';
+  return text.replace(/\*\*(.*?)\*\*/g, '$1');
+}
+
+/**
+ * Converts markdown bold syntax to escaped HTML
+ * @param {string} text - Text with markdown bold syntax
+ * @returns {string} - Escaped text with HTML bold tags
  */
 export function convertMarkdownBold(text) {
   if (!text) return '';
-  return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
 }
 
 /**

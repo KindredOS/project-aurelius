@@ -4,8 +4,9 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import AppRoutes from './routes';
 
 function App() {
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
   return (
-    <GoogleOAuthProvider clientId="767450657361-c1arvbqpisqt92qpcf4596gkc6rsqbij.apps.googleusercontent.com">
+    <GoogleOAuthProvider clientId={googleClientId}>
       <HashRouter>
         <AppRoutes />
       </HashRouter>

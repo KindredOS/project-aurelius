@@ -79,6 +79,13 @@ const GlobalNavigation = ({ user: propUser }) => {
     localStorage.removeItem('userRole');
     localStorage.removeItem('userEmail');
     localStorage.removeItem('accessRole');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userAvatar');
+    localStorage.removeItem('userImageUrl');
+    localStorage.removeItem('isPremium');
+    localStorage.removeItem('isPremiumCached');
+    localStorage.removeItem('selectedClass');
+    localStorage.removeItem('selectedClassObj');
     setShowLogoutConfirm(false);
     setTimeout(() => navigate('/'), 100);
   };

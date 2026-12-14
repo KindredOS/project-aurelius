@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { HfInference } from "@huggingface/inference"; // Hugging Face API
 
-const client = new HfInference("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");
+const client = new HfInference(import.meta.env.VITE_HF_TOKEN || "");
 
 const FoodPrepPage = () => {
     const [query, setQuery] = useState('');

@@ -3,7 +3,63 @@ import React, { useState } from 'react';
 import styles from './calculatorMath.module.css';
 import { HfInference } from '@huggingface/inference';
 
-const client = new HfInference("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");
+const client = new HfInference(import.meta.env.VITE_HF_TOKEN || "");
+
+// Safe recursive-descent arithmetic evaluator (+, -, *, /, parentheses, unary minus)
+function safeEvaluateMath(expr) {
+    const tokens = String(expr || '').replace(/\s+/g, '').match(/(\d+\.?\d*|\.\d+|[+\-*/()])/g);
+    if (!tokens || tokens.join('') !== String(expr || '').replace(/\s+/g, '')) {
+        throw new Error('Invalid expression');
+    }
+    let pos = 0;
+
+    function parseExpr() {
+        let left = parseTerm();
+        while (tokens[pos] === '+' || tokens[pos] === '-') {
+            const op = tokens[pos++];
+            const right = parseTerm();
+            left = op === '+' ? left + right : left - right;
+        }
+        return left;
+    }
+
+    function parseTerm() {
+        let left = parseFactor();
+        while (tokens[pos] === '*' || tokens[pos] === '/') {
+            const op = tokens[pos++];
+            const right = parseFactor();
+            if (op === '/' && right === 0) throw new Error('Division by zero');
+            left = op === '*' ? left * right : left / right;
+        }
+        return left;
+    }
+
+    function parseFactor() {
+        if (tokens[pos] === '-') {
+            pos++;
+            return -parseFactor();
+        }
+        if (tokens[pos] === '+') {
+            pos++;
+            return parseFactor();
+        }
+        if (tokens[pos] === '(') {
+            pos++;
+            const val = parseExpr();
+            if (tokens[pos++] !== ')') throw new Error('Mismatched parentheses');
+            return val;
+        }
+        const num = Number(tokens[pos++]);
+        if (!Number.isFinite(num)) throw new Error('Invalid number');
+        return num;
+    }
+
+    const result = parseExpr();
+    if (pos !== tokens.length || !Number.isFinite(result)) {
+        throw new Error('Invalid expression');
+    }
+    return result;
+}
 
 const CalculatorMath = () => {
     // State for managing user input and results
@@ -21,7 +77,7 @@ const CalculatorMath = () => {
     // Function to handle evaluation
     const evaluateResult = () => {
         try {
-            const evaluatedResult = eval(input); // Evaluate the input string
+            const evaluatedResult = safeEvaluateMath(input);
             setResult(evaluatedResult);
         } catch (error) {
             setResult("Error");

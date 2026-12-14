@@ -3,12 +3,14 @@
 //Version Update: Integrated premiumHelper for automated trial subscription setup during onboarding
 
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronRight, Brain, BarChart3, Trophy, Mail, User, UserCheck, Lock, Key } from 'lucide-react';
 import { redirectToStripeCheckout } from '../../utils/stripeHelper'; 
 import { createTrialUser, createMultipleTrialUsers } from '../../utils/premiumHelper';
 import styles from './Onboarding.module.css';
 
 function Onboarding() {
+  const navigate = useNavigate();
   const [step, setStep] = useState('signup');
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
@@ -103,7 +105,7 @@ function Onboarding() {
 
   const handleSkipSubscribe = () => {
     alert('You can subscribe anytime from your dashboard.');
-    window.location.href = '/dashboard';
+    navigate('/');
   };
 
   const getStepNumber = () => {
