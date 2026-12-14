@@ -59,8 +59,9 @@
 - [ ] Install `tailwindcss` and `@tailwindcss/vite` via `pnpm`.
 - [ ] Rename `vite.config.js` -> `vite.config.ts` and register `tailwindcss()` plugin.
 - [ ] Update `src/styles/global.css` with `@import "tailwindcss";`, `@theme` tokens matching `stylesBranding.js`, and `@layer base` around legacy resets.
+- [ ] Create `src/styles/subject-themes.css` defining `[data-subject="..."]` theme variable palettes for all 6 subjects (`science`, `technology`, `engineering`, `arts`, `math`, `lifestyle`) to preserve every dashboard's exact gradients, active states, shadows, progress fills, and accents.
 - [ ] Build Tailwind UI primitives in `src/components/ui/` (`Button.tsx`, `Card.tsx`, `Modal.tsx`, `Badge.tsx`, `Input.tsx`).
-- [ ] Collapse the 6 `*Dash.jsx` + `*Dash.module.css` files into one Tailwind-styled `<SubjectDashboard />`.
+- [ ] Collapse the 6 `*Dash.jsx` + `*Dash.module.css` files into one Tailwind-styled `<SubjectDashboard />` using `data-subject={subject}` and visually verify theme parity on all 6 dashboards before deleting `*Dash.module.css`.
 - [ ] Migrate remaining components off `*.module.css` and inline `style={{...}}` (318 occurrences) module-by-module.
 - [ ] Delete retired `*.module.css` files and `src/utils/stylesBranding.js` once `@theme` replaces them.
 

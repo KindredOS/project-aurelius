@@ -48,6 +48,7 @@ flowchart LR
   - Install `tailwindcss` and `@tailwindcss/vite` via `pnpm`.
   - Register `tailwindcss()` in `vite.config.ts` (rename from `vite.config.js`).
   - Configure `@import "tailwindcss";` and `@theme` brand tokens in `src/styles/global.css`, wrapping legacy element resets in `@layer base`.
+  - Create `src/styles/subject-themes.css` defining `[data-subject="..."]` CSS custom properties so all 6 bespoke dashboard color themes (gradients, active states, shadows, progress bars, badges) are preserved verbatim.
 - **Lucide Icon Registry:**
   - Create `src/components/ui/Icon.tsx` (`<AppIcon />` + `ICON_REGISTRY`) with standardized size/stroke props.
 - **Linting & Testing:**
@@ -69,6 +70,7 @@ flowchart LR
   - Replace scattered `localStorage` reads across `routes.jsx`, `GlobalNavigation`, `Login`, and dashboards with a reactive `useAuth()` hook.
 - **Unified Subject Dashboard (`src/pages/Dashboard/SubjectDashboard.tsx`):**
   - Replace the 6 duplicated `*Dash.jsx` and `*Dash.module.css` files with one Tailwind-styled, typed `<SubjectDashboard subject={subject} />` driven by `src/config/subjects.ts` (`SUBJECT_CONFIG`) and `useSubjectDashboard.ts`.
+  - Set `data-subject={subject}` on the dashboard root so each subject keeps 100% of its differentiated gradients, active buttons, shadows, progress fills, and accents (visually verify parity against all 6 current dashboards before retiring `*Dash.module.css`).
 - **Code Splitting:**
   - Convert dashboard and heavy feature routes in `src/routes.tsx` to `React.lazy` + `<Suspense>` so the main JS chunk drops under Vite's 500 kB warning threshold.
 

@@ -132,7 +132,8 @@ Edu_AiA/
     ├── utils/                    # markdownParsing, quizScoring, pbkdf2, stripe
     ├── hooks/                    # useSubjectDashboard.ts, useEngagementTracker.ts
     ├── styles/
-    │   └── global.css            # @import "tailwindcss"; + @theme tokens + @layer base
+    │   ├── global.css            # @import "tailwindcss"; + @theme tokens + @layer base
+    │   └── subject-themes.css    # [data-subject="..."] bespoke dashboard palettes
     ├── components/
     │   ├── ui/                   # Icon.tsx (<AppIcon />), Button, Card, Modal, Badge
     │   ├── layout/               # Layout.tsx, GlobalNavigation.tsx
@@ -189,6 +190,29 @@ Edu_AiA/
    - Existing `*.module.css` files continue to work untouched while components migrate one-by-one.
    - Wrap the legacy `* { margin: 0; padding: 0; box-sizing: border-box; }` rules in `src/styles/global.css` inside `@layer base` (or rely on Tailwind Preflight) so unlayered resets never override Tailwind `p-*` / `m-*` utilities.
    - Eliminate the 318 inline `style={{...}}` attributes in favor of Tailwind utility classes and CSS data/theme classes.
+
+4. **Per-Subject Dashboard Theme Preservation (`data-subject`):**
+   - Unifying the 6 `*Dash.jsx` files into `<SubjectDashboard subject={subject} />` shares layout and state logic **without flattening their distinct visual identities**.
+   - The root container sets `data-subject={subject}` and reads semantic CSS variables from `src/styles/subject-themes.css` (`--dash-bg`, `--dash-mode-active`, `--dash-mode-shadow`, `--dash-topic-active`, `--dash-topic-shadow`, `--dash-progress-fill`, `--dash-accent`, `--dash-badge-bg`, `--dash-badge-text`, `--dash-badge-border`), consumed by Tailwind utilities (e.g., `bg-[image:var(--dash-bg)]`).
+   - Exact palettes preserved from the existing `*Dash.module.css` files:
+     - **Science** (`data-subject="science"`): Page bg `linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)`, active `#3b82f6`, shadow `rgba(59, 130, 246, 0.3)`, accent `#4facfe`.
+     - **Technology** (`data-subject="technology"`): Page bg & active `linear-gradient(135deg, #667eea 0%, #764ba2 100%)`, shadow `rgba(102, 126, 234, 0.3)`, accent `#667eea`.
+     - **Engineering** (`data-subject="engineering"`): Page bg & active `linear-gradient(135deg, #f59e0b 0%, #d97706 100%)`, shadow `rgba(245, 158, 11, 0.3)`, accent `#f59e0b`.
+     - **Arts** (`data-subject="arts"`): Rose-gold page bg `linear-gradient(135deg, #f7cac9 0%, #deb7b7 100%)`, active mode `linear-gradient(135deg, #b2598a 25%, #f43f5e 100%)`, active topic `linear-gradient(135deg, #fdf2f8 0%, #ec4899 100%)`, progress `linear-gradient(90deg, #f59e0b 0%, #10b981 100%)`, shadows `rgba(244, 63, 94, 0.3)` / `rgba(236, 72, 153, 0.3)`.
+     - **Math** (`data-subject="math"`): Crimson page bg `linear-gradient(135deg, #f44336 0%, #e53935 100%)`, active mode `linear-gradient(135deg, #d44e4e 50%, #dc2626 100%)`, active topic `linear-gradient(135deg, #fef2f2 0%, #ef4444 100%)`, progress `linear-gradient(90deg, #dc2626 0%, #b91c1c 100%)`, shadows `rgba(220, 38, 38, 0.3)` / `rgba(239, 68, 68, 0.3)`.
+     - **Lifestyle** (`data-subject="lifestyle"`): Mint/emerald page bg `linear-gradient(135deg, #34d399 0%, #10b981 100%)`, active mode `linear-gradient(135deg, #10b981 0%, #059669 100%)`, active topic `linear-gradient(135deg, #10b981 0%, #34d399 100%)`, progress `linear-gradient(90deg, #10b981 0%, #34d399 100%)`, badge `linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)` with `#047857` text and `#bbf7d0` border.
+
+   ```css
+   /* Example: src/styles/subject-themes.css */
+   [data-subject="arts"] {
+     --dash-bg: linear-gradient(135deg, #f7cac9 0%, #deb7b7 100%);
+     --dash-mode-active: linear-gradient(135deg, #b2598a 25%, #f43f5e 100%);
+     --dash-topic-active: linear-gradient(135deg, #fdf2f8 0%, #ec4899 100%);
+     --dash-progress-fill: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);
+     --dash-mode-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+     --dash-topic-shadow: 0 8px 25px rgba(236, 72, 153, 0.3);
+   }
+   ```
 
 ### C. Lucide Icons (`lucide-react`) Standardization
 - **Single Icon Wrapper (`src/components/ui/Icon.tsx`):**
