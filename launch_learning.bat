@@ -7,7 +7,7 @@ echo =====================================================
 
 :: --- FRONTEND ---
 cd "C:\Users\sheph\Desktop\Kindred OS\Kindi Dev\Edu_AiA"
-start "" /min cmd /c "npm run dev"
+start "" /min cmd /c "pnpm dev"
 
 :: --- WAIT ---
 timeout /t 5 /nobreak >nul

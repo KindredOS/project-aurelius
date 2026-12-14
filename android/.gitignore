@@ -17,7 +17,7 @@ bin/
 gen/
 out/
 #  Uncomment the following line in case you need and you don't have the release build type files in your app
-# release/
+release/
 
 # Gradle files
 .gradle/
@@ -40,7 +40,7 @@ captures/
 
 # IntelliJ
 *.iml
-.idea/workspace.xml
+.idea/
 .idea/tasks.xml
 .idea/gradle.xml
 .idea/assetWizardSettings.xml
