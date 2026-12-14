@@ -1,0 +1,313 @@
+{
+  "id": "module6",
+  "title": "Computation, Algorithms, and Calculus Foundations",
+  "metadata": {
+    "subject": "mathematics",
+    "totalQuestions": 25,
+    "difficultyDistribution": {
+      "easy": 8,
+      "medium": 12,
+      "hard": 5
+    },
+    "contentBlocks": ["algorithmic-thinking", "discrete-structures", "combinatorics-probability", "limits-continuity", "derivatives", "integrals", "graphical-interpretation", "applied-calculus"]
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "short-answer",
+      "difficulty": "easy",
+      "contentBlock": "algorithmic-thinking",
+      "question": "What is an algorithm?",
+      "correctAnswer": "An algorithm is a step-by-step procedure or set of instructions for solving a problem or completing a task. It's a precise sequence of operations that produces a result.",
+      "explanation": "Algorithms are fundamental to computer science, mathematics, and problem-solving - they provide systematic approaches to tasks."
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "algorithmic-thinking",
+      "question": "Which is an example of algorithmic thinking?",
+      "options": [
+        "Breaking a complex problem into smaller, manageable steps",
+        "Guessing randomly until you find an answer",
+        "Memorizing formulas without understanding",
+        "Avoiding systematic approaches"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Algorithmic thinking involves decomposition, pattern recognition, and creating systematic solutions to problems."
+    },
+    {
+      "id": 3,
+      "type": "short-answer",
+      "difficulty": "medium",
+      "contentBlock": "algorithmic-thinking",
+      "question": "What is a flowchart and why is it useful?",
+      "correctAnswer": "A flowchart is a visual diagram that represents the steps and decisions in an algorithm or process using shapes and arrows. It's useful for planning logic, identifying problems, and communicating procedures clearly.",
+      "explanation": "Flowcharts make complex logical processes visible and easier to understand, debug, and improve."
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "algorithmic-thinking",
+      "question": "What does iteration mean in algorithmic thinking?",
+      "options": [
+        "Repeating a process or set of steps multiple times",
+        "Making a single decision",
+        "Ending a program",
+        "Starting from scratch"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Iteration (loops) allows algorithms to repeat operations efficiently, essential for processing data and solving repetitive tasks."
+    },
+    {
+      "id": 5,
+      "type": "short-answer",
+      "difficulty": "easy",
+      "contentBlock": "discrete-structures",
+      "question": "What are discrete structures in mathematics?",
+      "correctAnswer": "Discrete structures are mathematical objects with distinct, separate values rather than continuous ranges. Examples include integers, graphs, trees, sets, and logic statements - countable rather than measurable.",
+      "explanation": "Discrete mathematics underpins computer science, dealing with countable, distinct objects and relationships."
+    },
+    {
+      "id": 6,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "discrete-structures",
+      "question": "What is a graph in discrete mathematics?",
+      "options": [
+        "A structure of nodes (vertices) connected by edges showing relationships",
+        "Only a coordinate plane",
+        "A bar chart",
+        "A continuous function"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Graphs model networks, relationships, and connections - used in social networks, routing, and optimization problems."
+    },
+    {
+      "id": 7,
+      "type": "short-answer",
+      "difficulty": "hard",
+      "contentBlock": "discrete-structures",
+      "question": "How are decision trees used in problem-solving?",
+      "correctAnswer": "Decision trees map out all possible outcomes and choices in a branching structure, helping visualize options, calculate probabilities, and make optimal decisions by evaluating each path's consequences.",
+      "explanation": "Decision trees are powerful tools in AI, game theory, and strategic planning for analyzing sequential decisions."
+    },
+    {
+      "id": 8,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "combinatorics-probability",
+      "question": "What does combinatorics study?",
+      "options": [
+        "Counting, arranging, and combining objects in different ways",
+        "Only probability calculations",
+        "Continuous functions",
+        "Geometric shapes"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Combinatorics answers questions about how many ways things can be arranged, selected, or combined."
+    },
+    {
+      "id": 9,
+      "type": "short-answer",
+      "difficulty": "medium",
+      "contentBlock": "combinatorics-probability",
+      "question": "What is the difference between permutations and combinations?",
+      "correctAnswer": "Permutations count arrangements where order matters (like race winners: 1st, 2nd, 3rd). Combinations count selections where order doesn't matter (like choosing team members). Permutations: nPr = n!/(n-r)!; Combinations: nCr = n!/(r!(n-r)!).",
+      "explanation": "Understanding when order matters is crucial for counting correctly in probability and decision problems."
+    },
+    {
+      "id": 10,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "combinatorics-probability",
+      "question": "If you roll two dice, what is the probability of getting a sum of 7?",
+      "options": [
+        "6/36 or 1/6",
+        "1/12",
+        "7/36",
+        "1/2"
+      ],
+      "correctAnswer": 0,
+      "explanation": "There are 6 ways to get 7 (1+6, 2+5, 3+4, 4+3, 5+2, 6+1) out of 36 total outcomes, giving 6/36 = 1/6."
+    },
+    {
+      "id": 11,
+      "type": "short-answer",
+      "difficulty": "hard",
+      "contentBlock": "combinatorics-probability",
+      "question": "What is conditional probability?",
+      "correctAnswer": "Conditional probability is the probability of an event occurring given that another event has already occurred. Written as P(A|B), it represents the probability of A given B. Formula: P(A|B) = P(A and B)/P(B).",
+      "explanation": "Conditional probability is essential for understanding dependent events and updating beliefs with new information."
+    },
+    {
+      "id": 12,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "limits-continuity",
+      "question": "What does a limit describe in calculus?",
+      "options": [
+        "The value a function approaches as the input gets closer to a certain point",
+        "The maximum value of a function",
+        "The starting point only",
+        "The average value"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Limits capture the behavior of functions near specific points, fundamental to understanding continuity and derivatives."
+    },
+    {
+      "id": 13,
+      "type": "short-answer",
+      "difficulty": "medium",
+      "contentBlock": "limits-continuity",
+      "question": "What does it mean for a function to be continuous at a point?",
+      "correctAnswer": "A function is continuous at a point if there are no breaks, jumps, or holes at that point. Formally, the limit as x approaches the point equals the function's value at that point. You can draw it without lifting your pencil.",
+      "explanation": "Continuity means smooth, uninterrupted behavior - essential for many calculus theorems and real-world modeling."
+    },
+    {
+      "id": 14,
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "contentBlock": "limits-continuity",
+      "question": "What happens when a limit does not exist?",
+      "options": [
+        "The function approaches different values from left and right, or oscillates, or goes to infinity",
+        "The function is always continuous",
+        "The function equals zero",
+        "Nothing special happens"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Limits fail to exist when left and right approaches differ, when oscillation prevents settling, or at certain infinite behaviors."
+    },
+    {
+      "id": 15,
+      "type": "short-answer",
+      "difficulty": "easy",
+      "contentBlock": "derivatives",
+      "question": "What does a derivative measure?",
+      "correctAnswer": "A derivative measures the instantaneous rate of change of a function at a point - how fast the output is changing relative to the input at that exact moment. It's the slope of the tangent line to the curve.",
+      "explanation": "Derivatives are fundamental to calculus, describing velocity, acceleration, growth rates, and optimization."
+    },
+    {
+      "id": 16,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "derivatives",
+      "question": "If position is given by s(t), what does s'(t) represent?",
+      "options": [
+        "Velocity - the rate of change of position",
+        "Acceleration",
+        "Distance traveled",
+        "Time elapsed"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The derivative of position with respect to time is velocity, showing how fast and in what direction you're moving."
+    },
+    {
+      "id": 17,
+      "type": "short-answer",
+      "difficulty": "hard",
+      "contentBlock": "derivatives",
+      "question": "What is the power rule for derivatives?",
+      "correctAnswer": "The power rule states that if f(x) = x^n, then f'(x) = nx^(n-1). Multiply by the exponent and reduce the exponent by one. For example, if f(x) = x³, then f'(x) = 3x².",
+      "explanation": "The power rule is the most basic and frequently used differentiation rule, making derivative calculations efficient."
+    },
+    {
+      "id": 18,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "derivatives",
+      "question": "Where is a function's derivative equal to zero?",
+      "options": [
+        "At local maximum and minimum points (where the tangent line is horizontal)",
+        "Everywhere on the graph",
+        "Only at the y-intercept",
+        "Never"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Critical points where f'(x) = 0 indicate potential maxima, minima, or inflection points - key for optimization."
+    },
+    {
+      "id": 19,
+      "type": "short-answer",
+      "difficulty": "easy",
+      "contentBlock": "integrals",
+      "question": "What does an integral represent?",
+      "correctAnswer": "An integral represents accumulation or total change. Geometrically, it's the area under a curve. It's the reverse of differentiation, answering questions about total distance, accumulated quantity, or total change.",
+      "explanation": "Integration is fundamental for calculating totals, areas, volumes, and accumulated quantities from rates of change."
+    },
+    {
+      "id": 20,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "integrals",
+      "question": "If velocity is v(t), what does the integral of v(t) represent?",
+      "options": [
+        "Total distance or displacement traveled",
+        "Acceleration",
+        "Speed",
+        "Time"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Integrating velocity over time gives total distance traveled - accumulating all the small changes in position."
+    },
+    {
+      "id": 21,
+      "type": "short-answer",
+      "difficulty": "hard",
+      "contentBlock": "integrals",
+      "question": "What is the Fundamental Theorem of Calculus?",
+      "correctAnswer": "The Fundamental Theorem connects differentiation and integration, showing they are inverse operations. It states that the integral of a derivative gives back the original function (plus a constant), and that definite integrals can be evaluated using antiderivatives.",
+      "explanation": "This theorem unifies the two main branches of calculus and provides practical methods for computing integrals."
+    },
+    {
+      "id": 22,
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "graphical-interpretation",
+      "question": "What does the slope of a tangent line to a curve represent?",
+      "options": [
+        "The derivative or instantaneous rate of change at that point",
+        "The average value of the function",
+        "The total area under the curve",
+        "The function's maximum value"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Tangent line slope equals the derivative, showing how steeply the function is increasing or decreasing at that instant."
+    },
+    {
+      "id": 23,
+      "type": "short-answer",
+      "difficulty": "medium",
+      "contentBlock": "graphical-interpretation",
+      "question": "How can you tell from a graph where a function is increasing or decreasing?",
+      "correctAnswer": "A function is increasing where the graph rises from left to right (positive slope/derivative) and decreasing where it falls from left to right (negative slope/derivative). Look at the direction the curve moves as x increases.",
+      "explanation": "Visual analysis of graphs provides intuitive understanding of function behavior and rates of change."
+    },
+    {
+      "id": 24,
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "applied-calculus",
+      "question": "How is calculus used in real-world applications?",
+      "options": [
+        "Optimizing designs, modeling growth, physics motion, economics, and engineering",
+        "Only in theoretical mathematics",
+        "Just for drawing graphs",
+        "It has no practical uses"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Calculus is essential for understanding change and optimization across science, engineering, economics, and technology."
+    },
+    {
+      "id": 25,
+      "type": "true-false",
+      "difficulty": "easy",
+      "contentBlock": "applied-calculus",
+      "question": "Calculus helps us understand and model how things change over time in the real world.",
+      "correctAnswer": true,
+      "explanation": "Calculus provides the mathematical language for describing dynamic systems, rates of change, and accumulation - essential for modern science and engineering."
+    }
+  ]
+}
