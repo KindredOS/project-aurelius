@@ -1,0 +1,110 @@
+# Honey-Do Checklist — EDU OS (`Edu_AiA`)
+
+> **Workspace Note:** `Edu_AiA` lives inside the `kindi-dev` `pnpm` workspace (`../pnpm-workspace.yaml`, `../pnpm-lock.yaml`). Always use **`pnpm`** (`pnpm dev`, `pnpm build`, `pnpm add -D ...`) and never commit a local `package-lock.json` inside `Edu_AiA`.
+
+---
+
+## 1. Owner / External Actions (Manual — Outside Frontend Repo)
+
+- [ ] **Rotate exposed HuggingFace tokens:** Revoke the two previously committed `hf_...` tokens in HuggingFace settings and provision scoped environment secrets (`VITE_HF_TOKEN` only if browser inference is still needed, otherwise proxy server-side).
+- [ ] **Rotate Google OAuth client secret:** Rotate `GOOGLE_CLIENT_SECRET` in Google Cloud Console (and optionally run `git filter-repo` on `.env` commits before making the repository public/shared).
+- [ ] **Verify backend authentication enforcement (`H1` / Cloudflare Workers):**
+  - [ ] Require Bearer/session auth on `/edu/admin/*` (`Admin.js` currently sends unauthenticated requests).
+  - [ ] Require Bearer/session auth on `/edu/users/*` (`User.js`).
+  - [ ] Require caller identity verification on `kos-monetization` Stripe worker endpoints (`/create-checkout-session`, `/customer-portal`).
+  - [ ] Restrict `role: 'admin'` self-assignment during `POST /edu/register` (`Onboarding.jsx` `"school"` flow).
+- [ ] **Confirm `/edu/register` password hashing:** Verify whether the backend accepts pre-hashed `pbkdf2$sha256$...` passwords during registration so `Onboarding.jsx` can call `pbkdf2ClientHash` just like `Login.jsx`.
+- [ ] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
+- [ ] **Android release signing:** Provision release keystore and Play Store app listing metadata for `com.kindred.edu`.
+
+---
+
+## 2. Quick Wins (<1 Hour — Safe Cleanup)
+
+- [ ] **Rename workspace package:** Change `"name": "my-app"` in `package.json` to `"@kindred/edu-aia"` so `pnpm --filter` targets `Edu_AiA` cleanly.
+- [ ] **Update local launcher:** Change `launch_learning.bat` to use `pnpm dev` (instead of `npm run dev`) and parameterize hardcoded `C:\Users\sheph\...` paths if shared across machines.
+- [ ] **Delete 57 `.backup` files and duplicate copies in `src/`:**
+  - [ ] All `*.backup` / `*.alt.backup` / `*.mono.backup` / `*.nuke.backup` / `*.dep.backup` files.
+  - [ ] `src/api/Admin copy.js`, `src/api/Science.alt.js`, `src/components/student/AdaptiveTextbook.module copy.css`, `src/pages/UserProfile/UserProfile.alt.css`, `src/pages/Login/Login_edu.jsx`.
+  - [ ] `src/pages/Dashboard/mathmodule/dataseries/unorganizeddata/dataseries 8.EE.C set 1.1 copy.json`.
+- [ ] **Remove stray root & template leftovers:**
+  - [ ] `.env.production.bak`, `FileStructure.txt`, `src/gitcmdupload.txt`, `EduOS_192_raw.png`, `EduOS_512_raw.png`.
+  - [ ] Unused CRA starter files (`src/App.css`, `src/logo.svg`, `src/reportWebVitals.js` if telemetry isn't wired).
+- [ ] **Archive or remove unrouted legacy directories:**
+  - [ ] Confirm whether anything outside `routes.jsx` needs `src/pages/Dashboard/legacy/`, `src/pages/Dashboard/Exercise/`, `src/pages/Dashboard/mathmodule/`, `src/config/ApiConfig.jsx`, `src/pages/Dashboard/StoryBookPage.jsx`, or `src/components/layout/CourseChat.jsx`; delete if obsolete.
+- [ ] **Deduplicate & compress image assets:**
+  - [ ] Remove the 18 duplicated PNGs (59.01 MB) shared between `public/assets/images/` and `src/pages/Dashboard/mathmodule/assets/`.
+  - [ ] Convert remaining 3–4 MB PNGs (`public/assets/Eduos_*_generic.png`, `src/components/student/*/games/thumbnails/*.png`, `src/assets/images/Loginalt.png`) to WebP and update references.
+- [ ] **Clean up Android git tracking:**
+  - [ ] Untrack `android/.idea/` and `android/app/release/` (`git rm -r --cached ...`) and ignore them in `android/.gitignore`.
+
+---
+
+## 3. Modernization — TypeScript
+
+- [ ] Install `typescript`, `@types/react`, `@types/react-dom` via `pnpm add -D -w` or `pnpm --filter @kindred/edu-aia add -D`.
+- [ ] Create `tsconfig.json` with `"allowJs": true`, `"noEmit": true`, `"jsx": "react-jsx"`, and `"skipLibCheck": true`.
+- [ ] Add `"typecheck": "tsc --noEmit"` to `package.json` scripts.
+- [ ] Create `src/types/` (`subject.ts`, `user.ts`, `curriculum.ts`, `api.ts`).
+- [ ] Migrate core layer to `.ts`: `src/config/`, `src/api/`, `src/utils/`.
+- [ ] Migrate `src/context/AuthContext.tsx` and `src/hooks/` (`useSubjectDashboard.ts`, `useEngagementTracker.ts`).
+- [ ] Migrate `src/components/` (`ui/` -> `layout/` -> `student/` -> `teacher/` -> `admin/`).
+- [ ] Migrate `src/pages/` and `src/routes.tsx` + `src/App.tsx` + `src/index.tsx`.
+- [ ] Switch `"strict": true` in `tsconfig.json` once 0 `.js`/`.jsx` files remain.
+
+---
+
+## 4. Modernization — Tailwind CSS v4
+
+- [ ] Install `tailwindcss` and `@tailwindcss/vite` via `pnpm`.
+- [ ] Rename `vite.config.js` -> `vite.config.ts` and register `tailwindcss()` plugin.
+- [ ] Update `src/styles/global.css` with `@import "tailwindcss";`, `@theme` tokens matching `stylesBranding.js`, and `@layer base` around legacy resets.
+- [ ] Build Tailwind UI primitives in `src/components/ui/` (`Button.tsx`, `Card.tsx`, `Modal.tsx`, `Badge.tsx`, `Input.tsx`).
+- [ ] Collapse the 6 `*Dash.jsx` + `*Dash.module.css` files into one Tailwind-styled `<SubjectDashboard />`.
+- [ ] Migrate remaining components off `*.module.css` and inline `style={{...}}` (318 occurrences) module-by-module.
+- [ ] Delete retired `*.module.css` files and `src/utils/stylesBranding.js` once `@theme` replaces them.
+
+---
+
+## 5. Modernization — Lucide Icons
+
+- [ ] Create `src/components/ui/Icon.tsx` (`<AppIcon />` + `ICON_REGISTRY` with standardized `sm`/`md`/`lg` sizes and `strokeWidth={1.75}`).
+- [ ] Replace raw UI chrome emojis in `GlobalNavigation.jsx` (`📘`, `⚠️`, `👤`, `✨`, `🔓`) with Lucide icons and proper `aria-label`s.
+- [ ] Replace thinking/prompt UI emojis in `AdaptiveTextbook.jsx` and any modals/buttons with `<AppIcon />`.
+- [ ] Replace per-dashboard `iconMap` boilerplate with `ICON_REGISTRY` lookup by topic JSON `"icon"` field.
+
+---
+
+## 6. Architecture, Quality & Performance
+
+- [ ] **Unified API & Auth:**
+  - [ ] Create `src/api/client.ts` (`apiFetch` attaching Bearer/session auth).
+  - [ ] Consolidate `Arts.js`, `Engineering.js`, `Lifestyle.js`, `Math.js`, `Science.js`, `Technology.js` into `src/api/subjects.ts` (`createSubjectApi`).
+  - [ ] Create `AuthContext.tsx` to replace scattered `localStorage` reads/writes.
+- [ ] **Bundle & Performance:**
+  - [ ] Add `React.lazy` + `<Suspense>` in `routes.tsx` so main chunk drops below 500 kB.
+  - [ ] Gate or remove verbose `console.log` statements (232 occurrences in active `src/`).
+- [ ] **Testing & Linting:**
+  - [ ] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, and ESLint 9 flat config via `pnpm`.
+  - [ ] Replace default CRA `src/App.test.js` with tests for `ProtectedRoute`, `markdownParsing`, `safeEvaluateMath`, and `useSubjectDashboard`.
+
+---
+
+## 7. Curriculum & Mobile Release
+
+- [ ] **Fill 233 stub markdown lessons (`_Content coming soon._`):**
+  - [ ] `public/data/arts/markdown/` (56 stubs)
+  - [ ] `public/data/engineering/markdown/` (56 stubs)
+  - [ ] `public/data/lifestyle/markdown/` (56 stubs)
+  - [ ] `public/data/technology/markdown/` (56 stubs)
+  - [ ] `public/data/math/markdown/` (9 stubs)
+- [ ] **Author 32 missing module quizzes (`module1.json`–`module8.json`):**
+  - [ ] `public/data/arts/quiz/` (8 missing)
+  - [ ] `public/data/engineering/quiz/` (8 missing)
+  - [ ] `public/data/lifestyle/quiz/` (8 missing)
+  - [ ] `public/data/technology/quiz/` (8 missing)
+- [ ] **Capacitor Android Release:**
+  - [ ] Run `pnpm build` and `npx cap sync android`.
+  - [ ] Set `minifyEnabled true` in `android/app/build.gradle` (`release` buildType).
+  - [ ] Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
+  - [ ] Verify signed APK/AAB on physical Android device.
