@@ -14,38 +14,38 @@
   - [ ] Require caller identity verification on `kos-monetization` Stripe worker endpoints (`/create-checkout-session`, `/customer-portal`).
   - [ ] Restrict `role: 'admin'` self-assignment during `POST /edu/register` (`Onboarding.jsx` `"school"` flow).
 - [ ] **Confirm `/edu/register` password hashing:** Verify whether the backend accepts pre-hashed `pbkdf2$sha256$...` passwords during registration so `Onboarding.jsx` can call `pbkdf2ClientHash` just like `Login.jsx`.
-- [ ] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
+- [x] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
 - [ ] **Android release signing:** Provision release keystore and Play Store app listing metadata for `com.kindred.edu`.
 
 ---
 
 ## 2. Quick Wins (<1 Hour — Safe Cleanup)
 
-- [ ] **Rename workspace package:** Change `"name": "my-app"` in `package.json` to `"@kindred/edu-aia"` so `pnpm --filter` targets `Edu_AiA` cleanly.
-- [ ] **Update local launcher:** Change `launch_learning.bat` to use `pnpm dev` (instead of `npm run dev`) and parameterize hardcoded `C:\Users\sheph\...` paths if shared across machines.
-- [ ] **Delete 57 `.backup` files and duplicate copies in `src/`:**
-  - [ ] All `*.backup` / `*.alt.backup` / `*.mono.backup` / `*.nuke.backup` / `*.dep.backup` files.
-  - [ ] `src/api/Admin copy.js`, `src/api/Science.alt.js`, `src/components/student/AdaptiveTextbook.module copy.css`, `src/pages/UserProfile/UserProfile.alt.css`, `src/pages/Login/Login_edu.jsx`.
-  - [ ] `src/pages/Dashboard/mathmodule/dataseries/unorganizeddata/dataseries 8.EE.C set 1.1 copy.json`.
+- [x] **Rename workspace package:** Change `"name": "my-app"` in `package.json` to `"@kindred/edu-aia"` so `pnpm --filter` targets `Edu_AiA` cleanly.
+- [ ] **Update local launcher:** Change `launch_learning.bat` to use `pnpm dev` *(done)* and parameterize hardcoded `C:\Users\sheph\...` paths if shared across machines.
+- [x] **Delete 57 `.backup` files and duplicate copies in `src/`:**
+  - [x] All `*.backup` / `*.alt.backup` / `*.mono.backup` / `*.nuke.backup` / `*.dep.backup` files.
+  - [x] `src/api/Admin copy.js`, `src/api/Science.alt.js`, `src/components/student/AdaptiveTextbook.module copy.css`, `src/pages/UserProfile/UserProfile.alt.css`, `src/pages/Login/Login_edu.jsx`.
+  - [x] `src/pages/Dashboard/mathmodule/dataseries/unorganizeddata/dataseries 8.EE.C set 1.1 copy.json`.
 - [ ] **Remove stray root & template leftovers:**
-  - [ ] `.env.production.bak`, `FileStructure.txt`, `src/gitcmdupload.txt`, `EduOS_192_raw.png`, `EduOS_512_raw.png`.
-  - [ ] Unused CRA starter files (`src/App.css`, `src/logo.svg`, `src/reportWebVitals.js` if telemetry isn't wired).
+  - [x] `.env.production.bak`, `FileStructure.txt`, `src/gitcmdupload.txt`, `EduOS_192_raw.png`, `EduOS_512_raw.png`.
+  - [ ] Unused CRA starter files (`src/App.css` *(removed)*, `src/logo.svg` *(removed)*, `src/reportWebVitals.js` if telemetry isn't wired).
 - [ ] **Archive or remove unrouted legacy directories:**
   - [ ] Confirm whether anything outside `routes.jsx` needs `src/pages/Dashboard/legacy/`, `src/pages/Dashboard/Exercise/`, `src/pages/Dashboard/mathmodule/`, `src/config/ApiConfig.jsx`, `src/pages/Dashboard/StoryBookPage.jsx`, or `src/components/layout/CourseChat.jsx`; delete if obsolete.
 - [ ] **Deduplicate & compress image assets:**
-  - [ ] Remove the 18 duplicated PNGs (59.01 MB) shared between `public/assets/images/` and `src/pages/Dashboard/mathmodule/assets/`.
+  - [x] Remove the 18 duplicated PNGs (59.01 MB) shared between `public/assets/images/` and `src/pages/Dashboard/mathmodule/assets/`.
   - [ ] Convert remaining 3–4 MB PNGs (`public/assets/Eduos_*_generic.png`, `src/components/student/*/games/thumbnails/*.png`, `src/assets/images/Loginalt.png`) to WebP and update references.
-- [ ] **Clean up Android git tracking:**
-  - [ ] Untrack `android/.idea/` and `android/app/release/` (`git rm -r --cached ...`) and ignore them in `android/.gitignore`.
+- [x] **Clean up Android git tracking:**
+  - [x] Untrack `android/.idea/` and `android/app/release/` (`git rm -r --cached ...`) and ignore them in `android/.gitignore`.
 
 ---
 
 ## 3. Modernization — TypeScript
 
-- [ ] Install `typescript`, `@types/react`, `@types/react-dom` via `pnpm add -D -w` or `pnpm --filter @kindred/edu-aia add -D`.
-- [ ] Create `tsconfig.json` with `"allowJs": true`, `"noEmit": true`, `"jsx": "react-jsx"`, and `"skipLibCheck": true`.
-- [ ] Add `"typecheck": "tsc --noEmit"` to `package.json` scripts.
-- [ ] Create `src/types/` (`subject.ts`, `user.ts`, `curriculum.ts`, `api.ts`).
+- [x] Install `typescript`, `@types/react`, `@types/react-dom` via `pnpm add -D -w` or `pnpm --filter @kindred/edu-aia add -D`.
+- [x] Create `tsconfig.json` with `"allowJs": true`, `"noEmit": true`, `"jsx": "react-jsx"`, and `"skipLibCheck": true`.
+- [x] Add `"typecheck": "tsc --noEmit"` to `package.json` scripts.
+- [x] Create `src/types/` (`subject.ts`, `user.ts`, `curriculum.ts`, `api.ts`).
 - [ ] Migrate core layer to `.ts`: `src/config/`, `src/api/`, `src/utils/`.
 - [ ] Migrate `src/context/AuthContext.tsx` and `src/hooks/` (`useSubjectDashboard.ts`, `useEngagementTracker.ts`).
 - [ ] Migrate `src/components/` (`ui/` -> `layout/` -> `student/` -> `teacher/` -> `admin/`).
@@ -56,10 +56,10 @@
 
 ## 4. Modernization — Tailwind CSS v4
 
-- [ ] Install `tailwindcss` and `@tailwindcss/vite` via `pnpm`.
-- [ ] Rename `vite.config.js` -> `vite.config.ts` and register `tailwindcss()` plugin.
-- [ ] Update `src/styles/global.css` with `@import "tailwindcss";`, `@theme` tokens matching `stylesBranding.js`, and `@layer base` around legacy resets.
-- [ ] Create `src/styles/subject-themes.css` defining `[data-subject="..."]` theme variable palettes for all 6 subjects (`science`, `technology`, `engineering`, `arts`, `math`, `lifestyle`) to preserve every dashboard's exact gradients, active states, shadows, progress fills, and accents.
+- [x] Install `tailwindcss` and `@tailwindcss/vite` via `pnpm`.
+- [x] Rename `vite.config.js` -> `vite.config.ts` and register `tailwindcss()` plugin.
+- [x] Update `src/styles/global.css` with `@import "tailwindcss";`, `@theme` tokens matching `stylesBranding.js`, and `@layer base` around legacy resets.
+- [x] Create `src/styles/subject-themes.css` defining `[data-subject="..."]` theme variable palettes for all 6 subjects (`science`, `technology`, `engineering`, `arts`, `math`, `lifestyle`) to preserve every dashboard's exact gradients, active states, shadows, progress fills, and accents.
 - [ ] Build Tailwind UI primitives in `src/components/ui/` (`Button.tsx`, `Card.tsx`, `Modal.tsx`, `Badge.tsx`, `Input.tsx`).
 - [ ] Collapse the 6 `*Dash.jsx` + `*Dash.module.css` files into one Tailwind-styled `<SubjectDashboard />` using `data-subject={subject}` and visually verify theme parity on all 6 dashboards before deleting `*Dash.module.css`.
 - [ ] Migrate remaining components off `*.module.css` and inline `style={{...}}` (318 occurrences) module-by-module.
@@ -69,7 +69,7 @@
 
 ## 5. Modernization — Lucide Icons
 
-- [ ] Create `src/components/ui/Icon.tsx` (`<AppIcon />` + `ICON_REGISTRY` with standardized `sm`/`md`/`lg` sizes and `strokeWidth={1.75}`).
+- [x] Create `src/components/ui/Icon.tsx` (`<AppIcon />` + `ICON_REGISTRY` with standardized `sm`/`md`/`lg` sizes and `strokeWidth={1.75}`).
 - [ ] Replace raw UI chrome emojis in `GlobalNavigation.jsx` (`📘`, `⚠️`, `👤`, `✨`, `🔓`) with Lucide icons and proper `aria-label`s.
 - [ ] Replace thinking/prompt UI emojis in `AdaptiveTextbook.jsx` and any modals/buttons with `<AppIcon />`.
 - [ ] Replace per-dashboard `iconMap` boilerplate with `ICON_REGISTRY` lookup by topic JSON `"icon"` field.
@@ -86,8 +86,8 @@
   - [ ] Add `React.lazy` + `<Suspense>` in `routes.tsx` so main chunk drops below 500 kB.
   - [ ] Gate or remove verbose `console.log` statements (232 occurrences in active `src/`).
 - [ ] **Testing & Linting:**
-  - [ ] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, and ESLint 9 flat config via `pnpm`.
-  - [ ] Replace default CRA `src/App.test.js` with tests for `ProtectedRoute`, `markdownParsing`, `safeEvaluateMath`, and `useSubjectDashboard`.
+  - [ ] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom` *(done)*, and ESLint 9 flat config via `pnpm`.
+  - [ ] Replace default CRA `src/App.test.js` with tests for `ProtectedRoute`, `markdownParsing` *(done)*, `safeEvaluateMath`, and `useSubjectDashboard` *(added `Icon.test.tsx`)*.
 
 ---
 

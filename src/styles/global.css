@@ -1,29 +1,52 @@
-/* global.css */
-/* Reset styles for consistency across browsers */
-* {
+@import "tailwindcss";
+@import "./subject-themes.css";
+
+@theme {
+  --color-brand-science: #3b82f6;
+  --color-brand-science-dark: #2563eb;
+  --color-brand-tech: #8b5cf6;
+  --color-brand-tech-dark: #7c3aed;
+  --color-brand-engineering: #f59e0b;
+  --color-brand-engineering-dark: #d97706;
+  --color-brand-arts: #ec4899;
+  --color-brand-arts-dark: #db2777;
+  --color-brand-math: #ef4444;
+  --color-brand-math-dark: #dc2626;
+  --color-brand-lifestyle: #10b981;
+  --color-brand-lifestyle-dark: #059669;
+  --color-status-ok: #22c55e;
+  --color-status-warn: #f59e0b;
+  --color-status-bad: #ef4444;
+}
+
+/* Legacy base rules wrapped in @layer base so Tailwind utilities are never overridden */
+@layer base {
+  * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
   }
-  
-  html, body {
+
+  html,
+  body {
     height: 100%;
     font-family: Arial, sans-serif;
     background-color: #f9f9f9;
     color: #333;
   }
-  
+
   a {
     text-decoration: none;
     color: inherit;
   }
-  
-  ul, ol {
+
+  ul,
+  ol {
     list-style: none;
   }
-  
+
   button {
     cursor: pointer;
     font-family: inherit;
   }
-  
+}
