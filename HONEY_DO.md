@@ -61,7 +61,7 @@
 - [x] Update `src/styles/global.css` with `@import "tailwindcss";`, `@theme` tokens matching `stylesBranding.js`, and `@layer base` around legacy resets.
 - [x] Create `src/styles/subject-themes.css` defining `[data-subject="..."]` theme variable palettes for all 6 subjects (`science`, `technology`, `engineering`, `arts`, `math`, `lifestyle`) to preserve every dashboard's exact gradients, active states, shadows, progress fills, and accents.
 - [ ] Build Tailwind UI primitives in `src/components/ui/` (`Button.tsx`, `Card.tsx`, `Modal.tsx`, `Badge.tsx`, `Input.tsx`).
-- [ ] Collapse the 6 `*Dash.jsx` + `*Dash.module.css` files into one Tailwind-styled `<SubjectDashboard />` using `data-subject={subject}` and visually verify theme parity on all 6 dashboards before deleting `*Dash.module.css`.
+- [x] Collapse the 6 `*Dash.jsx` + `*Dash.module.css` files into one Tailwind-styled `<SubjectDashboard />` using `data-subject={subject}` and visually verify theme parity on all 6 dashboards before deleting `*Dash.module.css`.
 - [ ] Migrate remaining components off `*.module.css` and inline `style={{...}}` (318 occurrences) module-by-module.
 - [ ] Delete retired `*.module.css` files and `src/utils/stylesBranding.js` once `@theme` replaces them.
 
@@ -72,18 +72,18 @@
 - [x] Create `src/components/ui/Icon.tsx` (`<AppIcon />` + `ICON_REGISTRY` with standardized `sm`/`md`/`lg` sizes and `strokeWidth={1.75}`).
 - [x] Replace raw UI chrome emojis in `GlobalNavigation.jsx` (`📘`, `⚠️`, `👤`, `✨`, `🔓`) with Lucide icons and proper `aria-label`s.
 - [ ] Replace thinking/prompt UI emojis in `AdaptiveTextbook.jsx` and any modals/buttons with `<AppIcon />`.
-- [ ] Replace per-dashboard `iconMap` boilerplate with `ICON_REGISTRY` lookup by topic JSON `"icon"` field.
+- [x] Replace per-dashboard `iconMap` boilerplate with `ICON_REGISTRY` lookup by topic JSON `"icon"` field.
 
 ---
 
 ## 6. Architecture, Quality & Performance
 
-- [ ] **Unified API & Auth:**
-  - [ ] Create `src/api/client.ts` (`apiFetch` attaching Bearer/session auth).
-  - [ ] Consolidate `Arts.js`, `Engineering.js`, `Lifestyle.js`, `Math.js`, `Science.js`, `Technology.js` into `src/api/subjects.ts` (`createSubjectApi`).
-  - [ ] Create `AuthContext.tsx` to replace scattered `localStorage` reads/writes.
+- [x] **Unified API & Auth:**
+  - [x] Create `src/api/client.ts` (`apiFetch` attaching Bearer/session auth).
+  - [x] Consolidate `Arts.js`, `Engineering.js`, `Lifestyle.js`, `Math.js`, `Science.js`, `Technology.js` into `src/api/subjects.ts` (`createSubjectApi`).
+  - [x] Create `AuthContext.tsx` to replace scattered `localStorage` reads/writes.
 - [ ] **Bundle & Performance:**
-  - [ ] Add `React.lazy` + `<Suspense>` in `routes.tsx` so main chunk drops below 500 kB.
+  - [x] Add `React.lazy` + `<Suspense>` in `routes.tsx` so main chunk drops below 500 kB.
   - [ ] Gate or remove verbose `console.log` statements (232 occurrences in active `src/`).
 - [ ] **Testing & Linting:**
   - [ ] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom` *(done)*, and ESLint 9 flat config via `pnpm`.

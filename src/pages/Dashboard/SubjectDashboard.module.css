@@ -1,11 +1,21 @@
-/* ScienceDash.module.css - Science Dashboard Specific Styles (Quiz Styles Pruned) */
+/* SubjectDashboard.module.css — Shared layout driven by per-subject [data-subject] variables in src/styles/subject-themes.css */
 
-/* Main Container */
-.sciencePageContainer {
+.pageContainer {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  background: var(--dash-bg);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--dash-bg);
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 600;
 }
 
 /* Sidebar Styles */
@@ -41,7 +51,7 @@
   width: 16px;
   height: 16px;
   margin-right: 4px;
-  color: #eab308;
+  color: var(--dash-accent);
 }
 
 .disabled {
@@ -69,20 +79,20 @@
   border: none;
   cursor: pointer;
   background-color: #f3f4f6;
-  color: #374151; /* Dark text for light background */
+  color: #374151;
 }
 
 .learningModeButton:hover {
   background-color: #e5e7eb;
-  color: #1f2937; /* Darker text on hover */
+  color: #1f2937;
   transform: translateY(-1px);
 }
 
 .learningModeButton.active {
-  background-color: #3b82f6;
-  color: #ffffff; /* White text for blue background */
+  background: var(--dash-mode-active);
+  color: #ffffff;
   transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  box-shadow: var(--dash-mode-shadow);
 }
 
 .modeContent {
@@ -112,7 +122,7 @@
   line-height: 1.2;
 }
 
-/* Topics Section <--- Passed to Topic Via Sidebar */
+/* Topics Section */
 .topicsSection {
   margin-bottom: 24px;
 }
@@ -139,21 +149,21 @@
   border: none;
   cursor: pointer;
   background-color: #f3f4f6;
-  color: #374151; /* Dark text for light background */
+  color: #374151;
   position: relative;
 }
 
 .topicButton:hover {
   background-color: #e5e7eb;
-  color: #1f2937; /* Darker text on hover */
+  color: #1f2937;
   transform: translateX(4px);
 }
 
 .topicButton.active {
-  background-color: #3b82f6;
-  color: #ffffff; /* White text for blue background */
+  background: var(--dash-topic-active);
+  color: #ffffff;
   transform: scale(1.05) translateX(4px);
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+  box-shadow: var(--dash-topic-shadow);
 }
 
 .topicContent {
@@ -209,13 +219,13 @@
 
 .progressFill {
   height: 100%;
-  background-color: #10b981;
+  background: var(--dash-progress-fill);
   border-radius: 3px;
   transition: width 0.5s ease;
 }
 
 .topicButton.active .progressFill {
-  background-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Achievements Section */
@@ -237,8 +247,9 @@
 }
 
 .achievementBadge {
-  background-color: #fef3c7;
-  color: #92400e;
+  background: var(--dash-badge-bg);
+  color: var(--dash-badge-text);
+  border: 1px solid var(--dash-badge-border);
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 0.75rem;
@@ -265,38 +276,67 @@
   gap: 24px;
 }
 
-/* Topic Header Card <---- Elements are paritally or fully depricated */
-
-/* TopicHeader Progress Section (Must Keep, for progress bar to work.) */
-
 .progressPercentage {
-  font-size: 14px;
-  font-weight: 700;
-  color: #4facfe;
+  font-size: 0.875rem;
+  color: #6b7280;
 }
 
 .mainProgressBar {
   width: 100%;
   height: 8px;
-  background: #e2e8f0;
+  background-color: #e5e7eb;
   border-radius: 4px;
   overflow: hidden;
 }
 
 .mainProgressFill {
   height: 100%;
-  background: linear-gradient(90deg, #00f2fe 0%, #4facfe );
-  transition: width 0.3s ease;
+  background: var(--dash-progress-fill);
+  border-radius: 4px;
+  transition: width 0.5s ease;
 }
 
-/* Simulation Card <---- Needs to be transitioned to our run game logic */
-.simulationCard {
+/* Locked Premium Content Overlay */
+.lockedContent {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border-radius: 20px;
-  padding: 32px;
-  margin-bottom: 24px;
+  padding: 40px 24px;
+  text-align: center;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lockedContent:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.lockedOverlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #4b5563;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.subscribeButton {
+  background: var(--dash-mode-active);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.subscribeButton:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--dash-mode-shadow);
 }
 
 /* Visual Learning Resources */
@@ -305,6 +345,7 @@
   padding: 24px;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .visualResourcesTitle {
@@ -321,105 +362,61 @@
 }
 
 .visualResourceCard {
-  padding: 16px;
+  padding: 20px;
   border-radius: 8px;
   transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .visualResourceCard:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.visualResourceCard.green {
-  background: linear-gradient(135deg, #ecfdf5 0%, #dbeafe 100%);
-}
-
-.visualResourceCard.purple {
-  background: linear-gradient(135deg, #faf5ff 0%, #fce7f3 100%);
-}
-
-.visualResourceCard.yellow {
-  background: linear-gradient(135deg, #fffbeb 0%, #fed7aa 100%);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .visualResourceCard.red {
-  background: linear-gradient(135deg, #fef2f2 0%, #fce7f3 100%);
+  background: linear-gradient(135deg, #fef2f2 0%, #dc2626 100%);
+  color: #ffffff;
+}
+
+.visualResourceCard.orange {
+  background: linear-gradient(135deg, #fffbeb 0%, #f59e0b 100%);
+  color: #92400e;
+}
+
+.visualResourceCard.purple {
+  background: linear-gradient(135deg, #faf5ff 0%, #a855f7 100%);
+  color: #ffffff;
+}
+
+.visualResourceCard.blue {
+  background: linear-gradient(135deg, #eff6ff 0%, #3b82f6 100%);
+  color: #ffffff;
 }
 
 .resourceTitle {
   font-weight: 600;
-  color: #1f2937;
   margin-bottom: 8px;
+  font-size: 1rem;
 }
 
 .resourceDescription {
   font-size: 0.875rem;
-  color: #6b7280;
+  opacity: 0.9;
   line-height: 1.4;
-}
-
-/* Quiz Start Card - Simplified for launching quiz tool */
-.quizStartCard {
-  background-color: #ffffff;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  text-align: center;
-}
-
-.quizStartIcon {
-  width: 64px;
-  height: 64px;
-  color: #3b82f6;
-  margin: 0 auto 16px;
-}
-
-.quizStartTitle {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #1f2937;
-  margin-bottom: 8px;
-}
-
-.quizStartDescription {
-  color: #6b7280;
-  margin-bottom: 16px;
-  line-height: 1.4;
-}
-
-.quizStartButton {
-  background-color: #3b82f6;
-  color: #ffffff;
-  padding: 12px 24px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.quizStartButton:hover:not(:disabled) {
-  background-color: #2563eb;
-  transform: translateY(-1px);
-}
-
-.quizStartButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .sciencePageContainer {
+  .pageContainer {
     flex-direction: column;
   }
-  
+
   .sidebar {
     width: 100%;
     max-height: 300px;
   }
-  
+
   .visualResourcesGrid {
     grid-template-columns: 1fr;
   }
@@ -429,8 +426,7 @@
   .mainContent {
     padding: 16px;
   }
-  
-  .simulationCard,
+
   .visualResourcesCard {
     padding: 16px;
   }

@@ -13,6 +13,7 @@ import { preparePasswordForLogin, pbkdf2ClientHash } from '../../utils/encryptio
 import UpdatePasswordModal from '../../components/UpdatePasswordModal';
 
 import { getApiUrl } from '../../api/ApiMaster';
+import { useAuth } from '../../context/AuthContext';
 import loginHero from '../../assets/images/Loginalt.png';
 import kindredLogo from '../../assets/images/kindred-logo.png';
 
@@ -47,6 +48,7 @@ function Login() {
   const [resetOpen, setResetOpen] = useState(false);
   const [upgradeToken, setUpgradeToken] = useState(null);
   const navigate = useNavigate();
+  const { login, loginAsDebugGuest } = useAuth();
 
   useEffect(() => {
     document.body.classList.add('login-page');
@@ -93,9 +95,11 @@ function Login() {
         const fallback = await attemptLogin(password);
         if (fallback.ok) {
           const data = await fallback.json();
-          localStorage.setItem('userRole', data.role);
-          localStorage.setItem('userEmail', data.email);
-          localStorage.setItem('accessRole', data.accessRole || data.role);
+          login({
+            email: data.email,
+            role: data.role,
+            accessRole: data.accessRole || data.role,
+          });
           setUpgradeToken(data.upgradeToken || null);
           setUpgradeOpen(true);
           return;
@@ -111,9 +115,11 @@ function Login() {
       }
 
       const data = await res.json();
-      localStorage.setItem('userRole', data.role);
-      localStorage.setItem('userEmail', data.email);
-      localStorage.setItem('accessRole', data.accessRole || data.role);
+      login({
+        email: data.email,
+        role: data.role,
+        accessRole: data.accessRole || data.role,
+      });
 
       if (data.needsPasswordUpgrade) {
         setUpgradeToken(data.upgradeToken || null);
@@ -134,13 +140,7 @@ function Login() {
   const handleDebugGuestLogin = () => {
     if (!import.meta.env.DEV) return;
     const guestRole = role || 'student';
-    const capitalizedRole = guestRole.charAt(0).toUpperCase() + guestRole.slice(1);
-    localStorage.setItem('userRole', guestRole);
-    localStorage.setItem('accessRole', guestRole);
-    localStorage.setItem('userEmail', `guest.${guestRole}@debug.local`);
-    localStorage.setItem('userName', `Guest ${capitalizedRole}`);
-    localStorage.setItem('isPremium', 'true');
-    localStorage.setItem('isDebugGuest', 'true');
+    loginAsDebugGuest(guestRole);
     navigate(`/dashboard/${guestRole}`);
   };
 

@@ -14,11 +14,13 @@ import AdminLessonPlanner from '../../admin/AdminLessonPlanner';
 
 import IssueReportModal from '../../IssueReportModal';
 import useEngagementTracker from '../../../utils/useEngagementTracker';
+import { useAuth } from '../../../context/AuthContext';
 
 const GlobalNavigation = ({ user: propUser }) => {
   const navigate = useNavigate();
+  const { user: authUser, effectiveRole: authEffectiveRole, logout } = useAuth();
   const [isConnected, setIsConnected] = useState(false);
-  const [user, setUser] = useState(propUser || {});
+  const user = propUser || authUser;
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const [showSubscribeModal, setShowSubscribeModal] = useState(false);
   const [showLessonMenu, setShowLessonMenu] = useState(false);
@@ -44,18 +46,6 @@ const GlobalNavigation = ({ user: propUser }) => {
     return () => { console.log = origLog; console.error = origErr; };
   }, []);
 
-  // ---- Initialize user from localStorage if not passed as prop ----
-  useEffect(() => {
-    if (!propUser) {
-      const storedRole = localStorage.getItem('userRole');
-      const storedAccessRole = localStorage.getItem('accessRole');
-      const imageUrl = localStorage.getItem('userImageUrl');
-      const email = localStorage.getItem('userEmail');
-      const isPremium = localStorage.getItem('isPremium') === 'true';
-      setUser({ role: storedRole, accessRole: storedAccessRole, imageUrl, email, isPremium });
-    }
-  }, [propUser]);
-
   // ---- Connectivity checks ----
   useEffect(() => {
     const checkConnectivity = async () => {
@@ -74,18 +64,7 @@ const GlobalNavigation = ({ user: propUser }) => {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem('googleLoggedIn');
-    localStorage.removeItem('userRole');
-    localStorage.removeItem('userEmail');
-    localStorage.removeItem('accessRole');
-    localStorage.removeItem('userName');
-    localStorage.removeItem('userAvatar');
-    localStorage.removeItem('userImageUrl');
-    localStorage.removeItem('isPremium');
-    localStorage.removeItem('isPremiumCached');
-    localStorage.removeItem('selectedClass');
-    localStorage.removeItem('selectedClassObj');
-    localStorage.removeItem('isDebugGuest');
+    logout();
     setShowLogoutConfirm(false);
     setTimeout(() => navigate('/'), 100);
   };
@@ -124,7 +103,9 @@ const GlobalNavigation = ({ user: propUser }) => {
   };
 
   // ---- Effective role resolution ----
-  const effectiveRole = user?.accessRole || user?.role || 'student';
+  const effectiveRole = propUser
+    ? (propUser?.accessRole || propUser?.role || 'student')
+    : (authEffectiveRole !== 'guest' ? authEffectiveRole : 'student');
 
   return (
     <>
@@ -194,9 +175,9 @@ const GlobalNavigation = ({ user: propUser }) => {
             aria-label="Profile"
             className="rounded-full border-2 border-white/35 p-0 transition hover:scale-105 hover:border-white/60 bg-transparent"
           >
-            {user?.imageUrl ? (
+            {user?.avatar || user?.imageUrl ? (
               <img
-                src={user.imageUrl}
+                src={user.avatar || user.imageUrl}
                 alt="Profile Avatar"
                 className="h-9 w-9 rounded-full object-cover"
               />

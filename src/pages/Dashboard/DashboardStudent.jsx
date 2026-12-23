@@ -2,30 +2,26 @@
 // Focus: Main student dashboard with MBTI setup and subscription management
 // Version Update: Converted require() to Vite-compatible import.meta.glob
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './DashboardStudent.module.css';
 import MBTISetupModal from '../../components/student/MBTISetupModal';
 import { fetchUserMBTI, getUserProfile } from '../../api/User';
+import { useAuth } from '../../context/AuthContext';
 
 // ✅ Vite-safe dynamic image import
 const images = import.meta.glob('../../assets/images/*', { eager: true });
 
 function StudyBuddyDashboard() {
     const navigate = useNavigate();
-    
-    const user = useMemo(() => ({
-        email: localStorage.getItem('userEmail'),
-        name: localStorage.getItem('userName'),
-        isPremium: localStorage.getItem('isPremium') === 'true',
-    }), []);
+    const { user, updateUser } = useAuth();
 
     const [showModal, setShowModal] = useState(false);
     const [subscriptionStatus, setSubscriptionStatus] = useState(null);
     const [trialDaysLeft, setTrialDaysLeft] = useState(null);
 
     useEffect(() => {
-        if (import.meta.env.DEV && localStorage.getItem('isDebugGuest') === 'true') {
+        if (import.meta.env.DEV && user.isDebugGuest) {
             return;
         }
         const checkMBTIStatus = async () => {
@@ -42,7 +38,7 @@ function StudyBuddyDashboard() {
     }, [user]);
 
     useEffect(() => {
-        if (import.meta.env.DEV && localStorage.getItem('isDebugGuest') === 'true') {
+        if (import.meta.env.DEV && user.isDebugGuest) {
             return;
         }
         const checkSubscription = async () => {
@@ -54,7 +50,7 @@ function StudyBuddyDashboard() {
                     setSubscriptionStatus(sub.status || 'none');
                     
                     const isPremium = sub.status === 'active' || (sub.is_trial && sub.trial_end_date);
-                    localStorage.setItem('isPremium', isPremium ? 'true' : 'false');
+                    updateUser({ isPremium });
                     
                     if (sub.is_trial && sub.trial_end_date) {
                         const now = new Date();
@@ -68,7 +64,7 @@ function StudyBuddyDashboard() {
             }
         };
         checkSubscription();
-    }, [user]);
+    }, [user.email, user.isDebugGuest, updateUser]);
 
     const categories = [
         {
