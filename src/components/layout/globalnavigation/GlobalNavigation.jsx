@@ -1,10 +1,10 @@
-// GlobalNavigation.jsx — Refactored with effectiveRole logic
+// GlobalNavigation.jsx — Refactored with Tailwind CSS v4, Lucide icons, and effectiveRole logic
 
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { isOnline } from '../../../utils/networkStatus';
-import styles from './GlobalNavigation.module.css';
 import SubscribeModal from '../../SubscribeModal';
+import AppIcon from '../../ui/Icon';
 import kindredLogo from '../../../assets/images/kindred-logo.png';
 
 // Role-specific planners
@@ -27,7 +27,7 @@ const GlobalNavigation = ({ user: propUser }) => {
   const [showIssueModal, setShowIssueModal] = useState(false);
   const recentLogsRef = useRef([]);
 
-  // 👇 Engagement tracking fires on mount
+  // Engagement tracking fires on mount
   useEngagementTracker();
 
   // ---- Capture logs ----
@@ -61,10 +61,9 @@ const GlobalNavigation = ({ user: propUser }) => {
     const checkConnectivity = async () => {
       try {
         const online = await isOnline();
-        console.log("Connectivity Check: Online Status -", online);
         setIsConnected(online);
       } catch (error) {
-        console.error("Error checking connectivity:", error);
+        console.error('Error checking connectivity:', error);
         setIsConnected(false);
       }
     };
@@ -92,7 +91,7 @@ const GlobalNavigation = ({ user: propUser }) => {
   };
 
   const toggleLessonMenu = () => {
-    setShowLessonMenu(prev => !prev);
+    setShowLessonMenu((prev) => !prev);
   };
 
   // ---- Issue Report wiring ----
@@ -129,115 +128,140 @@ const GlobalNavigation = ({ user: propUser }) => {
 
   return (
     <>
-      <nav className={styles.navbar}>
-        <div className={styles.leftSection}>
-          <div
-            className={styles.logo}
+      <nav className="relative z-[100] flex min-h-[60px] items-center justify-between bg-[linear-gradient(135deg,#2c5f66_0%,#3e686f_50%,#4a7480_100%)] px-4 py-3 text-white shadow-md md:px-8">
+        <div className="flex flex-none items-center gap-4 md:gap-6">
+          <button
+            type="button"
             onClick={() => navigate(`/dashboard/${effectiveRole}`)}
+            className="flex items-center gap-2 rounded-lg p-1 text-xl font-bold tracking-wide text-white transition hover:-translate-y-0.5 bg-transparent border-0"
           >
-            <img src={kindredLogo} alt="Kindred Logo" className={styles.logoImage} />
-            <span className={styles.logoText}>EDU OS</span>
-          </div>
+            <img
+              src={kindredLogo}
+              alt="Kindred Logo"
+              className="h-8 w-auto rounded object-contain"
+            />
+            <span className="hidden sm:inline">EDU OS</span>
+          </button>
 
-          <div className={styles.connectionIndicator}>
-            <div className={`${styles.statusDot} ${isConnected ? styles.connected : styles.disconnected}`}></div>
-            <span className={styles.statusText}>
-              {isConnected ? 'Online' : 'Offline'}
-            </span>
+          <div className="hidden sm:flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/95">
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${
+                isConnected
+                  ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.75)]'
+                  : 'bg-rose-400 shadow-[0_0_6px_rgba(251,113,133,0.75)]'
+              }`}
+            />
+            <span className="whitespace-nowrap">{isConnected ? 'Online' : 'Offline'}</span>
           </div>
         </div>
 
-        <div className={styles.centerSection}>
+        <div className="hidden md:flex flex-1 max-w-xs items-center justify-center mx-6">
           <input
             type="text"
             placeholder="Search..."
-            className={styles.searchBar}
+            aria-label="Search"
+            className="w-full max-w-[280px] rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm text-white placeholder:text-white/65 transition focus:border-white/50 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/20"
           />
         </div>
 
-        <div className={styles.rightSection}>
+        <div className="flex flex-none items-center gap-2 md:gap-3">
           <button
-            className={styles.iconButton}
+            type="button"
             onClick={toggleLessonMenu}
             title="Lesson Planner"
+            aria-label="Lesson Planner"
+            className={`flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 text-white transition hover:bg-white/25 ${
+              showLessonMenu ? 'bg-white/25 border-white/40' : 'bg-white/15'
+            }`}
           >
-            📘
+            <AppIcon name="BookOpen" size="sm" />
           </button>
 
-          {/* Warning triangle opens Issue Reporter */}
           <button
-            className={styles.iconButton}
+            type="button"
             onClick={() => setShowIssueModal(true)}
             title="Report an issue"
             aria-label="Report an issue"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-white transition hover:bg-white/25"
           >
-            <span className={styles.settingsIcon} role="img" aria-hidden="true">⚠️</span>
+            <AppIcon name="AlertTriangle" size="sm" />
           </button>
 
-          <div
-            className={styles.profile}
+          <button
+            type="button"
             onClick={() => navigate('/profile')}
             title="Profile"
+            aria-label="Profile"
+            className="rounded-full border-2 border-white/35 p-0 transition hover:scale-105 hover:border-white/60 bg-transparent"
           >
             {user?.imageUrl ? (
-              <img src={user.imageUrl} alt="Profile Avatar" className={styles.avatar} />
+              <img
+                src={user.imageUrl}
+                alt="Profile Avatar"
+                className="h-9 w-9 rounded-full object-cover"
+              />
             ) : (
-              <div className={styles.placeholderAvatar}>
-                <span>👤</span>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-white">
+                <AppIcon name="User" size="sm" />
               </div>
             )}
-          </div>
+          </button>
 
           {!user?.isPremium && (
             <button
-              className={styles.subscribeButton}
+              type="button"
               onClick={() => setShowSubscribeModal(true)}
+              className="flex items-center gap-1.5 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 whitespace-nowrap"
             >
-              <span className={styles.subscribeIcon}>✨</span>
-              Subscribe
+              <AppIcon name="Sparkles" size="sm" />
+              <span className="hidden sm:inline">Subscribe</span>
             </button>
           )}
 
           <button
-            className={styles.logoutButton}
+            type="button"
             onClick={() => setShowLogoutConfirm(true)}
             title="Log Out"
+            aria-label="Log Out"
+            className="flex items-center gap-1.5 rounded-full bg-gradient-to-br from-rose-500 to-red-500 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 whitespace-nowrap"
           >
-            <span className={styles.logoutIcon}>🔓</span>
-            Log Out
+            <AppIcon name="LogOut" size="sm" />
+            <span className="hidden sm:inline">Log Out</span>
           </button>
         </div>
       </nav>
 
       {showLessonMenu && (
-        <div className={styles.lessonMenuDropdown}>
-          {effectiveRole === "student" && (
+        <div className="relative z-[90]">
+          {effectiveRole === 'student' && (
             <StudentLessonPlanner onClose={() => setShowLessonMenu(false)} />
           )}
-          {effectiveRole === "teacher" && (
+          {effectiveRole === 'teacher' && (
             <TeacherLessonPlanner onClose={() => setShowLessonMenu(false)} />
           )}
-          {effectiveRole === "admin" && (
+          {effectiveRole === 'admin' && (
             <AdminLessonPlanner onClose={() => setShowLessonMenu(false)} />
           )}
         </div>
       )}
 
       {showLogoutConfirm && (
-        <div className={styles.modalOverlay}>
-          <div className={styles.confirmModal}>
-            <h3>Confirm Logout</h3>
-            <p>Are you sure you want to log out?</p>
-            <div className={styles.modalActions}>
+        <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+          <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-2xl space-y-4">
+            <h3 className="text-xl font-bold text-slate-900">Confirm Logout</h3>
+            <p className="text-sm text-slate-600">Are you sure you want to log out?</p>
+            <div className="flex justify-center gap-3 pt-2">
               <button
-                className={styles.cancelButton}
+                type="button"
                 onClick={() => setShowLogoutConfirm(false)}
+                className="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
               >
                 Cancel
               </button>
               <button
-                className={styles.confirmButton}
+                type="button"
                 onClick={handleLogout}
+                className="rounded-lg bg-gradient-to-br from-rose-500 to-red-500 px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 transition shadow-sm"
               >
                 Log Out
               </button>

@@ -1,6 +1,6 @@
 // Path: src/pages/Login/Login.jsx
 // Function: Handles Login logic
-// Verison Update: Audit, clean up, and role augmentation.
+// Version Update: Migrated to Tailwind CSS v4, removed global CSS module leakage, fixed role button contrast.
 
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -13,11 +13,30 @@ import { preparePasswordForLogin, pbkdf2ClientHash } from '../../utils/encryptio
 import UpdatePasswordModal from '../../components/UpdatePasswordModal';
 
 import { getApiUrl } from '../../api/ApiMaster';
-import styles from './Login.module.css';
+import loginHero from '../../assets/images/Loginalt.png';
+import kindredLogo from '../../assets/images/kindred-logo.png';
 
-// 🔒 Feature flag: Set to true to enable Google Login
+// Feature flag: Set to true to enable Google Login
 const GOOGLE_ENABLED = false;
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
+
+const ROLE_BUTTON_STYLES = {
+  student: {
+    active: 'bg-emerald-600 text-white ring-2 ring-emerald-300 shadow-sm',
+    inactive: 'bg-blue-600 text-white hover:bg-blue-700',
+    label: "I'm a Student",
+  },
+  teacher: {
+    active: 'bg-amber-400 text-slate-900 ring-2 ring-amber-200 shadow-sm',
+    inactive: 'bg-blue-600 text-white hover:bg-blue-700',
+    label: "I'm a Teacher",
+  },
+  admin: {
+    active: 'bg-purple-600 text-white ring-2 ring-purple-300 shadow-sm',
+    inactive: 'bg-blue-600 text-white hover:bg-blue-700',
+    label: "I'm an Admin",
+  },
+};
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -60,7 +79,7 @@ function Login() {
           email,
           password: pwToSend,
           role,
-          accessRole: role,         //Enables Dynamic Role Select. 
+          accessRole: role,
           inviteCode: role === 'student' ? inviteCode : undefined,
         }),
       });
@@ -168,133 +187,140 @@ function Login() {
   };
 
   const renderLoginPage = () => (
-    <div className={styles['login-wrapper']}>
-      <div className={styles['login-form-area']}>
-        <div className={styles['login-container']}>
-          <h1>Login</h1>
-
-          <div style={{ fontSize: '10px', color: '#666', marginBottom: '10px', padding: '5px', backgroundColor: '#f0f0f0' }}>
-            Debug: API URL = {getApiUrl()}, Mode = {import.meta.env.VITE_MODE || 'EDGE'}
+    <div className="min-h-screen w-full flex bg-slate-100">
+      <div className="flex-1 flex items-center justify-center p-6 bg-gradient-to-br from-slate-100 via-white to-teal-50">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white/95 p-8 shadow-xl space-y-5">
+          <div className="flex items-center gap-3">
+            <img
+              src={kindredLogo}
+              alt="Kindred Logo"
+              className="h-9 w-9 rounded-lg object-contain"
+            />
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 leading-tight">
+                Login
+              </h1>
+              <p className="text-xs font-medium uppercase tracking-wider text-teal-700">
+                EDU OS
+              </p>
+            </div>
           </div>
 
-          <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-            <button
-              onClick={handleNewUserClick}
-              style={{
-                backgroundColor: '#17a2b8',
-                color: 'white',
-                fontWeight: 'bold',
-                fontSize: '16px',
-                padding: '12px 20px',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                border: 'none',
-                width: '100%',
-              }}
-            >
-              New User? Start Onboarding Here
-            </button>
-          </div>
+          {import.meta.env.DEV && (
+            <div className="rounded-md bg-slate-100 px-2.5 py-1.5 font-mono text-[11px] text-slate-600">
+              Debug: API URL = {getApiUrl()}, Mode = {import.meta.env.VITE_MODE || 'LOCAL'}
+            </div>
+          )}
 
-          <div className={styles['form-group']}>
-            <label>Select Role:</label>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '15px', gap: '10px' }}>
-              <button
-                type="button"
-                onClick={() => setRole('student')}
-                style={{ backgroundColor: role === 'student' ? '#28a745' : '#007bff', color: '#fff', padding: '10px', borderRadius: '5px', flex: 1 }}
-              >
-                I'm a Student
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole('teacher')}
-                style={{ backgroundColor: role === 'teacher' ? '#ffc107' : '#007bff', color: '#000', padding: '10px', borderRadius: '5px', flex: 1 }}
-              >
-                I'm a Teacher
-              </button>
-              <button
-                type="button"
-                onClick={() => setRole('admin')}
-                style={{ backgroundColor: role === 'admin' ? '#6f42c1' : '#007bff', color: '#fff', padding: '10px', borderRadius: '5px', flex: 1 }}
-              >
-                I'm an Admin
-              </button>
+          <button
+            type="button"
+            onClick={handleNewUserClick}
+            className="w-full rounded-lg bg-cyan-600 px-4 py-3 text-sm font-semibold text-white hover:bg-cyan-700 transition shadow-xs"
+          >
+            New User? Start Onboarding Here
+          </button>
+
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-slate-700">
+              Select Role:
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(['student', 'teacher', 'admin']).map((roleKey) => {
+                const isSelected = role === roleKey;
+                const config = ROLE_BUTTON_STYLES[roleKey];
+                return (
+                  <button
+                    key={roleKey}
+                    type="button"
+                    onClick={() => setRole(roleKey)}
+                    className={`rounded-lg px-2 py-2.5 text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
+                      isSelected ? config.active : config.inactive
+                    }`}
+                  >
+                    {config.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {role === 'student' && (
-            <div className={styles['form-group']}>
-              <label htmlFor="invite">Invite Code (Optional):</label>
+            <div className="space-y-1.5">
+              <label htmlFor="invite" className="block text-sm font-medium text-slate-700">
+                Invite Code (Optional):
+              </label>
               <input
                 type="text"
                 id="invite"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
-                placeholder="Enter invite code to connect with teacher/parent (optional)"
+                placeholder="Enter invite code to connect with teacher/parent"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
           )}
 
-          <form onSubmit={handleSubmit}>
-            <div className={styles['form-group']}>
-              <label htmlFor="email">Email:</label>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+                Email:
+              </label>
               <input
                 type="email"
                 id="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@school.edu"
                 required
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
-            <div className={styles['form-group']}>
-              <label htmlFor="password">Password:</label>
+            <div className="space-y-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700">
+                Password:
+              </label>
               <input
                 type="password"
                 id="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
                 required
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
-            <button type="submit">Login</button>
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition shadow-xs"
+            >
+              Login
+            </button>
           </form>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+          <div className="flex items-center justify-between pt-1">
             <button
               type="button"
               onClick={() => setResetOpen(true)}
-              style={{ background: 'transparent', border: 'none', color: '#007bff', cursor: 'pointer', padding: 0 }}
+              className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline transition bg-transparent border-0 p-0"
             >
               Forgot password?
             </button>
           </div>
 
           {import.meta.env.DEV && (
-            <div style={{ marginTop: '14px' }}>
-              <button
-                type="button"
-                onClick={handleDebugGuestLogin}
-                style={{
-                  width: '100%',
-                  padding: '10px',
-                  borderRadius: '6px',
-                  border: '1px dashed #f59e0b',
-                  backgroundColor: '#fffbeb',
-                  color: '#92400e',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                }}
-              >
-                Debug: Guest Login ({role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Student'})
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleDebugGuestLogin}
+              className="w-full rounded-lg border border-dashed border-amber-500 bg-amber-50 px-4 py-2.5 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition"
+            >
+              Debug: Guest Login ({role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Student'})
+            </button>
           )}
 
           {/* Google Login Block */}
           {GOOGLE_ENABLED && GOOGLE_CLIENT_ID && role && (
-            <div style={{ marginTop: '20px' }}>
-              <p style={{ fontSize: '14px', marginBottom: '10px', color: '#666' }}>
+            <div className="pt-2 space-y-2">
+              <p className="text-xs text-slate-500">
                 Sign in with Google as {role}
               </p>
               <GoogleLogin
@@ -314,7 +340,12 @@ function Login() {
           )}
         </div>
       </div>
-      <div className={styles['login-image-area']}></div>
+
+      <div
+        className="hidden lg:block lg:flex-1 min-h-screen bg-cover bg-center"
+        style={{ backgroundImage: `url(${loginHero})` }}
+        aria-hidden="true"
+      />
 
       <UpdatePasswordModal
         open={upgradeOpen}
