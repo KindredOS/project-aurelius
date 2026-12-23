@@ -236,3 +236,21 @@ Edu_AiA/
   - Current completion: Science (72/72 lessons, 9/9 quizzes) and Math (66/75 lessons, 9/9 quizzes) are nearly complete; Arts, Engineering, Lifestyle, and Technology each have 16 full lessons, 56 `_Content coming soon._` stubs, and 1/9 quizzes.
 - **Asset Policy:**
   - All marketing/card illustrations and game thumbnails must be compressed **WebP** assets stored in a single canonical location (`public/assets/images/` or imported via `src/assets/`), eliminating duplicated 3–4 MB PNGs before running `npx cap sync android`.
+
+---
+
+## 8. Operations CLI (`edu`) & MCP v2 Server (`edu-mcp`)
+
+Installed editable into `D:\shared\venv` from `pyproject.toml` and registered in Antigravity `mcp_config.json` as `edu`:
+
+- **Lightweight H1 Entrypoint (`H1/edu_app.py`) & Agent Router (`H1/api/Edu_AiA/agent.py`):**
+  - Runs the EDU OS API router (`/api/edu/*`) without heavyweight LLM preload overhead for rapid local smoke testing.
+  - Exposes `/api/edu/agent/ping`, `/api/edu/agent/diagnostics`, and `/api/edu/agent/checkins` (`POST`, `GET`, `GET /latest`, `DELETE`) backed by path-safe atomic JSON storage in `H1/api/Edu_AiA/storage.py` (`EDU_DATA_DIR`).
+- **`edu` CLI (`edu_ops/cli.py`):**
+  - `edu status [--target local|edge|both] [--frontend]`: probe local `H1`, edge `eduos-worker`, and optional Vite frontend.
+  - `edu diagnostics`: inspect live `H1` `Edu_AiA` data directory writability, user counts by role, and agent check-in totals.
+  - `edu topics [subject]`: fetch topic lists for one or all 6 subjects (`science`, `technology`, `engineering`, `arts`, `math`, `lifestyle`).
+  - `edu smoke [--target local|edge] [--write-roundtrip] [--frontend] [--post-checkin]`: run automated read/write smoke probes (`--json` supported everywhere, exits `1` on failure).
+  - `edu agent checkin | list | latest | delete`: post, inspect, and clean up engineering/agent ops check-ins.
+- **`edu-mcp` Server (`edu_ops/mcp_server.py`):**
+  - Official `MCPServer` over stdio (or `--transport streamable-http --port 8011`) with 3 resources (`edu://status`, `edu://diagnostics`, `edu://agent/latest`) and 8 tools (`edu_status`, `edu_diagnostics`, `edu_smoke_run`, `edu_subject_topics`, `edu_agent_checkins_list`, `edu_agent_checkin_latest`, `edu_agent_checkin_post`, and `confirm=True`-gated `edu_agent_checkin_delete`).

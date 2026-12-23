@@ -112,6 +112,19 @@ function Login() {
 
   const handleNewUserClick = () => navigate('/onboarding');
 
+  const handleDebugGuestLogin = () => {
+    if (!import.meta.env.DEV) return;
+    const guestRole = role || 'student';
+    const capitalizedRole = guestRole.charAt(0).toUpperCase() + guestRole.slice(1);
+    localStorage.setItem('userRole', guestRole);
+    localStorage.setItem('accessRole', guestRole);
+    localStorage.setItem('userEmail', `guest.${guestRole}@debug.local`);
+    localStorage.setItem('userName', `Guest ${capitalizedRole}`);
+    localStorage.setItem('isPremium', 'true');
+    localStorage.setItem('isDebugGuest', 'true');
+    navigate(`/dashboard/${guestRole}`);
+  };
+
   const handleSubmitUpgrade = async (newPassword) => {
     try {
       const passwordToSend = await pbkdf2ClientHash(email, newPassword);
@@ -256,6 +269,27 @@ function Login() {
               Forgot password?
             </button>
           </div>
+
+          {import.meta.env.DEV && (
+            <div style={{ marginTop: '14px' }}>
+              <button
+                type="button"
+                onClick={handleDebugGuestLogin}
+                style={{
+                  width: '100%',
+                  padding: '10px',
+                  borderRadius: '6px',
+                  border: '1px dashed #f59e0b',
+                  backgroundColor: '#fffbeb',
+                  color: '#92400e',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                Debug: Guest Login ({role ? role.charAt(0).toUpperCase() + role.slice(1) : 'Student'})
+              </button>
+            </div>
+          )}
 
           {/* Google Login Block */}
           {GOOGLE_ENABLED && GOOGLE_CLIENT_ID && role && (

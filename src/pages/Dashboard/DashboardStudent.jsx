@@ -25,6 +25,9 @@ function StudyBuddyDashboard() {
     const [trialDaysLeft, setTrialDaysLeft] = useState(null);
 
     useEffect(() => {
+        if (import.meta.env.DEV && localStorage.getItem('isDebugGuest') === 'true') {
+            return;
+        }
         const checkMBTIStatus = async () => {
             if (user && user.email) {
                 try {
@@ -39,6 +42,9 @@ function StudyBuddyDashboard() {
     }, [user]);
 
     useEffect(() => {
+        if (import.meta.env.DEV && localStorage.getItem('isDebugGuest') === 'true') {
+            return;
+        }
         const checkSubscription = async () => {
             if (user && user.email) {
                 try {

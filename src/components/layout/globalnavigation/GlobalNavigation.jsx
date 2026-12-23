@@ -86,6 +86,7 @@ const GlobalNavigation = ({ user: propUser }) => {
     localStorage.removeItem('isPremiumCached');
     localStorage.removeItem('selectedClass');
     localStorage.removeItem('selectedClassObj');
+    localStorage.removeItem('isDebugGuest');
     setShowLogoutConfirm(false);
     setTimeout(() => navigate('/'), 100);
   };

@@ -88,6 +88,10 @@
 - [ ] **Testing & Linting:**
   - [ ] Install `vitest`, `@testing-library/react`, `@testing-library/jest-dom` *(done)*, and ESLint 9 flat config via `pnpm`.
   - [ ] Replace default CRA `src/App.test.js` with tests for `ProtectedRoute`, `markdownParsing` *(done)*, `safeEvaluateMath`, and `useSubjectDashboard` *(added `Icon.test.tsx`)*.
+- [x] **Automated Backend Smoke & Agent Check-Ins (`edu` CLI & `edu-mcp`):**
+  - [x] Add `H1/api/Edu_AiA/{storage.py, agent.py}` and lightweight `H1/edu_app.py` (`GET /api/edu/agent/diagnostics`, `POST/GET/DELETE /api/edu/agent/checkins`).
+  - [x] Build `edu_ops/` (`edu` Typer CLI + `edu-mcp` MCP v2 server) in `Edu_AiA/pyproject.toml`, install editable into `D:\shared\venv`, and register `"edu"` in Antigravity `mcp_config.json`.
+  - [x] Add `H1/tests/test_edu_backend.py` and `Edu_AiA/tests/test_edu_ops.py` pytest suites.
 
 ---
 
