@@ -2,25 +2,20 @@
 title Launching LearningOS
 
 echo =====================================================
-echo   LEARNING OS LAUNCHER — Powered by Kindred Edge AI
+echo   LEARNING OS LAUNCHER -- Powered by Kindred Edge AI
 echo =====================================================
 
-:: --- FRONTEND ---
-cd "C:\Users\sheph\Desktop\Kindred OS\Kindi Dev\Edu_AiA"
-start "" /min cmd /c "pnpm dev"
-
-:: --- WAIT ---
-timeout /t 5 /nobreak >nul
-
-:: --- BACKEND CHECK ---
-netstat -ano | find ":8000" >nul
+:: --- BACKEND CHECK (always-on kindred-server) ---
+powershell -NoProfile -Command "try { $r = Invoke-RestMethod 'http://192.168.12.180/health/edu' -TimeoutSec 3; if ($r.status -eq 'ok') { exit 0 } else { exit 1 } } catch { exit 1 }"
 if %ERRORLEVEL%==0 (
-    echo [INFO] H1 backend already running on port 8000 — skipping launch.
+    echo [OK] kindred-server EDU API reachable at http://192.168.12.180/api
 ) else (
-    echo [INFO] No active backend detected. Launching H1 now...
-    cd "C:\Users\sheph\Desktop\Kindred OS\Kindi Dev\H1"
-    call venv\Scripts\activate
-    start "" /min cmd /c "uvicorn main:app --reload"
+    echo [WARN] kindred-server EDU API unreachable at http://192.168.12.180/health/edu
+    echo [WARN] See KINDRED_SERVER.md for SSH/service troubleshooting.
 )
 
-exit
+:: --- FRONTEND ---
+cd /d "%~dp0"
+start "" /min cmd /c "pnpm dev"
+
+exit /b 0

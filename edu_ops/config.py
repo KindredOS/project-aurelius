@@ -7,6 +7,8 @@ from typing import Literal, Tuple
 
 TargetEnv = Literal["local", "edge"]
 
+DEFAULT_LOCAL_API_URL = "http://192.168.12.180/api"
+
 SUBJECTS: Tuple[str, ...] = (
     "science",
     "technology",
@@ -24,7 +26,7 @@ def _clean_url(url: str) -> str:
 @dataclass(frozen=True)
 class EduConfig:
     mode: TargetEnv = "local"
-    local_api_url: str = "http://localhost:8000/api"
+    local_api_url: str = DEFAULT_LOCAL_API_URL
     edge_api_url: str = "https://eduos-worker.shepherdn.workers.dev/api"
     frontend_url: str = "http://localhost:3001"
     timeout_seconds: float = 10.0
@@ -58,7 +60,7 @@ def load_config() -> EduConfig:
 
     return EduConfig(
         mode=mode,
-        local_api_url=_clean_url(os.environ.get("EDU_LOCAL_API_URL", "http://localhost:8000/api")),
+        local_api_url=_clean_url(os.environ.get("EDU_LOCAL_API_URL", DEFAULT_LOCAL_API_URL)),
         edge_api_url=_clean_url(
             os.environ.get("EDU_EDGE_API_URL", "https://eduos-worker.shepherdn.workers.dev/api")
         ),

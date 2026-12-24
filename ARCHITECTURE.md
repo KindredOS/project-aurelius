@@ -254,3 +254,9 @@ Installed editable into `D:\shared\venv` from `pyproject.toml` and registered in
   - `edu agent checkin | list | latest | delete`: post, inspect, and clean up engineering/agent ops check-ins.
 - **`edu-mcp` Server (`edu_ops/mcp_server.py`):**
   - Official `MCPServer` over stdio (or `--transport streamable-http --port 8011`) with 3 resources (`edu://status`, `edu://diagnostics`, `edu://agent/latest`) and 8 tools (`edu_status`, `edu_diagnostics`, `edu_smoke_run`, `edu_subject_topics`, `edu_agent_checkins_list`, `edu_agent_checkin_latest`, `edu_agent_checkin_post`, and `confirm=True`-gated `edu_agent_checkin_delete`).
+
+---
+
+## 9. Always-On LAN Server (`kindred-server`)
+
+The lightweight `H1/edu_app.py` backend runs continuously on **`kindred-server`** (`192.168.12.180`) as `kindred-edu-api.service` (`127.0.0.1:8002`), reverse-proxied by Caddy on `:80` at `/api/edu/*` and `/health/edu`, alongside `kindred-serve.service` serving the static site on `:3000`. See [KINDRED_SERVER.md](KINDRED_SERVER.md) for SSH access, CLI/Vite wiring, deployment gotchas (`build/` vs `dist/` and `:3000` → `:80` CORS), and Day-2 troubleshooting.

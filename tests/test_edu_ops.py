@@ -27,6 +27,7 @@ from edu_ops.mcp_server import build_mcp_server  # noqa: E402
 @pytest.fixture()
 def test_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     monkeypatch.setenv("EDU_DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("EDU_LOCAL_API_URL", "http://localhost:8000/api")
     app = create_edu_app()
     return TestClient(app, base_url="http://localhost:8000")
 
@@ -195,3 +196,14 @@ def test_mcp_server_tools_resources_and_delete_safety(test_client: TestClient) -
         assert deleted_meta["deleted"] is True
 
     asyncio.run(exercise())
+
+
+def test_load_config_defaults_to_kindred_server(monkeypatch: pytest.MonkeyPatch) -> None:
+    from edu_ops.config import load_config
+
+    monkeypatch.delenv("EDU_LOCAL_API_URL", raising=False)
+    cfg = load_config()
+    assert cfg.local_api_url == "http://192.168.12.180/api"
+
+    monkeypatch.setenv("EDU_LOCAL_API_URL", "http://localhost:8000/api/")
+    assert load_config().local_api_url == "http://localhost:8000/api"

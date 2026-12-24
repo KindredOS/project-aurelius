@@ -16,13 +16,14 @@
 - [ ] **Confirm `/edu/register` password hashing:** Verify whether the backend accepts pre-hashed `pbkdf2$sha256$...` passwords during registration so `Onboarding.jsx` can call `pbkdf2ClientHash` just like `Login.jsx`.
 - [x] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
 - [ ] **Android release signing:** Provision release keystore and Play Store app listing metadata for `com.kindred.edu`.
+- [ ] **Pin `kindred-server` DHCP reservation:** Bind `192.168.12.180` to MAC `98:b7:85:22:bf:5f` on the T-Mobile `TMO-G5AR` router so LAN endpoints stay stable across reboots.
 
 ---
 
 ## 2. Quick Wins (<1 Hour — Safe Cleanup)
 
 - [x] **Rename workspace package:** Change `"name": "my-app"` in `package.json` to `"@kindred/edu-aia"` so `pnpm --filter` targets `Edu_AiA` cleanly.
-- [ ] **Update local launcher:** Change `launch_learning.bat` to use `pnpm dev` *(done)* and parameterize hardcoded `C:\Users\sheph\...` paths if shared across machines.
+- [x] **Update local launcher:** Updated `launch_learning.bat` to use `%~dp0`, `pnpm dev`, and probe always-on `kindred-server` (`/health/edu`) instead of starting a local Windows `H1` daemon.
 - [x] **Delete 57 `.backup` files and duplicate copies in `src/`:**
   - [x] All `*.backup` / `*.alt.backup` / `*.mono.backup` / `*.nuke.backup` / `*.dep.backup` files.
   - [x] `src/api/Admin copy.js`, `src/api/Science.alt.js`, `src/components/student/AdaptiveTextbook.module copy.css`, `src/pages/UserProfile/UserProfile.alt.css`, `src/pages/Login/Login_edu.jsx`.
@@ -113,3 +114,11 @@
   - [ ] Set `minifyEnabled true` in `android/app/build.gradle` (`release` buildType).
   - [ ] Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
   - [ ] Verify signed APK/AAB on physical Android device.
+
+---
+
+## 8. Always-On LAN Server (`kindred-server`)
+
+- [x] Wire day-to-day dev/ops tooling (`edu_ops/config.py`, gitignored `.env`, `launch_learning.bat`) to `http://192.168.12.180/api` (no local Windows `H1` daemon needed).
+- [ ] Migrate `:3000` on `kindred-server` from legacy `kindred-serve` (`build/`) to same-origin Caddy serving Vite `dist/` from `/var/www/kindred-edu` (requires interactive `sudo` TTY; see `KINDRED_SERVER.md` §4 Option B).
+- [ ] Optional: Add `EDU_CORS_ORIGINS` env var support to `H1/edu_app.py` (mirroring `H1/pdm_app.py`).
