@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+from pathlib import Path
 import sys
 from typing import Any, Callable, List, Optional
 
@@ -13,6 +14,7 @@ from rich.table import Table
 
 from .client import EduBackendClient, EduClientError
 from .config import SUBJECTS, TargetEnv
+from .curriculum import DEFAULT_DATA_DIR, validate_curriculum
 
 console = Console()
 err_console = Console(stderr=True)
@@ -35,7 +37,9 @@ app = typer.Typer(
     no_args_is_help=True,
 )
 agent_app = typer.Typer(help="Record, inspect, and clean up agent ops check-ins.")
+curriculum_app = typer.Typer(help="Validate and inspect local EDU OS curriculum assets.")
 app.add_typer(agent_app, name="agent")
+app.add_typer(curriculum_app, name="curriculum")
 
 
 def _state(ctx: typer.Context) -> CliState:
@@ -373,6 +377,83 @@ def agent_delete(
         _emit_json(data)
     else:
         console.print(f"[green]Deleted[/green] {data['id']}")
+
+
+@curriculum_app.command("check")
+def curriculum_check(
+    ctx: typer.Context,
+    subject: Optional[List[str]] = typer.Option(
+        None, "--subject", help="Subject(s) to check (repeatable). Defaults to all 6."
+    ),
+    module: Optional[List[str]] = typer.Option(
+        None, "--module", help="Module ID(s) to check (repeatable, e.g., module2)."
+    ),
+    strict: bool = typer.Option(
+        False, "--strict", help="Treat warnings (missing difficulty/sampleAnswer, orphan stubs) as failures."
+    ),
+    data_dir: Optional[Path] = typer.Option(
+        None, "--data-dir", help="Override curriculum data directory (defaults to public/data)."
+    ),
+) -> None:
+    """Validate topic links, markdown structure, zero-egress compliance, and quiz schemas."""
+    report = validate_curriculum(
+        data_dir=data_dir or DEFAULT_DATA_DIR,
+        subjects=subject,
+        modules=module,
+        strict=strict,
+    )
+    if _state(ctx).json_mode:
+        _emit_json(report)
+        if not report["ok"]:
+            raise typer.Exit(code=1)
+        return
+
+    summary = report["summary"]
+    table = Table(title="EDU OS Curriculum Validation")
+    table.add_column("Subject")
+    table.add_column("Modules", justify="right")
+    table.add_column("Lessons", justify="right")
+    table.add_column("Quizzes", justify="right")
+    table.add_column("Errors", justify="right")
+    table.add_column("Warnings", justify="right")
+    table.add_column("Orphans", justify="right")
+    for subj, stats in report["per_subject"].items():
+        err_style = "red" if stats["errors"] else "green"
+        warn_style = "yellow" if stats["warnings"] else "dim"
+        table.add_row(
+            subj,
+            str(stats["modules_checked"]),
+            f"{stats['lessons_valid']}/{stats['lessons_checked']}",
+            f"{stats['quizzes_valid']}/{stats['quizzes_checked']}",
+            f"[{err_style}]{stats['errors']}[/{err_style}]",
+            f"[{warn_style}]{stats['warnings']}[/{warn_style}]",
+            str(stats["orphans"]),
+        )
+    console.print(table)
+    console.print(
+        f"Total: {summary['lessons_valid']}/{summary['lessons_checked']} lessons valid, "
+        f"{summary['quizzes_valid']}/{summary['quizzes_checked']} quizzes valid, "
+        f"{summary['error_count']} error(s), {summary['warning_count']} warning(s), "
+        f"{summary['orphan_files']} orphan file(s)."
+    )
+
+    shown = 0
+    for item in report["errors"][:40]:
+        loc = item["path"] or item["subject"]
+        console.print(f"[red]ERROR[/red] [{item['code']}] {loc}: {item['message']}")
+        shown += 1
+    if len(report["errors"]) > 40:
+        console.print(f"[dim]... and {len(report['errors']) - 40} more error(s).[/dim]")
+    remaining = max(0, 40 - shown)
+    if remaining:
+        for item in report["warnings"][:remaining]:
+            loc = item["path"] or item["subject"]
+            console.print(f"[yellow]WARN[/yellow]  [{item['code']}] {loc}: {item['message']}")
+        if len(report["warnings"]) > remaining:
+            console.print(f"[dim]... and {len(report['warnings']) - remaining} more warning(s).[/dim]")
+
+    if not report["ok"]:
+        raise typer.Exit(code=1)
 
 
 def main() -> None:

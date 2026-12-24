@@ -304,7 +304,7 @@ export const getCorrectAnswerDisplayText = (question) => {
     case 'true-false':
       return question.correctAnswer ? 'True' : 'False';
     case 'short-answer':
-      return question.sampleAnswer || 'See explanation';
+      return question.sampleAnswer || question.correctAnswer || 'See explanation';
     case 'matching':
       return Object.entries(question.correctAnswer).map(([key, value]) => `${key}: ${value}`).join(', ');
     default:

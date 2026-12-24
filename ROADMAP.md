@@ -99,24 +99,41 @@ flowchart LR
 ---
 
 ## Phase 4 — Curriculum Completion & Mobile (Capacitor/Android) Release
-**Goal:** Complete remaining subject content and ship a hardened Android build.
+**Goal:** Complete remaining subject content with automated quality gating and ship a hardened Android build.
 
-- **Curriculum Parity:**
-  - Fill the **233 stub markdown lessons** (`arts`: 56, `engineering`: 56, `lifestyle`: 56, `technology`: 56, `math`: 9).
-  - Author the **32 missing module quizzes** (`arts`, `engineering`, `lifestyle`, `technology`: 8 module quizzes each).
+> [!IMPORTANT]
+> **Curriculum Design Philosophy (Mastery- & Engagement-Adaptive — Zero Gatekeeping):**
+> Kindred EDU OS does **not** gatekeep knowledge based on age, grade band, or rank. Every lesson begins with intuitive first principles and real-world anchors, introduces real domain terminology in context, and builds progressively into deeper mechanisms, tradeoffs, and open-ended synthesis so `AdaptiveTextbook` (`simplify`, `add_detail`, `contract`, `reframe`) and the local AI tutor adapt solely to demonstrated engagement and understanding. Quiz difficulty tiers (`easy`, `medium`, `hard`) reflect **conceptual reasoning depth** (intuition/recall → application/analysis → synthesis/transfer), never age or grade.
+
+- **Automated Curriculum Quality Gate (`edu curriculum check`):**
+  - Offline validator enforcing topic-to-markdown link integrity, clean UTF-8 (no mojibake), zero stubs (`<500 B` / placeholder markers), `>= 5` `##`/`###` headings, balanced `[Prompt Wrap Start]` / `[Prompt Wrap End]` and `[interactive element]` markers, zero external `http(s)://` URLs (zero-egress compliance), standard 25-question quiz objects (unique prompts, balanced reasoning-depth difficulty, both `correctAnswer` & `sampleAnswer` on `short-answer`), and orphan placeholder detection.
+- **Wave-Based Multi-Agent Curriculum Swarm (`run_workflow`):**
+  - **Wave 0 (Foundation):** `ROADMAP.md` / `HONEY_DO.md` refresh, `edu curriculum check` validator + unit tests, and quiz runtime schema alignment (`quizGenerator.jsx`, `quizValidation.js`).
+  - **Wave 1 (Canary — Pilot-Gold STEM Core):** Repair Science quizzes (`module1.json` deduplication, `module7.json` bare-array → object schema, short-answer/difficulty normalization) and finish Math (`module 2`: 7 referenced stubs, 2 unreferenced placeholder stubs removed, `overview.json` Q9 `correctAnswer: null` fix, `sampleAnswer` parity).
+  - **Wave 2 (Tech & Engineering Expansion):** Author `technology` (56 lessons `module 2`–`8` + 8 quizzes `module1`–`8`) and `engineering` (56 lessons `module 2`–`8` + 8 quizzes `module1`–`8`) in gated 4-module parallel batches.
+  - **Wave 3 (Arts & Lifestyle Expansion):** Author `arts` (56 lessons `module 2`–`8` + 8 quizzes `module1`–`8`) and `lifestyle` (56 lessons `module 2`–`8` + 8 quizzes `module1`–`8`) in gated 4-module parallel batches.
+- **Curriculum Totals (Verified Audit):**
+  - **231 referenced lesson stubs** (`math`: 7 in Module 2; `arts`, `engineering`, `lifestyle`, `technology`: 56 each in Modules 2–8), plus 2 unreferenced Math placeholder stubs.
+  - **32 missing module quizzes** (`arts`, `engineering`, `lifestyle`, `technology`: `module1.json`–`module8.json`) + **2 Science quiz repairs** (`module1.json`, `module7.json`) + `math/quiz/overview.json` Q9 fix + `short-answer` `correctAnswer`/`sampleAnswer` parity across existing quizzes.
 - **Android / Capacitor Hardening:**
   - Run `pnpm build` and `npx cap sync android` (`webDir: "dist"`).
   - Enable `minifyEnabled true` + ProGuard rules for `release` builds in `android/app/build.gradle`.
   - Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
   - Configure release signing keystore and bump `versionCode` / `versionName` for Play Store / distribution builds.
 
-**Exit Criteria:** All 6 subjects at 72/72 lessons and 9/9 quizzes (0 stubs, 0 broken links) and signed release APK/AAB verified on device.
+**Exit Criteria:** All 6 subjects pass `edu curriculum check --strict` (54/54 modules, 431/431 referenced lessons valid, 54/54 quizzes valid, 0 stubs, 0 broken links, 0 external URLs) and signed release APK/AAB verified on device.
 
 ---
 
-## Phase 4B — Tablet Pilot Readiness (Tablet + Hub)
-**Goal:** Prepare a reliable, secure multi-tablet classroom pilot connected to `kindred-server` (replacing dedicated hardware-attached Orange Pi nodes with tablets running `Edu_AiA`).
+## Phase 4B — Tablet Pilot Readiness (Walled-Garden Cheap Tablet + Hub)
+**Goal:** Prepare a reliable, secure multi-tablet classroom pilot on **cheap Android tablets over local Wi-Fi behind a zero-egress firewall** connected to `kindred-server` (replacing dedicated hardware-attached Orange Pi nodes).
 
+- **Walled-Garden Zero-Egress Frontend Gating (`EDGE`/Pilot Mode):**
+  - Gate/disable `<GoogleOAuthProvider>` (`src/App.jsx`, `src/pages/Login/Login.jsx`) so tablets never hang loading `accounts.google.com/gsi/client`.
+  - Gate Stripe/monetization worker calls (`SubscribeModal.jsx`, `SubscriptionCard.jsx`, `src/utils/stripeHelper.js`, `Onboarding.jsx`).
+  - Repoint `src/utils/issueHelper.js` from external Cloudflare worker to a local `H1` endpoint (`/api/edu/issues`).
+  - Fix `src/api/client.ts` so `EDGE` defaults to same-origin `/api` with zero external Cloudflare fallback.
+  - Remove unrouted legacy files referencing `@huggingface/inference` / `api.openai.com` (`CourseChat.jsx`, `ApiConfig.jsx`, `StoryBookPage.jsx`, `src/pages/Dashboard/legacy/*`).
 - **Server-Side AI Tutor (`/api/model/query`):**
   - Expose and Caddy-proxy `POST /api/model/query` backed by `kindred-server`'s RTX 5090 (Ollama/vLLM or a separate PyTorch 2.7+ `cu128` venv — never `torch==2.5.1+cu121`).
   - Replace the stubbed `/markdown/enhance` handler in `H1/api/Edu_AiA/` with real tutor calls.
@@ -125,11 +142,11 @@ flowchart LR
   - Gate/disable `isDebugGuest` dev login bypass in pilot builds.
 - **Tablet Delivery & Networking:**
   - Ship via Capacitor Android APK (`com.kindred.edu`) or same-origin Caddy-served PWA/browser on `:3000` (with TLS/HTTPS or explicit Android network-security config for LAN cleartext).
-  - Add runtime-configurable hub URL setting (avoid hardcoding a single LAN IP at build time), pin `kindred-server` DHCP reservation, compress 3–4 MB PNGs to WebP, and verify 10–11" tablet touch/landscape layouts and kiosk/pinning ergonomics.
+  - Add runtime-configurable hub URL setting (avoid hardcoding a single LAN IP at build time), pin `kindred-server` DHCP reservation, compress 3–4 MB PNGs to WebP (low-RAM cheap tablet budget), and verify 10–11" tablet touch/landscape layouts and kiosk/pinning ergonomics.
 - **Offline Resilience:**
   - Bundle `public/data/` locally in the APK, show hub connectivity status, and queue quiz/progress/chat writes during transient Wi-Fi drops.
 - **Pilot Curriculum Scope & Classroom Login:**
-  - Scope Pilot v1 to **Science (72/72, 9/9 quizzes)** and **Math (66/75 → fill remaining 9 stubs, 9/9 quizzes)**; badge/feature-flag incomplete Arts/Engineering/Lifestyle/Technology modules.
+  - Pilot v1 ships with **Wave 1 Pilot-Gold Science (72/72, 9/9 quizzes) and Math (71/71 referenced lessons, 9/9 quizzes)**; feature-flag/badge unfinished Wave 2–3 modules (Technology, Engineering, Arts, Lifestyle) until each wave passes `edu curriculum check --strict`.
   - Support low-friction classroom login (class code + student PIN/handle) without requiring student Google OAuth.
 
-**Exit Criteria:** Multiple tablets connect reliably to `kindred-server` over Wi-Fi with working AI tutoring, authenticated/isolated student data, zero stub lessons in pilot subjects, verified offline write queueing, and nightly backups of `/srv/kindred/H1/data/Edu_AiA`.
+**Exit Criteria:** Multiple zero-egress tablets connect reliably to `kindred-server` over local Wi-Fi with working AI tutoring, zero outbound internet requests, authenticated/isolated student data, zero stub lessons in pilot subjects, verified offline write queueing, and nightly backups of `/srv/kindred/H1/data/Edu_AiA`.

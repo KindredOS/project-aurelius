@@ -99,6 +99,9 @@ export const validateQuestionStructure = (question) => {
   }
   
   // Type-specific validation
+  const mcOrTfAnswer =
+    question.correctAnswer !== undefined ? question.correctAnswer : question.correct;
+
   switch (question.type) {
     case 'multiple-choice':
       if (!question.options || !Array.isArray(question.options)) {
@@ -107,21 +110,25 @@ export const validateQuestionStructure = (question) => {
         errors.push('Multiple choice questions must have at least 2 options');
       }
       
-      if (question.correct === undefined || question.correct === null) {
+      if (mcOrTfAnswer === undefined || mcOrTfAnswer === null) {
         errors.push('Multiple choice questions must have a correct answer index');
-      } else if (question.options && (question.correct >= question.options.length || question.correct < 0)) {
+      } else if (
+        typeof mcOrTfAnswer !== 'number' ||
+        !Number.isInteger(mcOrTfAnswer) ||
+        (question.options && (mcOrTfAnswer >= question.options.length || mcOrTfAnswer < 0))
+      ) {
         errors.push('Correct answer index must be valid for options array');
       }
       break;
       
     case 'true-false':
-      if (question.correct !== true && question.correct !== false) {
+      if (mcOrTfAnswer !== true && mcOrTfAnswer !== false) {
         errors.push('True/false questions must have a boolean correct answer');
       }
       break;
       
     case 'short-answer':
-      // Optional: validate sample answer exists
+      // Optional: validate sample/correct answer exists
       break;
       
     case 'matching':
@@ -133,6 +140,17 @@ export const validateQuestionStructure = (question) => {
             errors.push(`Matching pair ${index + 1} must have both left and right values`);
           }
         });
+        if (question.correctAnswer !== undefined) {
+          if (!question.correctAnswer || typeof question.correctAnswer !== 'object' || Array.isArray(question.correctAnswer)) {
+            errors.push('Matching questions must have a correctAnswer mapping object');
+          } else {
+            question.pairs.forEach((pair) => {
+              if (pair.left && pair.right && question.correctAnswer[pair.left] !== pair.right) {
+                errors.push(`Matching correctAnswer mismatch for "${pair.left}"`);
+              }
+            });
+          }
+        }
       }
       break;
       

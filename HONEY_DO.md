@@ -98,18 +98,21 @@
 
 ## 7. Curriculum & Mobile Release
 
-- [ ] **Fill 233 stub markdown lessons (`_Content coming soon._`):**
-  - [ ] `public/data/arts/markdown/` (56 stubs)
-  - [ ] `public/data/engineering/markdown/` (56 stubs)
-  - [ ] `public/data/lifestyle/markdown/` (56 stubs)
-  - [ ] `public/data/technology/markdown/` (56 stubs)
-  - [ ] `public/data/math/markdown/` (9 stubs)
-- [ ] **Author 32 missing module quizzes (`module1.json`–`module8.json`):**
-  - [ ] `public/data/arts/quiz/` (8 missing)
-  - [ ] `public/data/engineering/quiz/` (8 missing)
-  - [ ] `public/data/lifestyle/quiz/` (8 missing)
-  - [ ] `public/data/technology/quiz/` (8 missing)
-- [ ] **Capacitor Android Release:**
+- **Wave 0 — Curriculum Validator & Quiz Runtime Alignment:**
+  - [x] Add offline validator (`edu_ops/curriculum.py` + `edu curriculum check`) and pytest suite (`tests/test_curriculum_validator.py`).
+  - [x] Fix `short-answer` display fallback in `src/utils/quizGenerator.jsx` (`sampleAnswer || correctAnswer`) and align `src/utils/quizValidation.js` with `correctAnswer`.
+- **Wave 1 — Pilot-Gold STEM Core (Science + Math):**
+  - [ ] Repair `public/data/science/quiz/module1.json` (deduplicate to 25 unique Qs covering all 8 concepts) and `module7.json` (convert bare array to standard quiz object).
+  - [ ] Normalize Science quizzes (`overview.json`, `module2.json`–`module6.json`, `module8.json`): replace `"correctAnswer": "sample answer"` placeholders, ensure both `correctAnswer` and `sampleAnswer`, and add reasoning-depth `difficulty` tags.
+  - [ ] Author 7 referenced Math stubs in `public/data/math/markdown/module 2/` (`introduction_to_patterns.md`, `understanding_linear_functions.md`, `function_notation_and_models.md`, `inequalities_in_context.md`, `multiple_representations.md`, `interpreting_real_world.md`, `steam_and_skills.md`).
+  - [ ] Remove 2 unreferenced Math placeholder stubs (`module 2/hands_on_activities.md`, `module 3/exponents_and_powers.md`), fix `public/data/math/quiz/overview.json` Q9 (`correctAnswer: null`), and populate `sampleAnswer` on Math short-answer Qs.
+- **Wave 2 — Technology & Engineering Expansion (batched `run_workflow`):**
+  - [ ] `public/data/technology/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
+  - [ ] `public/data/engineering/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
+- **Wave 3 — Arts & Lifestyle Expansion (batched `run_workflow`):**
+  - [ ] `public/data/arts/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
+  - [ ] `public/data/lifestyle/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
+- **Capacitor Android Release:**
   - [ ] Run `pnpm build` and `npx cap sync android`.
   - [ ] Set `minifyEnabled true` in `android/app/build.gradle` (`release` buildType).
   - [ ] Set `android:allowBackup="false"` in `android/app/src/main/AndroidManifest.xml`.
@@ -125,8 +128,14 @@
 
 ---
 
-## 9. Tablet Pilot Readiness
+## 9. Tablet Pilot Readiness (Walled-Garden Zero-Egress)
 
+- [ ] **Walled-garden zero-egress frontend gating (`EDGE`/pilot mode):**
+  - [ ] Gate/disable `<GoogleOAuthProvider>` in `src/App.jsx` and `src/pages/Login/Login.jsx` so zero-egress tablets never load `accounts.google.com/gsi/client`.
+  - [ ] Fix `src/api/client.ts` so `EDGE` defaults to same-origin `/api` with zero Cloudflare fallback.
+  - [ ] Gate Stripe/monetization worker calls (`SubscribeModal.jsx`, `SubscriptionCard.jsx`, `src/utils/stripeHelper.js`, `Onboarding.jsx`).
+  - [ ] Repoint `src/utils/issueHelper.js` to a local `H1` endpoint (`/api/edu/issues`).
+  - [ ] Remove unrouted legacy files referencing `@huggingface/inference` / `api.openai.com` (`CourseChat.jsx`, `ApiConfig.jsx`, `StoryBookPage.jsx`, `src/pages/Dashboard/legacy/*`).
 - [ ] **AI tutor backend (`kindred-server` RTX 5090):**
   - [ ] Mount and Caddy-proxy `POST /api/model/query` using Ollama/vLLM or a separate PyTorch 2.7+ (`cu128`) venv.
   - [ ] Replace stubbed `/markdown/enhance` handler in `H1/api/Edu_AiA/` with real tutor inference.
@@ -138,13 +147,13 @@
   - [ ] Complete `:3000`/HTTPS same-origin Caddy migration on `kindred-server`.
   - [ ] Add runtime hub URL configuration (settings screen or QR onboarding) in `Edu_AiA` instead of hardcoding a LAN IP.
   - [ ] Configure Android TLS / cleartext network-security policy, `minifyEnabled true`, and `android:allowBackup="false"`.
-  - [ ] Verify 10–11" tablet touch/landscape ergonomics (plus kiosk/screen pinning) and compress remaining 3–4 MB PNGs to WebP.
+  - [ ] Verify 10–11" tablet touch/landscape ergonomics (plus kiosk/screen pinning) and compress remaining 3–4 MB PNGs to WebP (low-RAM cheap tablets).
 - [ ] **Offline resilience:**
   - [ ] Queue quiz, progress, and chat writes locally during Wi-Fi drops and replay on reconnect.
   - [ ] Surface a clear hub connectivity status badge in the UI.
 - [ ] **Pilot curriculum scope:**
-  - [ ] Finish the remaining 9 Math markdown stubs so Science + Math are 100% complete for Pilot v1.
-  - [ ] Feature-flag or clearly badge unfinished Arts, Engineering, Lifestyle, and Technology modules so students never hit `_Content coming soon._`.
+  - [ ] Complete Wave 1 Pilot-Gold Science + Math (`edu curriculum check --subject science --subject math --strict`).
+  - [ ] Feature-flag or clearly badge unfinished Arts, Engineering, Lifestyle, and Technology modules until Waves 2–3 pass strict validation.
 - [ ] **Classroom ops:**
   - [ ] Verify `contentSafety` staff-flag endpoint wiring and Teacher/Admin dashboard visibility.
   - [ ] Add simple classroom student login (class code + student PIN/handle) that does not require student Google OAuth.
