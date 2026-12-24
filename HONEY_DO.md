@@ -14,7 +14,7 @@
   - [ ] Require caller identity verification on `kos-monetization` Stripe worker endpoints (`/create-checkout-session`, `/customer-portal`).
   - [ ] Restrict `role: 'admin'` self-assignment during `POST /edu/register` (`Onboarding.jsx` `"school"` flow).
 - [ ] **Confirm `/edu/register` password hashing:** Verify whether the backend accepts pre-hashed `pbkdf2$sha256$...` passwords during registration so `Onboarding.jsx` can call `pbkdf2ClientHash` just like `Login.jsx`.
-- [ ] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
+- [x] **Push local commits:** `main` synced to `origin/main` (including Wave 0, Wave 1, and comprehensive roadmap handoff).
 - [ ] **Android release signing:** Provision release keystore and Play Store app listing metadata for `com.kindred.edu`.
 - [ ] **Pin `kindred-server` DHCP reservation:** Bind `192.168.12.180` to MAC `98:b7:85:22:bf:5f` on the T-Mobile `TMO-G5AR` router so LAN endpoints stay stable across reboots.
 
@@ -107,11 +107,11 @@
   - [x] Author 7 referenced Math stubs in `public/data/math/markdown/module 2/` (`introduction_to_patterns.md`, `understanding_linear_functions.md`, `function_notation_and_models.md`, `inequalities_in_context.md`, `multiple_representations.md`, `interpreting_real_world.md`, `steam_and_skills.md`).
   - [x] Remove 2 unreferenced Math placeholder stubs (`module 2/hands_on_activities.md`, `module 3/exponents_and_powers.md`), fix `public/data/math/quiz/overview.json` Q9 (`correctAnswer: null`), and populate `sampleAnswer` on Math short-answer Qs.
 - **Wave 2 — Technology & Engineering Expansion (batched `run_workflow`):**
-  - [ ] `public/data/technology/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
-  - [ ] `public/data/engineering/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
+  - [ ] `public/data/technology/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json` + `overview.json` difficulty tags).
+  - [ ] `public/data/engineering/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json` + `overview.json` short-answer & difficulty normalization).
 - **Wave 3 — Arts & Lifestyle Expansion (batched `run_workflow`):**
-  - [ ] `public/data/arts/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
-  - [ ] `public/data/lifestyle/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
+  - [ ] `public/data/arts/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json` + `overview.json` short-answer & difficulty normalization).
+  - [ ] `public/data/lifestyle/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json` + `overview.json` difficulty tags).
 - **Capacitor Android Release:**
   - [ ] Run `pnpm build` and `npx cap sync android`.
   - [ ] Set `minifyEnabled true` in `android/app/build.gradle` (`release` buildType).
