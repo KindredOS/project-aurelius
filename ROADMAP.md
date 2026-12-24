@@ -5,6 +5,11 @@
 - Untracked Math module 5–8 quizzes committed (`1e2c6aa`).
 - Critical/high fixes landed (`5c43812`): `AdaptiveTextbook` DOM XSS eliminated, `ProtectedRoute` role guards & `HashRouter` redirects added, `index.html` / `capacitor.config.json` / `launch_learning.bat` fixed, unused dependencies (`stripe`, `@stripe/stripe-js`, `cra-template`, `react-icons`) removed, hardcoded HuggingFace tokens & `eval()`/`new Function()` scrubbed, and broken Math Module 5 lesson link repaired.
 
+### Progress Snapshot (2026-12-23)
+- **Phase 1 foundation landed:** TypeScript (`allowJs: true`, `tsconfig.json`, `src/types/`), Tailwind CSS v4 (`@tailwindcss/vite`, `@theme`, `subject-themes.css`), Lucide `<AppIcon />` registry, and Vitest test setup.
+- **Phase 2 consolidation landed:** Unified `src/api/client.ts` and `src/api/subjects.ts` factory, `src/context/AuthContext.tsx`, unified `<SubjectDashboard />` preserving all 6 subject themes, and `React.lazy` route splitting (<500 kB main chunk).
+- **Always-on `kindred-server` integration wired (`0610ffb`):** `edu_ops/config.py`, `launch_learning.bat`, and gitignored `.env` target `http://192.168.12.180/api` (no local Windows `H1` daemon needed).
+
 ---
 
 ## Roadmap Overview
@@ -15,6 +20,7 @@ flowchart LR
   P1 --> P2["Phase 2: API, Auth & Subject Consolidation"]
   P2 --> P3["Phase 3: Incremental TS & Tailwind Migration"]
   P3 --> P4["Phase 4: Curriculum & Android Release"]
+  P4 --> P4B["Phase 4B: Tablet Pilot Readiness"]
 ```
 
 ---
@@ -105,3 +111,25 @@ flowchart LR
   - Configure release signing keystore and bump `versionCode` / `versionName` for Play Store / distribution builds.
 
 **Exit Criteria:** All 6 subjects at 72/72 lessons and 9/9 quizzes (0 stubs, 0 broken links) and signed release APK/AAB verified on device.
+
+---
+
+## Phase 4B — Tablet Pilot Readiness (Tablet + Hub)
+**Goal:** Prepare a reliable, secure multi-tablet classroom pilot connected to `kindred-server` (replacing dedicated hardware-attached Orange Pi nodes with tablets running `Edu_AiA`).
+
+- **Server-Side AI Tutor (`/api/model/query`):**
+  - Expose and Caddy-proxy `POST /api/model/query` backed by `kindred-server`'s RTX 5090 (Ollama/vLLM or a separate PyTorch 2.7+ `cu128` venv — never `torch==2.5.1+cu121`).
+  - Replace the stubbed `/markdown/enhance` handler in `H1/api/Edu_AiA/` with real tutor calls.
+- **Backend Security & Multi-Student Isolation (`H1/api/Edu_AiA/`):**
+  - Mirror `H1/api/PdM_AiA` pre-pilot hardening: JWT/Bearer auth middleware, RBAC enforcement on `/admin/*` & `/users/*`, restrict self-assigned `role: 'admin'` on `/register`, path-traversal guards on `email`/`filepath`, and atomic JSON or SQLite storage.
+  - Gate/disable `isDebugGuest` dev login bypass in pilot builds.
+- **Tablet Delivery & Networking:**
+  - Ship via Capacitor Android APK (`com.kindred.edu`) or same-origin Caddy-served PWA/browser on `:3000` (with TLS/HTTPS or explicit Android network-security config for LAN cleartext).
+  - Add runtime-configurable hub URL setting (avoid hardcoding a single LAN IP at build time), pin `kindred-server` DHCP reservation, compress 3–4 MB PNGs to WebP, and verify 10–11" tablet touch/landscape layouts and kiosk/pinning ergonomics.
+- **Offline Resilience:**
+  - Bundle `public/data/` locally in the APK, show hub connectivity status, and queue quiz/progress/chat writes during transient Wi-Fi drops.
+- **Pilot Curriculum Scope & Classroom Login:**
+  - Scope Pilot v1 to **Science (72/72, 9/9 quizzes)** and **Math (66/75 → fill remaining 9 stubs, 9/9 quizzes)**; badge/feature-flag incomplete Arts/Engineering/Lifestyle/Technology modules.
+  - Support low-friction classroom login (class code + student PIN/handle) without requiring student Google OAuth.
+
+**Exit Criteria:** Multiple tablets connect reliably to `kindred-server` over Wi-Fi with working AI tutoring, authenticated/isolated student data, zero stub lessons in pilot subjects, verified offline write queueing, and nightly backups of `/srv/kindred/H1/data/Edu_AiA`.

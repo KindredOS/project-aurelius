@@ -7,11 +7,12 @@
 ### Tech Stack
 | Layer | Current | Target |
 |---|---|---|
-| **UI Framework** | React `18.3.1` (JSX) | React `18.3.1` + TypeScript (`strict`) |
-| **Build Tool** | Vite `7.2.2` (`@vitejs/plugin-react`) | Vite `7.2.2` + `@tailwindcss/vite` + `vitest` |
-| **Routing** | `react-router-dom` `7.1.1` (`HashRouter`) | `HashRouter` + lazy-loaded role routes |
-| **Styling** | 63 CSS Modules + 3 global CSS + inline styles | Tailwind CSS v4 (`@theme` tokens) + UI kit |
-| **Icons** | `lucide-react` (`^0.511.0`) + UI emojis | Standardized `<AppIcon />` (`lucide-react`) |
+| **UI Framework** | React `18.3.1` + TypeScript (`allowJs: true`, Vitest) | React `18.3.1` + TypeScript (`strict`) |
+| **Build Tool** | Vite `7.2.2` (`@vitejs/plugin-react` + `@tailwindcss/vite`) | Vite `7.2.2` + `@tailwindcss/vite` + `vitest` |
+| **Routing** | `react-router-dom` `7.1.1` (`HashRouter`, lazy routes, `AuthContext`) | `HashRouter` + lazy-loaded role routes |
+| **Styling** | Tailwind CSS v4 (`@theme` + `subject-themes.css`) coexisting with legacy CSS Modules | Tailwind CSS v4 (`@theme` tokens) + UI kit |
+| **Icons** | `<AppIcon />` (`lucide-react` `^0.511.0`) + remaining textbook emojis | Standardized `<AppIcon />` (`lucide-react`) |
+| **API & Dashboards** | Unified `src/api/client.ts` & `src/api/subjects.ts` + unified `<SubjectDashboard />` | Typed `apiFetch` + domain APIs + unified dashboards |
 | **Mobile Wrapper** | Capacitor `7.4.3` (Android `com.kindred.edu`) | Capacitor `7.4.3` (`webDir: "dist"`, release-hardened) |
 | **Package Manager** | `pnpm` workspace (`kindi-dev`) | `pnpm` workspace (`kindi-dev`, shared lockfile) |
 
@@ -35,22 +36,22 @@ packages:
 
 - **Shared Root Dependencies:** The workspace root (`../package.json`) installs shared dependencies including `dotenv`, `lucide-react`, `reactflow`, and `uuid`, while `../pnpm-lock.yaml` is the single source of truth for dependency resolution across all Kindred AiA apps.
 - **Package Manager Rules:**
-  - Always run workspace scripts and installs via **`pnpm`** (`pnpm dev`, `pnpm build`, `pnpm add -D <pkg>`, `pnpm --filter edu-aia ...`).
+  - Always run workspace scripts and installs via **`pnpm`** (`pnpm dev`, `pnpm build`, `pnpm add -D <pkg>`, `pnpm --filter @kindred/edu-aia ...`).
   - **Never run `npm install` or commit a local `package-lock.json` inside `Edu_AiA`.**
-  - **Planned package rename:** Rename `package.json` `"name"` from `"my-app"` to `"@kindred/edu-aia"` (or `"edu-aia"`) so `pnpm --filter` commands target this app unambiguously without colliding with sibling `Template_AiA` or other packages.
+  - **Package name:** `package.json` `"name"` is already set to `"@kindred/edu-aia"` so `pnpm --filter` targets this app unambiguously within `kindi-dev`.
 
 ---
 
 ## 3. Runtime & Deployment Modes
 
-`src/api/ApiMaster.js` resolves `API_BASE` from `import.meta.env.VITE_API_URL` and `import.meta.env.VITE_MODE`:
+`src/api/client.ts` (with `src/api/ApiMaster.ts` as a compatibility shim) resolves `API_BASE` from `import.meta.env.VITE_API_URL` and `import.meta.env.VITE_MODE`:
 
 | `VITE_MODE` | API Base | Behavior & Notes |
 |---|---|---|
-| `LOCAL` *(default)* | `http://localhost:8000/api` | Targets local FastAPI (`H1`) backend via Vite dev server (`localhost:3001`). |
+| `LOCAL` *(default)* | `http://192.168.12.180/api` *(dev `.env` & `edu_ops` default)*; fallback `http://localhost:8000/api` | Targets always-on `kindred-server` (`H1/edu_app.py`) over LAN without a local Windows `H1` daemon. Falls back to `http://localhost:8000/api` when `VITE_API_URL` is unset or when running a local `H1`. |
 | `CLOUD` | `https://eduos-worker.shepherdn.workers.dev/api` | Targets Cloudflare Worker API in production web deployments. |
-| `EDGE` | `http://localhost:8000/api` (or `VITE_API_URL`) | Offline / Kindred Edge mode; subject dashboards unlock local curriculum without cloud subscription checks. |
-| **Mobile (Android)** | Configured at build time | Bundled via `pnpm build` into `dist/` and synced into `android/` via `npx cap sync android` (`capacitor.config.json`). |
+| `EDGE` | `http://192.168.12.180/api` (or `VITE_API_URL` / `http://localhost:8000/api`) | Offline / Kindred Edge mode; subject dashboards unlock local curriculum without cloud subscription checks. |
+| **Mobile (Android)** | Configured at build time *(target: runtime hub URL setting)* | Bundled via `pnpm build` into `dist/` and synced into `android/` via `npx cap sync android` (`capacitor.config.json`). |
 
 External worker integrations:
 - **Monetization (Stripe Checkout & Customer Portal):** `https://kos-monetization.shepherdn.workers.dev` (`src/utils/stripeHelper.js`, `src/components/SubscriptionCard.jsx`)
@@ -260,3 +261,37 @@ Installed editable into `D:\shared\venv` from `pyproject.toml` and registered in
 ## 9. Always-On LAN Server (`kindred-server`)
 
 The lightweight `H1/edu_app.py` backend runs continuously on **`kindred-server`** (`192.168.12.180`) as `kindred-edu-api.service` (`127.0.0.1:8002`), reverse-proxied by Caddy on `:80` at `/api/edu/*` and `/health/edu`, alongside `kindred-serve.service` serving the static site on `:3000`. See [KINDRED_SERVER.md](KINDRED_SERVER.md) for SSH access, CLI/Vite wiring, deployment gotchas (`build/` vs `dist/` and `:3000` → `:80` CORS), and Day-2 troubleshooting.
+
+---
+
+## 10. Tablet Pilot Target Architecture
+
+For classroom/pilot deployments, `Edu_AiA` uses a **Tablet + Hub** topology rather than dedicated hardware-attached edge compute nodes (such as an Orange Pi wired to diagnostic equipment):
+
+```mermaid
+flowchart LR
+  subgraph Tablets["Student & Teacher Tablets"]
+    T1["Tablet Client (Edu_AiA)<br/>Capacitor Android APK (com.kindred.edu)<br/>or locked-down Browser / PWA"]
+    Static["Bundled Curriculum<br/>public/data/<subject>/"]
+    Queue["Offline Write Queue<br/>(quiz, progress, chat drafts)"]
+    T1 --> Static
+    T1 --> Queue
+  end
+
+  subgraph Hub["Always-On Kindred Server / Classroom Hub"]
+    Caddy["Caddy Reverse Proxy<br/>(same-origin HTTPS / HTTP)"]
+    EduAPI["H1/edu_app.py<br/>(/api/edu/*, JWT/RBAC, atomic/SQLite storage)"]
+    LLM["Local AI Tutor Runtime<br/>(/api/model/query on RTX 5090)"]
+    Caddy --> EduAPI
+    Caddy --> LLM
+  end
+
+  Cloud["Optional Cloud Sync<br/>(eduos-worker / backups)"]
+
+  T1 <-->|"Classroom Wi-Fi / LAN"| Caddy
+  EduAPI -.->|"Optional async sync"| Cloud
+```
+
+- **Tablet Role (Interactive Client):** Runs the `Edu_AiA` frontend (`com.kindred.edu` Android APK via Capacitor or a same-origin browser/PWA), carries static curriculum assets (`public/data/`) locally for snappy loading and brief Wi-Fi dropouts, and queues student writes when disconnected.
+- **Server / Hub Role (Shared State & Compute):** `kindred-server` hosts `H1/edu_app.py` (user/role auth, persistent student progress, teacher/admin dashboards, safety flags), Caddy reverse proxying, and local GPU AI tutor inference on the RTX 5090 (`/api/model/query`).
+- **Why this differs from hardware edge nodes:** Because there is no industrial diagnostic sensor bus to wire to a single Orange Pi, tablets serve as low-friction, multi-seat endpoints while centralized persistence, classroom visibility, and LLM tutoring stay on the hub.

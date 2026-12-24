@@ -14,7 +14,7 @@
   - [ ] Require caller identity verification on `kos-monetization` Stripe worker endpoints (`/create-checkout-session`, `/customer-portal`).
   - [ ] Restrict `role: 'admin'` self-assignment during `POST /edu/register` (`Onboarding.jsx` `"school"` flow).
 - [ ] **Confirm `/edu/register` password hashing:** Verify whether the backend accepts pre-hashed `pbkdf2$sha256$...` passwords during registration so `Onboarding.jsx` can call `pbkdf2ClientHash` just like `Login.jsx`.
-- [x] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
+- [ ] **Push local commits:** Review `git log origin/main..HEAD` and run `git push origin main` when ready.
 - [ ] **Android release signing:** Provision release keystore and Play Store app listing metadata for `com.kindred.edu`.
 - [ ] **Pin `kindred-server` DHCP reservation:** Bind `192.168.12.180` to MAC `98:b7:85:22:bf:5f` on the T-Mobile `TMO-G5AR` router so LAN endpoints stay stable across reboots.
 
@@ -122,3 +122,30 @@
 - [x] Wire day-to-day dev/ops tooling (`edu_ops/config.py`, gitignored `.env`, `launch_learning.bat`) to `http://192.168.12.180/api` (no local Windows `H1` daemon needed).
 - [ ] Migrate `:3000` on `kindred-server` from legacy `kindred-serve` (`build/`) to same-origin Caddy serving Vite `dist/` from `/var/www/kindred-edu` (requires interactive `sudo` TTY; see `KINDRED_SERVER.md` §4 Option B).
 - [ ] Optional: Add `EDU_CORS_ORIGINS` env var support to `H1/edu_app.py` (mirroring `H1/pdm_app.py`).
+
+---
+
+## 9. Tablet Pilot Readiness
+
+- [ ] **AI tutor backend (`kindred-server` RTX 5090):**
+  - [ ] Mount and Caddy-proxy `POST /api/model/query` using Ollama/vLLM or a separate PyTorch 2.7+ (`cu128`) venv.
+  - [ ] Replace stubbed `/markdown/enhance` handler in `H1/api/Edu_AiA/` with real tutor inference.
+- [ ] **Pre-pilot security hardening (`H1/api/Edu_AiA/`):**
+  - [ ] Mirror `H1/api/PdM_AiA` JWT/Bearer auth, RBAC, scrypt hashing, and SQLite/atomic persistence work.
+  - [ ] Add path-traversal validation for `email` and `filepath` in subject routers (`science.py`, etc.).
+  - [ ] Disable `isDebugGuest` dev login bypass in pilot/production builds.
+- [ ] **Tablet packaging & networking:**
+  - [ ] Complete `:3000`/HTTPS same-origin Caddy migration on `kindred-server`.
+  - [ ] Add runtime hub URL configuration (settings screen or QR onboarding) in `Edu_AiA` instead of hardcoding a LAN IP.
+  - [ ] Configure Android TLS / cleartext network-security policy, `minifyEnabled true`, and `android:allowBackup="false"`.
+  - [ ] Verify 10–11" tablet touch/landscape ergonomics (plus kiosk/screen pinning) and compress remaining 3–4 MB PNGs to WebP.
+- [ ] **Offline resilience:**
+  - [ ] Queue quiz, progress, and chat writes locally during Wi-Fi drops and replay on reconnect.
+  - [ ] Surface a clear hub connectivity status badge in the UI.
+- [ ] **Pilot curriculum scope:**
+  - [ ] Finish the remaining 9 Math markdown stubs so Science + Math are 100% complete for Pilot v1.
+  - [ ] Feature-flag or clearly badge unfinished Arts, Engineering, Lifestyle, and Technology modules so students never hit `_Content coming soon._`.
+- [ ] **Classroom ops:**
+  - [ ] Verify `contentSafety` staff-flag endpoint wiring and Teacher/Admin dashboard visibility.
+  - [ ] Add simple classroom student login (class code + student PIN/handle) that does not require student Google OAuth.
+  - [ ] Set up nightly backups of `/srv/kindred/H1/data/Edu_AiA` on `kindred-server`.
