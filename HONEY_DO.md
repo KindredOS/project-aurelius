@@ -102,10 +102,10 @@
   - [x] Add offline validator (`edu_ops/curriculum.py` + `edu curriculum check`) and pytest suite (`tests/test_curriculum_validator.py`).
   - [x] Fix `short-answer` display fallback in `src/utils/quizGenerator.jsx` (`sampleAnswer || correctAnswer`) and align `src/utils/quizValidation.js` with `correctAnswer`.
 - **Wave 1 — Pilot-Gold STEM Core (Science + Math):**
-  - [ ] Repair `public/data/science/quiz/module1.json` (deduplicate to 25 unique Qs covering all 8 concepts) and `module7.json` (convert bare array to standard quiz object).
-  - [ ] Normalize Science quizzes (`overview.json`, `module2.json`–`module6.json`, `module8.json`): replace `"correctAnswer": "sample answer"` placeholders, ensure both `correctAnswer` and `sampleAnswer`, and add reasoning-depth `difficulty` tags.
-  - [ ] Author 7 referenced Math stubs in `public/data/math/markdown/module 2/` (`introduction_to_patterns.md`, `understanding_linear_functions.md`, `function_notation_and_models.md`, `inequalities_in_context.md`, `multiple_representations.md`, `interpreting_real_world.md`, `steam_and_skills.md`).
-  - [ ] Remove 2 unreferenced Math placeholder stubs (`module 2/hands_on_activities.md`, `module 3/exponents_and_powers.md`), fix `public/data/math/quiz/overview.json` Q9 (`correctAnswer: null`), and populate `sampleAnswer` on Math short-answer Qs.
+  - [x] Repair `public/data/science/quiz/module1.json` (deduplicate to 25 unique Qs covering all 8 concepts) and `module7.json` (convert bare array to standard quiz object).
+  - [x] Normalize Science quizzes (`overview.json`, `module2.json`–`module6.json`, `module8.json`): replace `"correctAnswer": "sample answer"` placeholders, ensure both `correctAnswer` and `sampleAnswer`, and add reasoning-depth `difficulty` tags.
+  - [x] Author 7 referenced Math stubs in `public/data/math/markdown/module 2/` (`introduction_to_patterns.md`, `understanding_linear_functions.md`, `function_notation_and_models.md`, `inequalities_in_context.md`, `multiple_representations.md`, `interpreting_real_world.md`, `steam_and_skills.md`).
+  - [x] Remove 2 unreferenced Math placeholder stubs (`module 2/hands_on_activities.md`, `module 3/exponents_and_powers.md`), fix `public/data/math/quiz/overview.json` Q9 (`correctAnswer: null`), and populate `sampleAnswer` on Math short-answer Qs.
 - **Wave 2 — Technology & Engineering Expansion (batched `run_workflow`):**
   - [ ] `public/data/technology/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
   - [ ] `public/data/engineering/` (56 stubs in `module 2`–`8` + 8 quizzes `module1.json`–`module8.json`).
@@ -152,7 +152,7 @@
   - [ ] Queue quiz, progress, and chat writes locally during Wi-Fi drops and replay on reconnect.
   - [ ] Surface a clear hub connectivity status badge in the UI.
 - [ ] **Pilot curriculum scope:**
-  - [ ] Complete Wave 1 Pilot-Gold Science + Math (`edu curriculum check --subject science --subject math --strict`).
+  - [x] Complete Wave 1 Pilot-Gold Science + Math (`edu curriculum check --subject science --subject math --strict`).
   - [ ] Feature-flag or clearly badge unfinished Arts, Engineering, Lifestyle, and Technology modules until Waves 2–3 pass strict validation.
 - [ ] **Classroom ops:**
   - [ ] Verify `contentSafety` staff-flag endpoint wiring and Teacher/Admin dashboard visibility.

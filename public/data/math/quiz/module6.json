@@ -9,7 +9,16 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["algorithmic-thinking", "discrete-structures", "combinatorics-probability", "limits-continuity", "derivatives", "integrals", "graphical-interpretation", "applied-calculus"]
+    "contentBlocks": [
+      "algorithmic-thinking",
+      "discrete-structures",
+      "combinatorics-probability",
+      "limits-continuity",
+      "derivatives",
+      "integrals",
+      "graphical-interpretation",
+      "applied-calculus"
+    ]
   },
   "questions": [
     {
@@ -19,6 +28,7 @@
       "contentBlock": "algorithmic-thinking",
       "question": "What is an algorithm?",
       "correctAnswer": "An algorithm is a step-by-step procedure or set of instructions for solving a problem or completing a task. It's a precise sequence of operations that produces a result.",
+      "sampleAnswer": "An algorithm is a step-by-step procedure or set of instructions for solving a problem or completing a task. It's a precise sequence of operations that produces a result.",
       "explanation": "Algorithms are fundamental to computer science, mathematics, and problem-solving - they provide systematic approaches to tasks."
     },
     {
@@ -43,6 +53,7 @@
       "contentBlock": "algorithmic-thinking",
       "question": "What is a flowchart and why is it useful?",
       "correctAnswer": "A flowchart is a visual diagram that represents the steps and decisions in an algorithm or process using shapes and arrows. It's useful for planning logic, identifying problems, and communicating procedures clearly.",
+      "sampleAnswer": "A flowchart is a visual diagram that represents the steps and decisions in an algorithm or process using shapes and arrows. It's useful for planning logic, identifying problems, and communicating procedures clearly.",
       "explanation": "Flowcharts make complex logical processes visible and easier to understand, debug, and improve."
     },
     {
@@ -67,6 +78,7 @@
       "contentBlock": "discrete-structures",
       "question": "What are discrete structures in mathematics?",
       "correctAnswer": "Discrete structures are mathematical objects with distinct, separate values rather than continuous ranges. Examples include integers, graphs, trees, sets, and logic statements - countable rather than measurable.",
+      "sampleAnswer": "Discrete structures are mathematical objects with distinct, separate values rather than continuous ranges. Examples include integers, graphs, trees, sets, and logic statements - countable rather than measurable.",
       "explanation": "Discrete mathematics underpins computer science, dealing with countable, distinct objects and relationships."
     },
     {
@@ -91,6 +103,7 @@
       "contentBlock": "discrete-structures",
       "question": "How are decision trees used in problem-solving?",
       "correctAnswer": "Decision trees map out all possible outcomes and choices in a branching structure, helping visualize options, calculate probabilities, and make optimal decisions by evaluating each path's consequences.",
+      "sampleAnswer": "Decision trees map out all possible outcomes and choices in a branching structure, helping visualize options, calculate probabilities, and make optimal decisions by evaluating each path's consequences.",
       "explanation": "Decision trees are powerful tools in AI, game theory, and strategic planning for analyzing sequential decisions."
     },
     {
@@ -115,6 +128,7 @@
       "contentBlock": "combinatorics-probability",
       "question": "What is the difference between permutations and combinations?",
       "correctAnswer": "Permutations count arrangements where order matters (like race winners: 1st, 2nd, 3rd). Combinations count selections where order doesn't matter (like choosing team members). Permutations: nPr = n!/(n-r)!; Combinations: nCr = n!/(r!(n-r)!).",
+      "sampleAnswer": "Permutations count arrangements where order matters (like race winners: 1st, 2nd, 3rd). Combinations count selections where order doesn't matter (like choosing team members). Permutations: nPr = n!/(n-r)!; Combinations: nCr = n!/(r!(n-r)!).",
       "explanation": "Understanding when order matters is crucial for counting correctly in probability and decision problems."
     },
     {
@@ -139,6 +153,7 @@
       "contentBlock": "combinatorics-probability",
       "question": "What is conditional probability?",
       "correctAnswer": "Conditional probability is the probability of an event occurring given that another event has already occurred. Written as P(A|B), it represents the probability of A given B. Formula: P(A|B) = P(A and B)/P(B).",
+      "sampleAnswer": "Conditional probability is the probability of an event occurring given that another event has already occurred. Written as P(A|B), it represents the probability of A given B. Formula: P(A|B) = P(A and B)/P(B).",
       "explanation": "Conditional probability is essential for understanding dependent events and updating beliefs with new information."
     },
     {
@@ -163,6 +178,7 @@
       "contentBlock": "limits-continuity",
       "question": "What does it mean for a function to be continuous at a point?",
       "correctAnswer": "A function is continuous at a point if there are no breaks, jumps, or holes at that point. Formally, the limit as x approaches the point equals the function's value at that point. You can draw it without lifting your pencil.",
+      "sampleAnswer": "A function is continuous at a point if there are no breaks, jumps, or holes at that point. Formally, the limit as x approaches the point equals the function's value at that point. You can draw it without lifting your pencil.",
       "explanation": "Continuity means smooth, uninterrupted behavior - essential for many calculus theorems and real-world modeling."
     },
     {
@@ -187,6 +203,7 @@
       "contentBlock": "derivatives",
       "question": "What does a derivative measure?",
       "correctAnswer": "A derivative measures the instantaneous rate of change of a function at a point - how fast the output is changing relative to the input at that exact moment. It's the slope of the tangent line to the curve.",
+      "sampleAnswer": "A derivative measures the instantaneous rate of change of a function at a point - how fast the output is changing relative to the input at that exact moment. It's the slope of the tangent line to the curve.",
       "explanation": "Derivatives are fundamental to calculus, describing velocity, acceleration, growth rates, and optimization."
     },
     {
@@ -211,6 +228,7 @@
       "contentBlock": "derivatives",
       "question": "What is the power rule for derivatives?",
       "correctAnswer": "The power rule states that if f(x) = x^n, then f'(x) = nx^(n-1). Multiply by the exponent and reduce the exponent by one. For example, if f(x) = x³, then f'(x) = 3x².",
+      "sampleAnswer": "The power rule states that if f(x) = x^n, then f'(x) = nx^(n-1). Multiply by the exponent and reduce the exponent by one. For example, if f(x) = x³, then f'(x) = 3x².",
       "explanation": "The power rule is the most basic and frequently used differentiation rule, making derivative calculations efficient."
     },
     {
@@ -235,6 +253,7 @@
       "contentBlock": "integrals",
       "question": "What does an integral represent?",
       "correctAnswer": "An integral represents accumulation or total change. Geometrically, it's the area under a curve. It's the reverse of differentiation, answering questions about total distance, accumulated quantity, or total change.",
+      "sampleAnswer": "An integral represents accumulation or total change. Geometrically, it's the area under a curve. It's the reverse of differentiation, answering questions about total distance, accumulated quantity, or total change.",
       "explanation": "Integration is fundamental for calculating totals, areas, volumes, and accumulated quantities from rates of change."
     },
     {
@@ -259,6 +278,7 @@
       "contentBlock": "integrals",
       "question": "What is the Fundamental Theorem of Calculus?",
       "correctAnswer": "The Fundamental Theorem connects differentiation and integration, showing they are inverse operations. It states that the integral of a derivative gives back the original function (plus a constant), and that definite integrals can be evaluated using antiderivatives.",
+      "sampleAnswer": "The Fundamental Theorem connects differentiation and integration, showing they are inverse operations. It states that the integral of a derivative gives back the original function (plus a constant), and that definite integrals can be evaluated using antiderivatives.",
       "explanation": "This theorem unifies the two main branches of calculus and provides practical methods for computing integrals."
     },
     {
@@ -283,6 +303,7 @@
       "contentBlock": "graphical-interpretation",
       "question": "How can you tell from a graph where a function is increasing or decreasing?",
       "correctAnswer": "A function is increasing where the graph rises from left to right (positive slope/derivative) and decreasing where it falls from left to right (negative slope/derivative). Look at the direction the curve moves as x increases.",
+      "sampleAnswer": "A function is increasing where the graph rises from left to right (positive slope/derivative) and decreasing where it falls from left to right (negative slope/derivative). Look at the direction the curve moves as x increases.",
       "explanation": "Visual analysis of graphs provides intuitive understanding of function behavior and rates of change."
     },
     {

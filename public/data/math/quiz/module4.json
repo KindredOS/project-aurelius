@@ -9,7 +9,16 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["rational-expressions-intro", "rational-operations", "analyzing-data", "visualizing-data", "volume-surface-area", "statistics-variability", "best-fit-probability", "communicating-findings"]
+    "contentBlocks": [
+      "rational-expressions-intro",
+      "rational-operations",
+      "analyzing-data",
+      "visualizing-data",
+      "volume-surface-area",
+      "statistics-variability",
+      "best-fit-probability",
+      "communicating-findings"
+    ]
   },
   "questions": [
     {
@@ -19,6 +28,7 @@
       "contentBlock": "rational-expressions-intro",
       "question": "What is a rational expression?",
       "correctAnswer": "A rational expression is a fraction where both the numerator and denominator are polynomials. It's the ratio of two algebraic expressions, like 3x/5 or (x²+2x)/(x-1).",
+      "sampleAnswer": "A rational expression is a fraction where both the numerator and denominator are polynomials. It's the ratio of two algebraic expressions, like 3x/5 or (x²+2x)/(x-1).",
       "explanation": "Rational expressions extend the concept of fractions to include variables, allowing us to represent complex relationships algebraically."
     },
     {
@@ -43,6 +53,7 @@
       "contentBlock": "rational-expressions-intro",
       "question": "How do you simplify a rational expression?",
       "correctAnswer": "Factor both the numerator and denominator completely, then cancel any common factors that appear in both. The result is the simplified form, noting any restrictions where the original denominator equals zero.",
+      "sampleAnswer": "Factor both the numerator and denominator completely, then cancel any common factors that appear in both. The result is the simplified form, noting any restrictions where the original denominator equals zero.",
       "explanation": "Simplifying rational expressions follows the same principles as simplifying numerical fractions, but requires factoring polynomials."
     },
     {
@@ -67,6 +78,7 @@
       "contentBlock": "rational-operations",
       "question": "What is the process for multiplying rational expressions?",
       "correctAnswer": "Multiply the numerators together and multiply the denominators together. It's often helpful to factor first and cancel common factors before multiplying to simplify the work.",
+      "sampleAnswer": "Multiply the numerators together and multiply the denominators together. It's often helpful to factor first and cancel common factors before multiplying to simplify the work.",
       "explanation": "Multiplication of rational expressions follows the same rule as multiplying fractions: (a/b) × (c/d) = (ac)/(bd)."
     },
     {
@@ -91,6 +103,7 @@
       "contentBlock": "analyzing-data",
       "question": "What is the mean of a data set and how do you calculate it?",
       "correctAnswer": "The mean is the average of all values in a data set. Calculate it by adding all values together and dividing by the number of values.",
+      "sampleAnswer": "The mean is the average of all values in a data set. Calculate it by adding all values together and dividing by the number of values.",
       "explanation": "The mean represents the central tendency of data and is one of the most commonly used statistical measures."
     },
     {
@@ -115,6 +128,7 @@
       "contentBlock": "analyzing-data",
       "question": "What does the range of a data set tell you?",
       "correctAnswer": "The range measures the spread of data by showing the difference between the maximum and minimum values. It gives a simple measure of variability or how spread out the data is.",
+      "sampleAnswer": "The range measures the spread of data by showing the difference between the maximum and minimum values. It gives a simple measure of variability or how spread out the data is.",
       "explanation": "Range is the simplest measure of spread, though it only considers the two extreme values."
     },
     {
@@ -139,6 +153,7 @@
       "contentBlock": "visualizing-data",
       "question": "What type of graph is best for showing how data changes over time?",
       "correctAnswer": "A line graph or time series plot is best for showing changes over time because it clearly displays trends, patterns, and how values increase or decrease across time periods.",
+      "sampleAnswer": "A line graph or time series plot is best for showing changes over time because it clearly displays trends, patterns, and how values increase or decrease across time periods.",
       "explanation": "Line graphs connect data points to show continuous change, making them ideal for temporal data."
     },
     {
@@ -163,6 +178,7 @@
       "contentBlock": "visualizing-data",
       "question": "When would you use a scatter plot?",
       "correctAnswer": "Use a scatter plot to display the relationship between two quantitative variables and to see if there's a correlation or pattern between them. Each point represents one data observation.",
+      "sampleAnswer": "Use a scatter plot to display the relationship between two quantitative variables and to see if there's a correlation or pattern between them. Each point represents one data observation.",
       "explanation": "Scatter plots reveal relationships, correlations, and trends between two variables that other graphs cannot show as clearly."
     },
     {
@@ -187,6 +203,7 @@
       "contentBlock": "volume-surface-area",
       "question": "What is the formula for the volume of a rectangular prism?",
       "correctAnswer": "V = length × width × height or V = lwh. Volume measures the space inside a three-dimensional object in cubic units.",
+      "sampleAnswer": "V = length × width × height or V = lwh. Volume measures the space inside a three-dimensional object in cubic units.",
       "explanation": "Volume of rectangular prisms is found by multiplying all three dimensions, representing how many unit cubes fit inside."
     },
     {
@@ -211,6 +228,7 @@
       "contentBlock": "volume-surface-area",
       "question": "What is surface area and why is it important?",
       "correctAnswer": "Surface area is the total area of all surfaces of a three-dimensional object. It's important for calculating materials needed for covering or painting objects, heat transfer, and packaging design.",
+      "sampleAnswer": "Surface area is the total area of all surfaces of a three-dimensional object. It's important for calculating materials needed for covering or painting objects, heat transfer, and packaging design.",
       "explanation": "Surface area has practical applications in manufacturing, construction, and real-world problem-solving."
     },
     {
@@ -235,6 +253,7 @@
       "contentBlock": "statistics-variability",
       "question": "What does standard deviation measure?",
       "correctAnswer": "Standard deviation measures how spread out the data values are from the mean. A larger standard deviation indicates more variability or spread in the data, while a smaller one indicates values are clustered closer to the mean.",
+      "sampleAnswer": "Standard deviation measures how spread out the data values are from the mean. A larger standard deviation indicates more variability or spread in the data, while a smaller one indicates values are clustered closer to the mean.",
       "explanation": "Standard deviation is a key measure of variability that quantifies the typical distance of data points from the mean."
     },
     {
@@ -259,6 +278,7 @@
       "contentBlock": "best-fit-probability",
       "question": "What is a line of best fit and what does it show?",
       "correctAnswer": "A line of best fit (or trend line) is a straight line drawn through a scatter plot that best represents the relationship between two variables. It shows the general trend and can be used to make predictions.",
+      "sampleAnswer": "A line of best fit (or trend line) is a straight line drawn through a scatter plot that best represents the relationship between two variables. It shows the general trend and can be used to make predictions.",
       "explanation": "Lines of best fit help identify patterns in data and make predictions based on observed relationships."
     },
     {
@@ -283,6 +303,7 @@
       "contentBlock": "best-fit-probability",
       "question": "How do you calculate the probability of an event?",
       "correctAnswer": "Probability = (number of favorable outcomes) / (total number of possible outcomes). Express as a fraction, decimal, or percentage between 0 and 1.",
+      "sampleAnswer": "Probability = (number of favorable outcomes) / (total number of possible outcomes). Express as a fraction, decimal, or percentage between 0 and 1.",
       "explanation": "This basic probability formula applies to situations where all outcomes are equally likely."
     },
     {

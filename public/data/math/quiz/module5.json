@@ -9,7 +9,16 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["modeling-intro", "piecewise-functions", "polynomial-models", "exponential-logarithmic", "sequences-recursion", "optimization", "rates-of-change", "applied-modeling"]
+    "contentBlocks": [
+      "modeling-intro",
+      "piecewise-functions",
+      "polynomial-models",
+      "exponential-logarithmic",
+      "sequences-recursion",
+      "optimization",
+      "rates-of-change",
+      "applied-modeling"
+    ]
   },
   "questions": [
     {
@@ -19,6 +28,7 @@
       "contentBlock": "modeling-intro",
       "question": "What is a mathematical model?",
       "correctAnswer": "A mathematical model is a representation of a real-world situation using mathematical concepts like equations, functions, or graphs. It helps us understand, analyze, and make predictions about complex systems.",
+      "sampleAnswer": "A mathematical model is a representation of a real-world situation using mathematical concepts like equations, functions, or graphs. It helps us understand, analyze, and make predictions about complex systems.",
       "explanation": "Mathematical models translate real-world phenomena into mathematical language, making them easier to analyze and understand."
     },
     {
@@ -43,6 +53,7 @@
       "contentBlock": "modeling-intro",
       "question": "What are the steps in the mathematical modeling process?",
       "correctAnswer": "Identify the problem, make assumptions and simplify, create a mathematical representation, analyze and solve, interpret results in context, and validate or refine the model based on real-world data.",
+      "sampleAnswer": "Identify the problem, make assumptions and simplify, create a mathematical representation, analyze and solve, interpret results in context, and validate or refine the model based on real-world data.",
       "explanation": "The modeling cycle is iterative, requiring continuous refinement as we test predictions against reality."
     },
     {
@@ -67,6 +78,7 @@
       "contentBlock": "piecewise-functions",
       "question": "Give a real-world example of where piecewise functions are used.",
       "correctAnswer": "Piecewise functions model situations like income tax brackets, parking fees (first hour vs. additional hours), utility bills with tiered pricing, or shipping costs based on weight ranges.",
+      "sampleAnswer": "Piecewise functions model situations like income tax brackets, parking fees (first hour vs. additional hours), utility bills with tiered pricing, or shipping costs based on weight ranges.",
       "explanation": "Many real-world pricing and fee structures change at certain thresholds, making them perfect for piecewise function models."
     },
     {
@@ -91,6 +103,7 @@
       "contentBlock": "polynomial-models",
       "question": "What is the general shape of a quadratic function graph?",
       "correctAnswer": "A parabola - a U-shaped curve that opens upward or downward. It has a vertex (minimum or maximum point) and is symmetric about a vertical line through the vertex.",
+      "sampleAnswer": "A parabola - a U-shaped curve that opens upward or downward. It has a vertex (minimum or maximum point) and is symmetric about a vertical line through the vertex.",
       "explanation": "Quadratic functions model many phenomena including projectile motion, area problems, and profit optimization."
     },
     {
@@ -115,6 +128,7 @@
       "contentBlock": "polynomial-models",
       "question": "How do you determine if a quadratic function has a maximum or minimum?",
       "correctAnswer": "Look at the coefficient of x². If it's positive (a > 0), the parabola opens upward and has a minimum at the vertex. If it's negative (a < 0), it opens downward and has a maximum at the vertex.",
+      "sampleAnswer": "Look at the coefficient of x². If it's positive (a > 0), the parabola opens upward and has a minimum at the vertex. If it's negative (a < 0), it opens downward and has a maximum at the vertex.",
       "explanation": "The leading coefficient determines the direction the parabola opens, which determines whether the vertex is a max or min."
     },
     {
@@ -139,6 +153,7 @@
       "contentBlock": "exponential-logarithmic",
       "question": "What is exponential growth?",
       "correctAnswer": "Exponential growth occurs when a quantity increases by a constant percentage or factor over equal time intervals, leading to rapid acceleration. It's modeled by functions like y = a(b)^x where b > 1.",
+      "sampleAnswer": "Exponential growth occurs when a quantity increases by a constant percentage or factor over equal time intervals, leading to rapid acceleration. It's modeled by functions like y = a(b)^x where b > 1.",
       "explanation": "Exponential growth appears in populations, compound interest, and viral spread - anywhere growth compounds on itself."
     },
     {
@@ -163,6 +178,7 @@
       "contentBlock": "exponential-logarithmic",
       "question": "What is the difference between exponential growth and decay?",
       "correctAnswer": "Exponential growth occurs when the base is greater than 1 (b > 1), causing values to increase rapidly. Exponential decay occurs when the base is between 0 and 1 (0 < b < 1), causing values to decrease toward zero.",
+      "sampleAnswer": "Exponential growth occurs when the base is greater than 1 (b > 1), causing values to increase rapidly. Exponential decay occurs when the base is between 0 and 1 (0 < b < 1), causing values to decrease toward zero.",
       "explanation": "The base determines direction: growth multiplies by factors greater than 1, decay multiplies by fractions less than 1."
     },
     {
@@ -187,6 +203,7 @@
       "contentBlock": "sequences-recursion",
       "question": "What is an arithmetic sequence?",
       "correctAnswer": "An arithmetic sequence is a sequence where each term is found by adding a constant value (the common difference) to the previous term. Example: 2, 5, 8, 11, 14... (adding 3 each time).",
+      "sampleAnswer": "An arithmetic sequence is a sequence where each term is found by adding a constant value (the common difference) to the previous term. Example: 2, 5, 8, 11, 14... (adding 3 each time).",
       "explanation": "Arithmetic sequences have constant differences and represent linear growth patterns."
     },
     {
@@ -211,6 +228,7 @@
       "contentBlock": "sequences-recursion",
       "question": "What is a recursive formula and how is it different from an explicit formula?",
       "correctAnswer": "A recursive formula defines each term based on previous terms (like a₁ = 1, aₙ = aₙ₋₁ + 2). An explicit formula gives the nth term directly without computing previous terms (like aₙ = 2n - 1). Recursive shows process, explicit shows pattern.",
+      "sampleAnswer": "A recursive formula defines each term based on previous terms (like a₁ = 1, aₙ = aₙ₋₁ + 2). An explicit formula gives the nth term directly without computing previous terms (like aₙ = 2n - 1). Recursive shows process, explicit shows pattern.",
       "explanation": "Recursive formulas are useful for iteration and programming; explicit formulas are useful for finding specific terms quickly."
     },
     {
@@ -235,6 +253,7 @@
       "contentBlock": "optimization",
       "question": "What is systems thinking and why is it important in mathematical modeling?",
       "correctAnswer": "Systems thinking considers how different parts of a system interact and affect each other, rather than viewing components in isolation. It's important for creating realistic models that account for feedback loops, constraints, and interconnected variables.",
+      "sampleAnswer": "Systems thinking considers how different parts of a system interact and affect each other, rather than viewing components in isolation. It's important for creating realistic models that account for feedback loops, constraints, and interconnected variables.",
       "explanation": "Real-world problems involve complex interactions; systems thinking helps create more accurate and useful models."
     },
     {
@@ -259,6 +278,7 @@
       "contentBlock": "rates-of-change",
       "question": "What is the difference between average rate of change and instantaneous rate of change?",
       "correctAnswer": "Average rate of change measures change over an interval (like average speed on a trip). Instantaneous rate of change measures change at a specific moment (like speedometer reading). Instantaneous is the limit as the interval becomes infinitesimally small.",
+      "sampleAnswer": "Average rate of change measures change over an interval (like average speed on a trip). Instantaneous rate of change measures change at a specific moment (like speedometer reading). Instantaneous is the limit as the interval becomes infinitesimally small.",
       "explanation": "This distinction leads to the concept of derivatives in calculus - instantaneous rates at precise moments."
     },
     {
@@ -283,6 +303,7 @@
       "contentBlock": "applied-modeling",
       "question": "How is mathematical modeling used in environmental science?",
       "correctAnswer": "Mathematical models predict climate change, population dynamics, resource depletion, pollution spread, and ecosystem interactions. They help scientists understand complex environmental systems and evaluate policy impacts.",
+      "sampleAnswer": "Mathematical models predict climate change, population dynamics, resource depletion, pollution spread, and ecosystem interactions. They help scientists understand complex environmental systems and evaluate policy impacts.",
       "explanation": "Environmental modeling helps us understand and address critical global challenges through quantitative analysis."
     },
     {

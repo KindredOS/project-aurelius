@@ -9,7 +9,16 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["fractals-chaos", "infinity-paradoxes", "topology-dimensions", "cryptography", "quantum-probability", "ai-systems", "philosophy-unsolved", "exploratory-innovation"]
+    "contentBlocks": [
+      "fractals-chaos",
+      "infinity-paradoxes",
+      "topology-dimensions",
+      "cryptography",
+      "quantum-probability",
+      "ai-systems",
+      "philosophy-unsolved",
+      "exploratory-innovation"
+    ]
   },
   "questions": [
     {
@@ -19,6 +28,7 @@
       "contentBlock": "fractals-chaos",
       "question": "What is a fractal?",
       "correctAnswer": "A fractal is a geometric pattern that repeats at different scales, showing self-similarity. No matter how much you zoom in, you see similar patterns. Examples include coastlines, snowflakes, ferns, and the Mandelbrot set.",
+      "sampleAnswer": "A fractal is a geometric pattern that repeats at different scales, showing self-similarity. No matter how much you zoom in, you see similar patterns. Examples include coastlines, snowflakes, ferns, and the Mandelbrot set.",
       "explanation": "Fractals bridge mathematics and nature, revealing how simple rules can generate infinite complexity."
     },
     {
@@ -43,6 +53,7 @@
       "contentBlock": "fractals-chaos",
       "question": "What is the butterfly effect and why is it significant?",
       "correctAnswer": "The butterfly effect describes how tiny changes in initial conditions can cause dramatically different outcomes in chaotic systems - metaphorically, a butterfly flapping its wings could eventually cause a tornado. It's significant because it reveals fundamental limits on long-term prediction in complex systems like weather.",
+      "sampleAnswer": "The butterfly effect describes how tiny changes in initial conditions can cause dramatically different outcomes in chaotic systems - metaphorically, a butterfly flapping its wings could eventually cause a tornado. It's significant because it reveals fundamental limits on long-term prediction in complex systems like weather.",
       "explanation": "The butterfly effect demonstrates that some systems are inherently unpredictable beyond certain timescales, despite following deterministic rules."
     },
     {
@@ -67,6 +78,7 @@
       "contentBlock": "infinity-paradoxes",
       "question": "What does infinity mean in mathematics?",
       "correctAnswer": "Infinity represents an unbounded quantity that is larger than any finite number. It's not a number itself but a concept describing endlessness. Mathematicians use the symbol ∞ and study different 'sizes' of infinity.",
+      "sampleAnswer": "Infinity represents an unbounded quantity that is larger than any finite number. It's not a number itself but a concept describing endlessness. Mathematicians use the symbol ∞ and study different 'sizes' of infinity.",
       "explanation": "Infinity is a fundamental concept in mathematics that requires careful handling, as it doesn't follow normal arithmetic rules."
     },
     {
@@ -91,6 +103,7 @@
       "contentBlock": "infinity-paradoxes",
       "question": "What did Georg Cantor discover about different sizes of infinity?",
       "correctAnswer": "Cantor proved that not all infinities are equal. The set of real numbers is 'larger' than the set of counting numbers, even though both are infinite. He showed there are countably infinite sets and uncountably infinite sets, with different cardinalities.",
+      "sampleAnswer": "Cantor proved that not all infinities are equal. The set of real numbers is 'larger' than the set of counting numbers, even though both are infinite. He showed there are countably infinite sets and uncountably infinite sets, with different cardinalities.",
       "explanation": "Cantor's work on transfinite numbers revolutionized mathematics by showing that infinity has structure and different magnitudes."
     },
     {
@@ -115,6 +128,7 @@
       "contentBlock": "topology-dimensions",
       "question": "What is topology?",
       "correctAnswer": "Topology studies properties of shapes that remain unchanged under continuous deformations like stretching or bending, but not tearing or gluing. It focuses on qualitative features like connectedness and holes rather than exact distances or angles.",
+      "sampleAnswer": "Topology studies properties of shapes that remain unchanged under continuous deformations like stretching or bending, but not tearing or gluing. It focuses on qualitative features like connectedness and holes rather than exact distances or angles.",
       "explanation": "Topology is sometimes called 'rubber sheet geometry' because it studies what's preserved when shapes are deformed."
     },
     {
@@ -139,6 +153,7 @@
       "contentBlock": "topology-dimensions",
       "question": "What are higher dimensions and why do mathematicians study them?",
       "correctAnswer": "Higher dimensions are spaces beyond our 3D experience, described using additional coordinates. Mathematicians study them because they appear in physics (spacetime is 4D), solve optimization problems, help visualize complex data, and reveal patterns invisible in lower dimensions.",
+      "sampleAnswer": "Higher dimensions are spaces beyond our 3D experience, described using additional coordinates. Mathematicians study them because they appear in physics (spacetime is 4D), solve optimization problems, help visualize complex data, and reveal patterns invisible in lower dimensions.",
       "explanation": "Higher-dimensional mathematics is essential for modern physics, data science, and understanding abstract mathematical structures."
     },
     {
@@ -163,6 +178,7 @@
       "contentBlock": "cryptography",
       "question": "How does public key cryptography work?",
       "correctAnswer": "Public key cryptography uses two related keys: a public key for encryption that anyone can use, and a private key for decryption that only the recipient has. It relies on mathematical problems that are easy in one direction but hard to reverse, like factoring large primes.",
+      "sampleAnswer": "Public key cryptography uses two related keys: a public key for encryption that anyone can use, and a private key for decryption that only the recipient has. It relies on mathematical problems that are easy in one direction but hard to reverse, like factoring large primes.",
       "explanation": "This asymmetric encryption enables secure communication over insecure channels and is the foundation of internet security."
     },
     {
@@ -187,6 +203,7 @@
       "contentBlock": "quantum-probability",
       "question": "How is quantum mechanics related to probability?",
       "correctAnswer": "Quantum mechanics describes particles using probability distributions rather than exact positions. Unlike classical probability, quantum states can be in superposition (multiple states simultaneously) until measured, when they 'collapse' to a definite value.",
+      "sampleAnswer": "Quantum mechanics describes particles using probability distributions rather than exact positions. Unlike classical probability, quantum states can be in superposition (multiple states simultaneously) until measured, when they 'collapse' to a definite value.",
       "explanation": "Quantum probability is fundamentally different from classical probability, involving wave functions and inherent uncertainty."
     },
     {
@@ -211,6 +228,7 @@
       "contentBlock": "quantum-probability",
       "question": "What is quantum entanglement and why is it mathematically interesting?",
       "correctAnswer": "Quantum entanglement links particles so that measuring one instantly affects the other, regardless of distance. Mathematically, entangled states cannot be described as independent probability distributions - they require joint wave functions with correlations stronger than classical physics allows.",
+      "sampleAnswer": "Quantum entanglement links particles so that measuring one instantly affects the other, regardless of distance. Mathematically, entangled states cannot be described as independent probability distributions - they require joint wave functions with correlations stronger than classical physics allows.",
       "explanation": "Entanglement challenges classical notions of locality and independence, with applications in quantum computing and cryptography."
     },
     {
@@ -235,6 +253,7 @@
       "contentBlock": "ai-systems",
       "question": "What is machine learning and how does it relate to mathematics?",
       "correctAnswer": "Machine learning uses mathematical algorithms to find patterns in data and make predictions without explicit programming. It relies on optimization (minimizing error functions), linear algebra (matrix operations), calculus (gradient descent), and statistics (probabilistic inference).",
+      "sampleAnswer": "Machine learning uses mathematical algorithms to find patterns in data and make predictions without explicit programming. It relies on optimization (minimizing error functions), linear algebra (matrix operations), calculus (gradient descent), and statistics (probabilistic inference).",
       "explanation": "Machine learning is applied mathematics at scale, using computational power to solve optimization problems with millions of parameters."
     },
     {
@@ -259,6 +278,7 @@
       "contentBlock": "philosophy-unsolved",
       "question": "What is the P vs NP problem?",
       "correctAnswer": "P vs NP asks whether every problem whose solution can be quickly verified (NP) can also be quickly solved (P). It's one of the most important unsolved problems, with implications for cryptography, optimization, and the fundamental limits of computation.",
+      "sampleAnswer": "P vs NP asks whether every problem whose solution can be quickly verified (NP) can also be quickly solved (P). It's one of the most important unsolved problems, with implications for cryptography, optimization, and the fundamental limits of computation.",
       "explanation": "This million-dollar problem questions whether 'checking' is fundamentally easier than 'solving' - central to computer science theory."
     },
     {
@@ -283,6 +303,7 @@
       "contentBlock": "philosophy-unsolved",
       "question": "What philosophical questions does mathematics raise about reality?",
       "correctAnswer": "Mathematics raises questions like: Do mathematical objects exist independently of humans? Why is mathematics so effective at describing the physical universe? Is math invented or discovered? Are there mathematical truths we can never prove? These questions probe the nature of reality, knowledge, and existence.",
+      "sampleAnswer": "Mathematics raises questions like: Do mathematical objects exist independently of humans? Why is mathematics so effective at describing the physical universe? Is math invented or discovered? Are there mathematical truths we can never prove? These questions probe the nature of reality, knowledge, and existence.",
       "explanation": "Philosophy of mathematics explores foundational questions about the nature and meaning of mathematical truth and existence."
     },
     {

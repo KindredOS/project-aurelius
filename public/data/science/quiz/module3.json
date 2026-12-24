@@ -13,14 +13,16 @@
         "Thermosphere"
       ],
       "correctAnswer": 1,
-      "explanation": "The stratosphere contains the ozone layer, which protects Earth from harmful UV radiation."
+      "explanation": "The stratosphere contains the ozone layer, which protects Earth from harmful UV radiation.",
+      "difficulty": "easy"
     },
     {
       "id": 2,
       "type": "true-false",
       "question": "Air moves from areas of high pressure to low pressure.",
       "correctAnswer": true,
-      "explanation": "This movement of air creates wind and drives weather systems."
+      "explanation": "This movement of air creates wind and drives weather systems.",
+      "difficulty": "medium"
     },
     {
       "id": 3,
@@ -33,27 +35,30 @@
         "Rock cycle"
       ],
       "correctAnswer": 2,
-      "explanation": "The water cycle circulates water through evaporation, condensation, precipitation, and runoff."
+      "explanation": "The water cycle circulates water through evaporation, condensation, precipitation, and runoff.",
+      "difficulty": "easy"
     },
     {
       "id": 4,
       "type": "multiple-choice",
       "question": "What causes ocean tides on Earth?",
       "options": [
-        "The Sun\u2019s heat",
-        "The Moon\u2019s gravity",
+        "The Sun’s heat",
+        "The Moon’s gravity",
         "Wind currents",
-        "Earth\u2019s rotation"
+        "Earth’s rotation"
       ],
       "correctAnswer": 1,
-      "explanation": "The Moon\u2019s gravity pulls on Earth's oceans, creating high and low tides."
+      "explanation": "The Moon’s gravity pulls on Earth's oceans, creating high and low tides.",
+      "difficulty": "easy"
     },
     {
       "id": 5,
       "type": "true-false",
       "question": "Volcanoes can form far from plate boundaries at hotspots.",
       "correctAnswer": true,
-      "explanation": "Hotspots are isolated magma plumes that can create volcanoes even in the middle of tectonic plates."
+      "explanation": "Hotspots are isolated magma plumes that can create volcanoes even in the middle of tectonic plates.",
+      "difficulty": "medium"
     },
     {
       "id": 6,
@@ -66,7 +71,8 @@
         "Jupiter"
       ],
       "correctAnswer": 3,
-      "explanation": "Jupiter is a gas giant composed mostly of hydrogen and helium."
+      "explanation": "Jupiter is a gas giant composed mostly of hydrogen and helium.",
+      "difficulty": "easy"
     },
     {
       "id": 7,
@@ -75,26 +81,29 @@
       "options": [
         "The Moon is too far away",
         "The Sun blocks the Moon",
-        "The Moon\u2019s orbit is tilted",
+        "The Moon’s orbit is tilted",
         "Clouds cover the Moon"
       ],
       "correctAnswer": 2,
-      "explanation": "Lunar eclipses are rare because the Moon\u2019s orbit is tilted, preventing perfect alignment each month."
+      "explanation": "Lunar eclipses are rare because the Moon’s orbit is tilted, preventing perfect alignment each month.",
+      "difficulty": "hard"
     },
     {
       "id": 8,
       "type": "true-false",
       "question": "Satellites help monitor weather, climate, and natural disasters.",
       "correctAnswer": true,
-      "explanation": "Earth observation satellites provide valuable data for scientific and humanitarian purposes."
+      "explanation": "Earth observation satellites provide valuable data for scientific and humanitarian purposes.",
+      "difficulty": "easy"
     },
     {
       "id": 9,
       "type": "short-answer",
-      "question": "Describe one way the Moon helps stabilize Earth\u2019s environment.",
-      "sampleAnswer": "By stabilizing Earth\u2019s tilt, the Moon helps keep seasons regular and climate stable.",
-      "correctAnswer": "sample answer",
-      "explanation": "The Moon\u2019s gravity reduces axial wobble, which supports long-term climate stability."
+      "question": "Describe one way the Moon helps stabilize Earth’s environment.",
+      "sampleAnswer": "By stabilizing Earth’s tilt, the Moon helps keep seasons regular and climate stable.",
+      "correctAnswer": "By stabilizing Earth’s tilt, the Moon helps keep seasons regular and climate stable.",
+      "explanation": "The Moon’s gravity reduces axial wobble, which supports long-term climate stability.",
+      "difficulty": "hard"
     },
     {
       "id": 10,
@@ -107,14 +116,16 @@
         "Water cycle, Carbon cycle, Nitrogen cycle, Rock cycle"
       ],
       "correctAnswer": 1,
-      "explanation": "Earth\u2019s four major systems are biosphere (life), geosphere (land), hydrosphere (water), and atmosphere (air)."
+      "explanation": "Earth’s four major systems are biosphere (life), geosphere (land), hydrosphere (water), and atmosphere (air).",
+      "difficulty": "easy"
     },
     {
       "id": 11,
       "type": "true-false",
       "question": "Carbon dioxide is absorbed by plants and released by animals.",
       "correctAnswer": true,
-      "explanation": "This exchange is a key part of the carbon cycle and supports ecosystem balance."
+      "explanation": "This exchange is a key part of the carbon cycle and supports ecosystem balance.",
+      "difficulty": "easy"
     },
     {
       "id": 12,
@@ -127,7 +138,8 @@
         "Satellite"
       ],
       "correctAnswer": 3,
-      "explanation": "Satellites provide a large-scale view of atmospheric conditions, aiding in weather prediction."
+      "explanation": "Satellites provide a large-scale view of atmospheric conditions, aiding in weather prediction.",
+      "difficulty": "easy"
     },
     {
       "id": 13,
@@ -140,22 +152,25 @@
         "Venus"
       ],
       "correctAnswer": 2,
-      "explanation": "Jupiter has the most known moons, many of which are being studied for possible subsurface oceans."
+      "explanation": "Jupiter has the most known moons, many of which are being studied for possible subsurface oceans.",
+      "difficulty": "easy"
     },
     {
       "id": 14,
       "type": "short-answer",
       "question": "What is the purpose of the nitrogen cycle in ecosystems?",
       "sampleAnswer": "To provide usable nitrogen compounds for plant and animal life.",
-      "correctAnswer": "sample answer",
-      "explanation": "The nitrogen cycle transforms atmospheric nitrogen into forms organisms can use for growth."
+      "correctAnswer": "To provide usable nitrogen compounds for plant and animal life.",
+      "explanation": "The nitrogen cycle transforms atmospheric nitrogen into forms organisms can use for growth.",
+      "difficulty": "medium"
     },
     {
       "id": 15,
       "type": "true-false",
       "question": "Feedback loops can either stabilize or amplify environmental changes.",
       "correctAnswer": true,
-      "explanation": "Positive feedback loops increase change; negative ones reduce it, both influencing system balance."
+      "explanation": "Positive feedback loops increase change; negative ones reduce it, both influencing system balance.",
+      "difficulty": "medium"
     },
     {
       "id": 16,
@@ -168,7 +183,8 @@
         "Waning gibbous"
       ],
       "correctAnswer": 2,
-      "explanation": "The waxing crescent follows the new moon, with more of the Moon\u2019s surface becoming visible each night."
+      "explanation": "The waxing crescent follows the new moon, with more of the Moon’s surface becoming visible each night.",
+      "difficulty": "medium"
     },
     {
       "id": 17,
@@ -181,22 +197,25 @@
         "It has the fastest rotation"
       ],
       "correctAnswer": 2,
-      "explanation": "Earth\u2019s distance from the Sun allows temperatures suitable for liquid water, crucial for life."
+      "explanation": "Earth’s distance from the Sun allows temperatures suitable for liquid water, crucial for life.",
+      "difficulty": "medium"
     },
     {
       "id": 18,
       "type": "true-false",
-      "question": "The Sun\u2019s energy drives the water cycle on Earth.",
+      "question": "The Sun’s energy drives the water cycle on Earth.",
       "correctAnswer": true,
-      "explanation": "Solar energy causes evaporation and powers the water cycle\u2019s movement."
+      "explanation": "Solar energy causes evaporation and powers the water cycle’s movement.",
+      "difficulty": "easy"
     },
     {
       "id": 19,
       "type": "short-answer",
       "question": "How do tectonic plates move?",
       "sampleAnswer": "They move due to convection currents in the mantle.",
-      "correctAnswer": "sample answer",
-      "explanation": "Heat-driven convection in the mantle pushes and pulls the plates across Earth's surface."
+      "correctAnswer": "They move due to convection currents in the mantle.",
+      "explanation": "Heat-driven convection in the mantle pushes and pulls the plates across Earth's surface.",
+      "difficulty": "medium"
     },
     {
       "id": 20,
@@ -209,14 +228,16 @@
         "A moon orbiting Jupiter"
       ],
       "correctAnswer": 2,
-      "explanation": "Comets are icy bodies that form tails when near the Sun due to sublimating ice."
+      "explanation": "Comets are icy bodies that form tails when near the Sun due to sublimating ice.",
+      "difficulty": "easy"
     },
     {
       "id": 21,
       "type": "true-false",
       "question": "The geosphere includes living organisms and oceans.",
       "correctAnswer": false,
-      "explanation": "The geosphere refers to solid Earth\u2014rocks, minerals, and tectonic structures\u2014not life or water."
+      "explanation": "The geosphere refers to solid Earth—rocks, minerals, and tectonic structures—not life or water.",
+      "difficulty": "easy"
     },
     {
       "id": 22,
@@ -229,15 +250,17 @@
         "Tectonic plate movement"
       ],
       "correctAnswer": 3,
-      "explanation": "Earthquakes primarily result from stress along tectonic plate boundaries."
+      "explanation": "Earthquakes primarily result from stress along tectonic plate boundaries.",
+      "difficulty": "easy"
     },
     {
       "id": 23,
       "type": "short-answer",
-      "question": "What does Earth\u2019s magnetic field protect us from?",
+      "question": "What does Earth’s magnetic field protect us from?",
       "sampleAnswer": "Harmful solar and cosmic radiation.",
-      "correctAnswer": "sample answer",
-      "explanation": "The magnetic field shields Earth from radiation, helping to preserve the atmosphere and life."
+      "correctAnswer": "Harmful solar and cosmic radiation.",
+      "explanation": "The magnetic field shields Earth from radiation, helping to preserve the atmosphere and life.",
+      "difficulty": "medium"
     },
     {
       "id": 24,
@@ -250,14 +273,16 @@
         "Evaporation"
       ],
       "correctAnswer": 2,
-      "explanation": "Metamorphism transforms existing rock under heat and pressure."
+      "explanation": "Metamorphism transforms existing rock under heat and pressure.",
+      "difficulty": "medium"
     },
     {
       "id": 25,
       "type": "true-false",
       "question": "The Moon has influenced cultures and calendars for thousands of years.",
       "correctAnswer": true,
-      "explanation": "Lunar phases guided ancient timekeeping and inspired myths and rituals."
+      "explanation": "Lunar phases guided ancient timekeeping and inspired myths and rituals.",
+      "difficulty": "easy"
     }
   ]
 }

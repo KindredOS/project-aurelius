@@ -9,7 +9,16 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["equations-inequalities", "graphing", "geometry-basics", "exponents-roots", "transformations", "measurement-scale", "word-problems", "real-world-connections"]
+    "contentBlocks": [
+      "equations-inequalities",
+      "graphing",
+      "geometry-basics",
+      "exponents-roots",
+      "transformations",
+      "measurement-scale",
+      "word-problems",
+      "real-world-connections"
+    ]
   },
   "questions": [
     {
@@ -34,6 +43,7 @@
       "contentBlock": "equations-inequalities",
       "question": "How do you solve a two-step equation like 2x + 5 = 17?",
       "correctAnswer": "First, undo the addition by subtracting 5 from both sides to get 2x = 12. Then undo the multiplication by dividing both sides by 2 to get x = 6. Work backwards using inverse operations.",
+      "sampleAnswer": "First, undo the addition by subtracting 5 from both sides to get 2x = 12. Then undo the multiplication by dividing both sides by 2 to get x = 6. Work backwards using inverse operations.",
       "explanation": "Two-step equations require using inverse operations in reverse order of operations to isolate the variable."
     },
     {
@@ -58,6 +68,7 @@
       "contentBlock": "equations-inequalities",
       "question": "How do you check if your solution to an equation is correct?",
       "correctAnswer": "Substitute your solution back into the original equation and verify that both sides are equal. If they are, your solution is correct; if not, you need to recheck your work.",
+      "sampleAnswer": "Substitute your solution back into the original equation and verify that both sides are equal. If they are, your solution is correct; if not, you need to recheck your work.",
       "explanation": "Checking solutions verifies accuracy and helps catch errors in algebraic manipulation."
     },
     {
@@ -82,6 +93,7 @@
       "contentBlock": "graphing",
       "question": "How do you graph a linear equation using slope-intercept form?",
       "correctAnswer": "Start by plotting the y-intercept (b) on the y-axis. Then use the slope (m) to find another point by moving up/down (rise) and right (run) from the y-intercept. Connect the points with a straight line.",
+      "sampleAnswer": "Start by plotting the y-intercept (b) on the y-axis. Then use the slope (m) to find another point by moving up/down (rise) and right (run) from the y-intercept. Connect the points with a straight line.",
       "explanation": "The slope-intercept form y = mx + b provides a starting point and direction for graphing lines efficiently."
     },
     {
@@ -106,6 +118,7 @@
       "contentBlock": "geometry-basics",
       "question": "What is the formula for the perimeter of a rectangle?",
       "correctAnswer": "P = 2l + 2w or P = 2(l + w), where l is length and w is width. Add the lengths of all four sides.",
+      "sampleAnswer": "P = 2l + 2w or P = 2(l + w), where l is length and w is width. Add the lengths of all four sides.",
       "explanation": "Perimeter is the total distance around a shape, calculated by summing all side lengths."
     },
     {
@@ -130,6 +143,7 @@
       "contentBlock": "geometry-basics",
       "question": "What are complementary angles and what is their sum?",
       "correctAnswer": "Complementary angles are two angles whose measures add up to 90 degrees. They form a right angle when placed adjacent to each other.",
+      "sampleAnswer": "Complementary angles are two angles whose measures add up to 90 degrees. They form a right angle when placed adjacent to each other.",
       "explanation": "Understanding angle relationships helps solve geometric problems involving unknown angle measures."
     },
     {
@@ -154,6 +168,7 @@
       "contentBlock": "exponents-roots",
       "question": "What does 5³ mean and what is its value?",
       "correctAnswer": "5³ means 5 to the third power or 5 cubed, which equals 5 × 5 × 5 = 125. The exponent tells how many times to multiply the base by itself.",
+      "sampleAnswer": "5³ means 5 to the third power or 5 cubed, which equals 5 × 5 × 5 = 125. The exponent tells how many times to multiply the base by itself.",
       "explanation": "Exponents provide shorthand notation for repeated multiplication of the same number."
     },
     {
@@ -178,6 +193,7 @@
       "contentBlock": "exponents-roots",
       "question": "What is the rule for multiplying powers with the same base?",
       "correctAnswer": "When multiplying powers with the same base, add the exponents: a^m × a^n = a^(m+n). For example, 2³ × 2² = 2^(3+2) = 2⁵ = 32.",
+      "sampleAnswer": "When multiplying powers with the same base, add the exponents: a^m × a^n = a^(m+n). For example, 2³ × 2² = 2^(3+2) = 2⁵ = 32.",
       "explanation": "This exponent rule follows from the definition of exponents as repeated multiplication."
     },
     {
@@ -202,6 +218,7 @@
       "contentBlock": "transformations",
       "question": "What is a reflection in geometry?",
       "correctAnswer": "A reflection is a transformation that flips a figure over a line (the line of reflection) creating a mirror image. Each point and its image are the same distance from the line of reflection.",
+      "sampleAnswer": "A reflection is a transformation that flips a figure over a line (the line of reflection) creating a mirror image. Each point and its image are the same distance from the line of reflection.",
       "explanation": "Reflections are one of the rigid transformations that preserve size and shape while changing position and orientation."
     },
     {
@@ -226,6 +243,7 @@
       "contentBlock": "transformations",
       "question": "What is line symmetry and give an example?",
       "correctAnswer": "Line symmetry occurs when a figure can be folded along a line so both halves match exactly. Examples include butterflies, hearts, letters like A and M, and regular polygons.",
+      "sampleAnswer": "Line symmetry occurs when a figure can be folded along a line so both halves match exactly. Examples include butterflies, hearts, letters like A and M, and regular polygons.",
       "explanation": "Symmetry is an important concept in geometry, art, nature, and design, representing balance and proportion."
     },
     {
@@ -250,6 +268,7 @@
       "contentBlock": "measurement-scale",
       "question": "Why is it important to use the correct units when measuring?",
       "correctAnswer": "Using correct units ensures accurate communication, prevents errors in calculations, and provides meaningful context. The same number can mean very different things depending on whether it's in inches or miles, grams or kilograms.",
+      "sampleAnswer": "Using correct units ensures accurate communication, prevents errors in calculations, and provides meaningful context. The same number can mean very different things depending on whether it's in inches or miles, grams or kilograms.",
       "explanation": "Units are essential for making measurements meaningful and for converting between different measurement systems."
     },
     {
@@ -259,6 +278,7 @@
       "contentBlock": "word-problems",
       "question": "What are the key steps in solving a word problem?",
       "correctAnswer": "Read carefully to understand the situation, identify what you know and what you need to find, choose an appropriate strategy or equation, solve the problem, and check that your answer makes sense in the context.",
+      "sampleAnswer": "Read carefully to understand the situation, identify what you know and what you need to find, choose an appropriate strategy or equation, solve the problem, and check that your answer makes sense in the context.",
       "explanation": "A systematic approach to word problems helps translate real-world situations into mathematical models."
     },
     {
@@ -283,6 +303,7 @@
       "contentBlock": "real-world-connections",
       "question": "How do architects and designers use geometry in their work?",
       "correctAnswer": "Architects use geometry to design buildings and spaces, calculating dimensions, areas, volumes, angles, and ensuring structural stability. They use geometric principles for aesthetics, functionality, and proportion.",
+      "sampleAnswer": "Architects use geometry to design buildings and spaces, calculating dimensions, areas, volumes, angles, and ensuring structural stability. They use geometric principles for aesthetics, functionality, and proportion.",
       "explanation": "Geometry is fundamental to architecture and design, connecting mathematical concepts to physical spaces."
     },
     {

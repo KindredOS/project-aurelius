@@ -13,14 +13,16 @@
         "Store waste",
         "Produce energy",
         "Transport nutrients"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 2,
       "type": "true-false",
       "question": "Prokaryotic cells have a nucleus.",
       "correctAnswer": false,
-      "explanation": "Prokaryotic cells do not have a nucleus or membrane-bound organelles."
+      "explanation": "Prokaryotic cells do not have a nucleus or membrane-bound organelles.",
+      "difficulty": "easy"
     },
     {
       "id": 3,
@@ -33,15 +35,17 @@
         "Mitochondrion",
         "Golgi apparatus",
         "Lysosome"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 4,
       "type": "short-answer",
       "question": "Describe the role of the nucleus in a eukaryotic cell.",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "It contains DNA and regulates cell function.",
       "explanation": "The nucleus contains genetic material and controls cell activities.",
-      "sampleAnswer": "It contains DNA and regulates cell function."
+      "sampleAnswer": "It contains DNA and regulates cell function.",
+      "difficulty": "easy"
     },
     {
       "id": 5,
@@ -54,7 +58,8 @@
         "Sunlight",
         "Fungi",
         "Insects"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 6,
@@ -67,14 +72,16 @@
         "Consume producers",
         "Recycle nutrients",
         "Pollinate plants"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 7,
       "type": "true-false",
       "question": "A food web is simpler than a food chain.",
       "correctAnswer": false,
-      "explanation": "A food web is more complex, showing multiple interconnections."
+      "explanation": "A food web is more complex, showing multiple interconnections.",
+      "difficulty": "easy"
     },
     {
       "id": 8,
@@ -87,15 +94,17 @@
         "Decomposition",
         "Single species survival",
         "Ecosystem resilience"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 9,
       "type": "short-answer",
       "question": "Why are renewable resources important?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "They can be replaced and are less harmful to the environment.",
       "explanation": "They can be replenished and support sustainability.",
-      "sampleAnswer": "They can be replaced and are less harmful to the environment."
+      "sampleAnswer": "They can be replaced and are less harmful to the environment.",
+      "difficulty": "medium"
     },
     {
       "id": 10,
@@ -108,14 +117,16 @@
         "Carbon dioxide",
         "Nitrogen",
         "Hydrogen"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 11,
       "type": "true-false",
       "question": "Mutualism benefits both organisms in a relationship.",
       "correctAnswer": true,
-      "explanation": "Mutualism is a type of symbiosis where both species benefit."
+      "explanation": "Mutualism is a type of symbiosis where both species benefit.",
+      "difficulty": "easy"
     },
     {
       "id": 12,
@@ -128,7 +139,8 @@
         "Sharp teeth",
         "Thick fur",
         "Long legs"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 13,
@@ -141,15 +153,17 @@
         "Plant breeding",
         "Reproduction",
         "Survival of the fittest traits"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 14,
       "type": "short-answer",
       "question": "Give an example of a behavioral adaptation.",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "Migration, hibernation, or hunting in packs.",
       "explanation": "Behaviors that help organisms survive, like migration or hibernation.",
-      "sampleAnswer": "Migration, hibernation, or hunting in packs."
+      "sampleAnswer": "Migration, hibernation, or hunting in packs.",
+      "difficulty": "medium"
     },
     {
       "id": 15,
@@ -162,14 +176,16 @@
         "Endoplasmic reticulum",
         "Nucleus",
         "Ribosome"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 16,
       "type": "true-false",
       "question": "Genes are made of DNA.",
       "correctAnswer": true,
-      "explanation": "Genes are specific segments of DNA that carry genetic instructions."
+      "explanation": "Genes are specific segments of DNA that carry genetic instructions.",
+      "difficulty": "easy"
     },
     {
       "id": 17,
@@ -182,15 +198,17 @@
         "Microscope",
         "X-ray",
         "Punnett square"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 18,
       "type": "short-answer",
       "question": "What are chromosomes made of?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "DNA and proteins.",
       "explanation": "Chromosomes are made of DNA and proteins.",
-      "sampleAnswer": "DNA and proteins."
+      "sampleAnswer": "DNA and proteins.",
+      "difficulty": "easy"
     },
     {
       "id": 19,
@@ -203,14 +221,16 @@
         "Mitosis",
         "Digestion",
         "Inheritance"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 20,
       "type": "true-false",
       "question": "Sustainable agriculture avoids harming the environment.",
       "correctAnswer": true,
-      "explanation": "It uses methods that conserve resources and protect ecosystems."
+      "explanation": "It uses methods that conserve resources and protect ecosystems.",
+      "difficulty": "easy"
     },
     {
       "id": 21,
@@ -223,7 +243,8 @@
         "Fair environmental protection",
         "More laws",
         "Corporate growth"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 22,
@@ -236,22 +257,25 @@
         "Gasoline",
         "Solar",
         "Diesel"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 23,
       "type": "short-answer",
       "question": "How do green buildings help the environment?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "By saving energy, using natural light, and reducing emissions.",
       "explanation": "They use less energy and reduce waste.",
-      "sampleAnswer": "By saving energy, using natural light, and reducing emissions."
+      "sampleAnswer": "By saving energy, using natural light, and reducing emissions.",
+      "difficulty": "hard"
     },
     {
       "id": 24,
       "type": "true-false",
       "question": "All living things are made of cells.",
       "correctAnswer": true,
-      "explanation": "Cells are the basic unit of life for all organisms."
+      "explanation": "Cells are the basic unit of life for all organisms.",
+      "difficulty": "easy"
     },
     {
       "id": 25,
@@ -264,7 +288,8 @@
         "Archaea",
         "Viruses",
         "Eukarya"
-      ]
+      ],
+      "difficulty": "medium"
     }
   ]
 }

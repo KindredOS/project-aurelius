@@ -5,7 +5,7 @@
     {
       "id": 1,
       "type": "multiple-choice",
-      "question": "What\u2019s the role of the hypothalamus?",
+      "question": "What’s the role of the hypothalamus?",
       "options": [
         "Option A",
         "Option B",
@@ -13,15 +13,17 @@
         "Option D"
       ],
       "correctAnswer": 1,
-      "explanation": "This question is about Nervous & Endocrine."
+      "explanation": "This question is about Nervous & Endocrine.",
+      "difficulty": "medium"
     },
     {
       "id": 2,
       "type": "short-answer",
-      "question": "Describe the hierarchy: cell \u2192 tissue \u2192 organ \u2192 system.",
-      "sampleAnswer": "Sample answer goes here.",
-      "correctAnswer": "sample answer",
-      "explanation": "This short-answer question focuses on Intro to Human Biology."
+      "question": "Describe the hierarchy: cell → tissue → organ → system.",
+      "sampleAnswer": "Cells with similar functions form tissues, tissues combine into organs, and organs coordinate within organ systems to sustain life.",
+      "correctAnswer": "Cells with similar functions form tissues, tissues combine into organs, and organs coordinate within organ systems to sustain life.",
+      "explanation": "This short-answer question focuses on Intro to Human Biology.",
+      "difficulty": "medium"
     },
     {
       "id": 3,
@@ -34,15 +36,17 @@
         "Option D"
       ],
       "correctAnswer": 2,
-      "explanation": "This question is about Reproductive Health."
+      "explanation": "This question is about Reproductive Health.",
+      "difficulty": "medium"
     },
     {
       "id": 4,
       "type": "short-answer",
       "question": "What habits support wellness?",
-      "sampleAnswer": "Sample answer goes here.",
-      "correctAnswer": "sample answer",
-      "explanation": "This short-answer question focuses on Wellness & Prevention."
+      "sampleAnswer": "Balanced nutrition, regular physical activity, adequate sleep, stress management, and preventive hygiene support overall wellness.",
+      "correctAnswer": "Balanced nutrition, regular physical activity, adequate sleep, stress management, and preventive hygiene support overall wellness.",
+      "explanation": "This short-answer question focuses on Wellness & Prevention.",
+      "difficulty": "easy"
     },
     {
       "id": 5,
@@ -55,14 +59,16 @@
         "Option D"
       ],
       "correctAnswer": 0,
-      "explanation": "This question is about Digestive & Excretory."
+      "explanation": "This question is about Digestive & Excretory.",
+      "difficulty": "medium"
     },
     {
       "id": 6,
       "type": "true-false",
       "question": "What are the functions of the male and female reproductive organs?",
       "correctAnswer": true,
-      "explanation": "This statement relates to Reproductive Health."
+      "explanation": "This statement relates to Reproductive Health.",
+      "difficulty": "easy"
     },
     {
       "id": 7,
@@ -75,14 +81,16 @@
         "Option D"
       ],
       "correctAnswer": 3,
-      "explanation": "This question is about Nervous & Endocrine."
+      "explanation": "This question is about Nervous & Endocrine.",
+      "difficulty": "hard"
     },
     {
       "id": 8,
       "type": "true-false",
       "question": "What are the major functions of the skeletal system?",
       "correctAnswer": false,
-      "explanation": "This statement relates to Skeletal & Muscular."
+      "explanation": "This statement relates to Skeletal & Muscular.",
+      "difficulty": "easy"
     },
     {
       "id": 9,
@@ -95,14 +103,16 @@
         "Option D"
       ],
       "correctAnswer": 3,
-      "explanation": "This question is about Intro to Human Biology."
+      "explanation": "This question is about Intro to Human Biology.",
+      "difficulty": "hard"
     },
     {
       "id": 10,
       "type": "true-false",
       "question": "What are three types of muscle tissue and where are they found?",
       "correctAnswer": false,
-      "explanation": "This statement relates to Skeletal & Muscular."
+      "explanation": "This statement relates to Skeletal & Muscular.",
+      "difficulty": "medium"
     },
     {
       "id": 11,
@@ -115,7 +125,8 @@
         "Option D"
       ],
       "correctAnswer": 2,
-      "explanation": "This question is about Reproductive Health."
+      "explanation": "This question is about Reproductive Health.",
+      "difficulty": "easy"
     },
     {
       "id": 12,
@@ -128,7 +139,8 @@
         "Option D"
       ],
       "correctAnswer": 2,
-      "explanation": "This question is about Circulatory & Respiratory."
+      "explanation": "This question is about Circulatory & Respiratory.",
+      "difficulty": "easy"
     },
     {
       "id": 13,
@@ -141,15 +153,17 @@
         "Option D"
       ],
       "correctAnswer": 0,
-      "explanation": "This question is about Skeletal & Muscular."
+      "explanation": "This question is about Skeletal & Muscular.",
+      "difficulty": "medium"
     },
     {
       "id": 14,
       "type": "short-answer",
       "question": "How do muscles work in pairs to move the body?",
-      "sampleAnswer": "Sample answer goes here.",
-      "correctAnswer": "sample answer",
-      "explanation": "This short-answer question focuses on Skeletal & Muscular."
+      "sampleAnswer": "Skeletal muscles work in opposing pairs: when one contracts to pull a bone, its partner relaxes, allowing controlled back-and-forth movement.",
+      "correctAnswer": "Skeletal muscles work in opposing pairs: when one contracts to pull a bone, its partner relaxes, allowing controlled back-and-forth movement.",
+      "explanation": "This short-answer question focuses on Skeletal & Muscular.",
+      "difficulty": "medium"
     },
     {
       "id": 15,
@@ -174,21 +188,24 @@
         "Term 2": "Definition 2",
         "Term 3": "Definition 3"
       },
-      "explanation": "This matching exercise is based on Circulatory & Respiratory."
+      "explanation": "This matching exercise is based on Circulatory & Respiratory.",
+      "difficulty": "medium"
     },
     {
       "id": 16,
       "type": "true-false",
       "question": "What is the role of the small intestine?",
       "correctAnswer": true,
-      "explanation": "This statement relates to Digestive & Excretory."
+      "explanation": "This statement relates to Digestive & Excretory.",
+      "difficulty": "easy"
     },
     {
       "id": 17,
       "type": "true-false",
       "question": "What do antibodies do?",
       "correctAnswer": true,
-      "explanation": "This statement relates to Immune System."
+      "explanation": "This statement relates to Immune System.",
+      "difficulty": "easy"
     },
     {
       "id": 18,
@@ -213,7 +230,8 @@
         "Term 2": "Definition 2",
         "Term 3": "Definition 3"
       },
-      "explanation": "This matching exercise is based on Nervous & Endocrine."
+      "explanation": "This matching exercise is based on Nervous & Endocrine.",
+      "difficulty": "medium"
     },
     {
       "id": 19,
@@ -226,7 +244,8 @@
         "Option D"
       ],
       "correctAnswer": 2,
-      "explanation": "This question is about Intro to Human Biology."
+      "explanation": "This question is about Intro to Human Biology.",
+      "difficulty": "easy"
     },
     {
       "id": 20,
@@ -239,7 +258,8 @@
         "Option D"
       ],
       "correctAnswer": 2,
-      "explanation": "This question is about Wellness & Prevention."
+      "explanation": "This question is about Wellness & Prevention.",
+      "difficulty": "medium"
     },
     {
       "id": 21,
@@ -252,7 +272,8 @@
         "Option D"
       ],
       "correctAnswer": 1,
-      "explanation": "This question is about Intro to Human Biology."
+      "explanation": "This question is about Intro to Human Biology.",
+      "difficulty": "hard"
     },
     {
       "id": 22,
@@ -265,15 +286,17 @@
         "Option D"
       ],
       "correctAnswer": 2,
-      "explanation": "This question is about Circulatory & Respiratory."
+      "explanation": "This question is about Circulatory & Respiratory.",
+      "difficulty": "hard"
     },
     {
       "id": 23,
       "type": "short-answer",
       "question": "Why is hygiene important?",
-      "sampleAnswer": "Sample answer goes here.",
-      "correctAnswer": "sample answer",
-      "explanation": "This short-answer question focuses on Wellness & Prevention."
+      "sampleAnswer": "Good hygiene removes harmful pathogens and reduces the transmission of infectious diseases.",
+      "correctAnswer": "Good hygiene removes harmful pathogens and reduces the transmission of infectious diseases.",
+      "explanation": "This short-answer question focuses on Wellness & Prevention.",
+      "difficulty": "easy"
     },
     {
       "id": 24,
@@ -286,7 +309,8 @@
         "Option D"
       ],
       "correctAnswer": 1,
-      "explanation": "This question is about Immune System."
+      "explanation": "This question is about Immune System.",
+      "difficulty": "easy"
     },
     {
       "id": 25,
@@ -299,7 +323,8 @@
         "Option D"
       ],
       "correctAnswer": 3,
-      "explanation": "This question is about Reproductive Health."
+      "explanation": "This question is about Reproductive Health.",
+      "difficulty": "medium"
     }
   ]
 }

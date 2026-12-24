@@ -6,202 +6,301 @@
       "id": 1,
       "type": "multiple-choice",
       "question": "What distinguishes science from belief or tradition?",
-      "options": ["It uses sacred texts", "It is based on empirical evidence and testable ideas", "It relies on majority opinion", "It values tradition"],
+      "options": [
+        "It uses sacred texts",
+        "It is based on empirical evidence and testable ideas",
+        "It relies on majority opinion",
+        "It values tradition"
+      ],
       "correctAnswer": 1,
-      "explanation": "Science emphasizes evidence, experimentation, and falsifiability, unlike belief or tradition."
+      "explanation": "Science emphasizes evidence, experimentation, and falsifiability, unlike belief or tradition.",
+      "difficulty": "medium"
     },
     {
       "id": 2,
       "type": "true-false",
       "question": "Science encourages curiosity, skepticism, and critical reasoning.",
       "correctAnswer": true,
-      "explanation": "These values help scientists continually question and refine understanding."
+      "explanation": "These values help scientists continually question and refine understanding.",
+      "difficulty": "easy"
     },
     {
       "id": 3,
       "type": "multiple-choice",
       "question": "Which is NOT a step in the scientific method?",
-      "options": ["Experiment", "Hypothesis", "Meditation", "Conclusion"],
+      "options": [
+        "Experiment",
+        "Hypothesis",
+        "Meditation",
+        "Conclusion"
+      ],
       "correctAnswer": 2,
-      "explanation": "Meditation is not a formal step in the scientific method."
+      "explanation": "Meditation is not a formal step in the scientific method.",
+      "difficulty": "easy"
     },
     {
       "id": 4,
       "type": "multiple-choice",
       "question": "What does 'controlled variable' refer to in an experiment?",
-      "options": ["The result of the experiment", "The variable you change", "The variable you measure", "The variable you keep constant"],
+      "options": [
+        "The result of the experiment",
+        "The variable you change",
+        "The variable you measure",
+        "The variable you keep constant"
+      ],
       "correctAnswer": 3,
-      "explanation": "Controlled variables are kept constant to ensure fair testing."
+      "explanation": "Controlled variables are kept constant to ensure fair testing.",
+      "difficulty": "easy"
     },
     {
       "id": 5,
       "type": "short-answer",
       "question": "In your own words, describe what makes a hypothesis testable.",
       "sampleAnswer": "A hypothesis must be specific, measurable, and allow for experimentation.",
-      "correctAnswer": "sample answer",
-      "explanation": "A good hypothesis leads to predictions that can be verified or falsified."
+      "correctAnswer": "A hypothesis must be specific, measurable, and allow for experimentation.",
+      "explanation": "A good hypothesis leads to predictions that can be verified or falsified.",
+      "difficulty": "medium"
     },
     {
       "id": 6,
       "type": "multiple-choice",
       "question": "Which branch of science studies motion and energy?",
-      "options": ["Biology", "Chemistry", "Physics", "Psychology"],
+      "options": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Psychology"
+      ],
       "correctAnswer": 2,
-      "explanation": "Physics deals with energy, force, and motion."
+      "explanation": "Physics deals with energy, force, and motion.",
+      "difficulty": "easy"
     },
     {
       "id": 7,
       "type": "multiple-choice",
       "question": "Which tool would best help a scientist show the proportion of categories in a dataset?",
-      "options": ["Line graph", "Bar graph", "Pie chart", "Scatter plot"],
+      "options": [
+        "Line graph",
+        "Bar graph",
+        "Pie chart",
+        "Scatter plot"
+      ],
       "correctAnswer": 2,
-      "explanation": "Pie charts show proportions among categories."
+      "explanation": "Pie charts show proportions among categories.",
+      "difficulty": "medium"
     },
     {
       "id": 8,
       "type": "true-false",
       "question": "The mean and median are both types of descriptive statistics.",
       "correctAnswer": true,
-      "explanation": "They help summarize central tendency in data."
+      "explanation": "They help summarize central tendency in data.",
+      "difficulty": "easy"
     },
     {
       "id": 9,
       "type": "multiple-choice",
       "question": "What is one goal of scientific communication?",
-      "options": ["To protect discoveries from others", "To obscure data with jargon", "To share findings clearly and encourage replication", "To promote personal opinion"],
+      "options": [
+        "To protect discoveries from others",
+        "To obscure data with jargon",
+        "To share findings clearly and encourage replication",
+        "To promote personal opinion"
+      ],
       "correctAnswer": 2,
-      "explanation": "Clear communication ensures trust, review, and learning."
+      "explanation": "Clear communication ensures trust, review, and learning.",
+      "difficulty": "easy"
     },
     {
       "id": 10,
       "type": "true-false",
       "question": "Peer review is a process where scientists check each other's work.",
       "correctAnswer": true,
-      "explanation": "It ensures credibility and quality control in science."
+      "explanation": "It ensures credibility and quality control in science.",
+      "difficulty": "easy"
     },
     {
       "id": 11,
       "type": "matching",
       "question": "Match the branch of science with its focus.",
       "pairs": [
-        { "left": "Geology", "right": "Earth structure" },
-        { "left": "Biology", "right": "Living organisms" },
-        { "left": "Chemistry", "right": "Matter and reactions" }
+        {
+          "left": "Geology",
+          "right": "Earth structure"
+        },
+        {
+          "left": "Biology",
+          "right": "Living organisms"
+        },
+        {
+          "left": "Chemistry",
+          "right": "Matter and reactions"
+        }
       ],
       "correctAnswer": {
         "Geology": "Earth structure",
         "Biology": "Living organisms",
         "Chemistry": "Matter and reactions"
       },
-      "explanation": "Each branch has a distinct focus in the natural world."
+      "explanation": "Each branch has a distinct focus in the natural world.",
+      "difficulty": "easy"
     },
     {
       "id": 12,
       "type": "short-answer",
       "question": "Why is reproducibility important in science?",
       "sampleAnswer": "It allows others to verify findings and ensures reliability.",
-      "correctAnswer": "sample answer",
-      "explanation": "If results can't be reproduced, they might not be valid."
+      "correctAnswer": "It allows others to verify findings and ensures reliability.",
+      "explanation": "If results can't be reproduced, they might not be valid.",
+      "difficulty": "medium"
     },
     {
       "id": 13,
       "type": "multiple-choice",
       "question": "Which ethical principle requires scientists to report their findings honestly?",
-      "options": ["Efficiency", "Respect", "Honesty", "Privacy"],
+      "options": [
+        "Efficiency",
+        "Respect",
+        "Honesty",
+        "Privacy"
+      ],
       "correctAnswer": 2,
-      "explanation": "Honesty is fundamental to ethical research."
+      "explanation": "Honesty is fundamental to ethical research.",
+      "difficulty": "easy"
     },
     {
       "id": 14,
       "type": "true-false",
       "question": "Scientists can reduce bias by using blind testing methods.",
       "correctAnswer": true,
-      "explanation": "This helps ensure results aren't influenced by expectations."
+      "explanation": "This helps ensure results aren't influenced by expectations.",
+      "difficulty": "medium"
     },
     {
       "id": 15,
       "type": "multiple-choice",
       "question": "Which is an example of a human-centered ethical concern in science?",
-      "options": ["Wearing goggles", "Falsifying results", "Hurting test subjects", "Skipping analysis"],
+      "options": [
+        "Wearing goggles",
+        "Falsifying results",
+        "Hurting test subjects",
+        "Skipping analysis"
+      ],
       "correctAnswer": 2,
-      "explanation": "Causing harm to people violates ethical standards."
+      "explanation": "Causing harm to people violates ethical standards.",
+      "difficulty": "medium"
     },
     {
       "id": 16,
       "type": "multiple-choice",
       "question": "Why do scientists wear PPE in labs?",
-      "options": ["To look professional", "To reduce risk and stay safe", "To avoid cleanup", "To complete the dress code"],
+      "options": [
+        "To look professional",
+        "To reduce risk and stay safe",
+        "To avoid cleanup",
+        "To complete the dress code"
+      ],
       "correctAnswer": 1,
-      "explanation": "PPE helps prevent accidents and protects scientists."
+      "explanation": "PPE helps prevent accidents and protects scientists.",
+      "difficulty": "easy"
     },
     {
       "id": 17,
       "type": "true-false",
       "question": "Clean-up and disposal are important for lab safety.",
       "correctAnswer": true,
-      "explanation": "Improper cleanup can lead to contamination or accidents."
+      "explanation": "Improper cleanup can lead to contamination or accidents.",
+      "difficulty": "easy"
     },
     {
       "id": 18,
       "type": "multiple-choice",
       "question": "What is the first step of the scientific method?",
-      "options": ["Hypothesis", "Experiment", "Observation", "Conclusion"],
+      "options": [
+        "Hypothesis",
+        "Experiment",
+        "Observation",
+        "Conclusion"
+      ],
       "correctAnswer": 2,
-      "explanation": "Scientific inquiry starts by observing phenomena."
+      "explanation": "Scientific inquiry starts by observing phenomena.",
+      "difficulty": "easy"
     },
     {
       "id": 19,
       "type": "multiple-choice",
       "question": "How can visuals improve scientific presentations?",
-      "options": ["By adding decoration", "By simplifying complex information", "By replacing experiments", "By avoiding text"],
+      "options": [
+        "By adding decoration",
+        "By simplifying complex information",
+        "By replacing experiments",
+        "By avoiding text"
+      ],
       "correctAnswer": 1,
-      "explanation": "Visuals clarify and communicate data effectively."
+      "explanation": "Visuals clarify and communicate data effectively.",
+      "difficulty": "medium"
     },
     {
       "id": 20,
       "type": "short-answer",
       "question": "What is the purpose of the conclusion in a lab report?",
       "sampleAnswer": "To summarize results and state whether the hypothesis was supported.",
-      "correctAnswer": "sample answer",
-      "explanation": "Conclusions interpret results in the context of the hypothesis."
+      "correctAnswer": "To summarize results and state whether the hypothesis was supported.",
+      "explanation": "Conclusions interpret results in the context of the hypothesis.",
+      "difficulty": "medium"
     },
     {
       "id": 21,
       "type": "true-false",
       "question": "The social sciences use the same scientific method as physical sciences.",
       "correctAnswer": true,
-      "explanation": "Although the subject differs, the approach remains systematic."
+      "explanation": "Although the subject differs, the approach remains systematic.",
+      "difficulty": "hard"
     },
     {
       "id": 22,
       "type": "multiple-choice",
       "question": "What can sources of error in an experiment lead to?",
-      "options": ["Better results", "Misleading conclusions", "Faster processes", "Smaller sample sizes"],
+      "options": [
+        "Better results",
+        "Misleading conclusions",
+        "Faster processes",
+        "Smaller sample sizes"
+      ],
       "correctAnswer": 1,
-      "explanation": "Errors reduce the reliability of conclusions."
+      "explanation": "Errors reduce the reliability of conclusions.",
+      "difficulty": "medium"
     },
     {
       "id": 23,
       "type": "multiple-choice",
       "question": "Which step follows experimentation in the scientific method?",
-      "options": ["Observation", "Analysis", "Hypothesis", "Repetition"],
+      "options": [
+        "Observation",
+        "Analysis",
+        "Hypothesis",
+        "Repetition"
+      ],
       "correctAnswer": 1,
-      "explanation": "Analysis helps interpret the results gathered from the experiment."
+      "explanation": "Analysis helps interpret the results gathered from the experiment.",
+      "difficulty": "easy"
     },
     {
       "id": 24,
       "type": "true-false",
       "question": "Interdisciplinary science means using more than one field to solve a problem.",
       "correctAnswer": true,
-      "explanation": "Real-world problems often require collaboration between fields."
+      "explanation": "Real-world problems often require collaboration between fields.",
+      "difficulty": "easy"
     },
     {
       "id": 25,
       "type": "short-answer",
       "question": "Give one example of how science has improved your daily life.",
       "sampleAnswer": "Vaccines, smartphones, clean water, or weather forecasting.",
-      "correctAnswer": "sample answer",
-      "explanation": "Science impacts our health, technology, and environment."
+      "correctAnswer": "Vaccines, smartphones, clean water, or weather forecasting.",
+      "explanation": "Science impacts our health, technology, and environment.",
+      "difficulty": "hard"
     }
   ]
 }

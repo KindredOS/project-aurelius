@@ -9,7 +9,16 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["climate-environment", "population-resources", "economics-inequality", "public-health", "social-systems", "risk-forecasting", "decision-ethics", "scenario-modeling"]
+    "contentBlocks": [
+      "climate-environment",
+      "population-resources",
+      "economics-inequality",
+      "public-health",
+      "social-systems",
+      "risk-forecasting",
+      "decision-ethics",
+      "scenario-modeling"
+    ]
   },
   "questions": [
     {
@@ -19,6 +28,7 @@
       "contentBlock": "climate-environment",
       "question": "How is mathematics used to study climate change?",
       "correctAnswer": "Mathematics models temperature trends, carbon emissions, sea level rise, and climate patterns using differential equations, statistics, and computational simulations to predict future scenarios and evaluate policy impacts.",
+      "sampleAnswer": "Mathematics models temperature trends, carbon emissions, sea level rise, and climate patterns using differential equations, statistics, and computational simulations to predict future scenarios and evaluate policy impacts.",
       "explanation": "Climate science relies heavily on mathematical modeling to understand complex systems and make predictions about future environmental conditions."
     },
     {
@@ -43,6 +53,7 @@
       "contentBlock": "climate-environment",
       "question": "What are feedback loops in climate models and why are they important?",
       "correctAnswer": "Feedback loops are processes where changes amplify (positive feedback) or dampen (negative feedback) themselves. Examples: melting ice reduces reflection, warming ocean waters, which accelerates melting. They're crucial because they can rapidly accelerate or slow climate change beyond initial predictions.",
+      "sampleAnswer": "Feedback loops are processes where changes amplify (positive feedback) or dampen (negative feedback) themselves. Examples: melting ice reduces reflection, warming ocean waters, which accelerates melting. They're crucial because they can rapidly accelerate or slow climate change beyond initial predictions.",
       "explanation": "Understanding feedback mechanisms is essential for accurate climate predictions and understanding tipping points in environmental systems."
     },
     {
@@ -67,6 +78,7 @@
       "contentBlock": "population-resources",
       "question": "What is carrying capacity and how does it relate to population models?",
       "correctAnswer": "Carrying capacity is the maximum population size an environment can sustain indefinitely given available resources. Logistic models incorporate this by showing population growth that slows as it approaches carrying capacity, creating an S-shaped curve.",
+      "sampleAnswer": "Carrying capacity is the maximum population size an environment can sustain indefinitely given available resources. Logistic models incorporate this by showing population growth that slows as it approaches carrying capacity, creating an S-shaped curve.",
       "explanation": "Carrying capacity is crucial for understanding sustainable population levels and resource management."
     },
     {
@@ -91,6 +103,7 @@
       "contentBlock": "economics-inequality",
       "question": "What is the Gini coefficient?",
       "correctAnswer": "The Gini coefficient is a measure of income or wealth inequality within a population, ranging from 0 (perfect equality) to 1 (perfect inequality). It quantifies how evenly or unevenly resources are distributed.",
+      "sampleAnswer": "The Gini coefficient is a measure of income or wealth inequality within a population, ranging from 0 (perfect equality) to 1 (perfect inequality). It quantifies how evenly or unevenly resources are distributed.",
       "explanation": "The Gini coefficient provides a single number summary of inequality, useful for comparing inequality across countries or over time."
     },
     {
@@ -115,6 +128,7 @@
       "contentBlock": "economics-inequality",
       "question": "How do mathematical models analyze economic systems?",
       "correctAnswer": "Economic models use equations to represent supply and demand, market equilibrium, growth rates, inflation, and trade relationships. They help predict economic outcomes, test policy scenarios, and understand complex interactions between economic variables.",
+      "sampleAnswer": "Economic models use equations to represent supply and demand, market equilibrium, growth rates, inflation, and trade relationships. They help predict economic outcomes, test policy scenarios, and understand complex interactions between economic variables.",
       "explanation": "Mathematical economics provides frameworks for understanding market behavior, policy impacts, and system-wide economic dynamics."
     },
     {
@@ -139,6 +153,7 @@
       "contentBlock": "public-health",
       "question": "How is mathematics used in epidemiology?",
       "correctAnswer": "Mathematics models disease spread using equations that track susceptible, infected, and recovered populations (SIR models). It helps predict outbreak patterns, evaluate interventions, and determine vaccination thresholds needed to prevent epidemics.",
+      "sampleAnswer": "Mathematics models disease spread using equations that track susceptible, infected, and recovered populations (SIR models). It helps predict outbreak patterns, evaluate interventions, and determine vaccination thresholds needed to prevent epidemics.",
       "explanation": "Epidemiological models are essential for public health planning, understanding disease dynamics, and evaluating intervention strategies."
     },
     {
@@ -163,6 +178,7 @@
       "contentBlock": "public-health",
       "question": "How do statistical models inform public health policy decisions?",
       "correctAnswer": "Statistical models analyze health data to identify risk factors, predict disease burden, evaluate treatment effectiveness, and estimate intervention impacts. They provide evidence-based guidance for resource allocation, screening programs, and policy priorities by quantifying costs, benefits, and tradeoffs.",
+      "sampleAnswer": "Statistical models analyze health data to identify risk factors, predict disease burden, evaluate treatment effectiveness, and estimate intervention impacts. They provide evidence-based guidance for resource allocation, screening programs, and policy priorities by quantifying costs, benefits, and tradeoffs.",
       "explanation": "Evidence-based policy relies on statistical analysis to make informed decisions that maximize public health benefits with limited resources."
     },
     {
@@ -187,6 +203,7 @@
       "contentBlock": "social-systems",
       "question": "How are network models used to understand social systems?",
       "correctAnswer": "Network models represent people as nodes and relationships as edges, revealing how information, behaviors, or diseases spread through populations. They identify influential individuals, community structures, and how network topology affects collective outcomes.",
+      "sampleAnswer": "Network models represent people as nodes and relationships as edges, revealing how information, behaviors, or diseases spread through populations. They identify influential individuals, community structures, and how network topology affects collective outcomes.",
       "explanation": "Network analysis helps understand social influence, information cascades, and the structure of social relationships."
     },
     {
@@ -211,6 +228,7 @@
       "contentBlock": "risk-forecasting",
       "question": "What is risk analysis in mathematics?",
       "correctAnswer": "Risk analysis uses probability and statistics to identify, quantify, and evaluate potential negative outcomes. It assesses the likelihood and impact of uncertain events to inform decision-making and risk management strategies.",
+      "sampleAnswer": "Risk analysis uses probability and statistics to identify, quantify, and evaluate potential negative outcomes. It assesses the likelihood and impact of uncertain events to inform decision-making and risk management strategies.",
       "explanation": "Risk analysis helps organizations and individuals make informed decisions by quantifying uncertainties and potential losses."
     },
     {
@@ -235,6 +253,7 @@
       "contentBlock": "risk-forecasting",
       "question": "How do Monte Carlo simulations help with risk assessment?",
       "correctAnswer": "Monte Carlo simulations run thousands of scenarios with random variations in key variables to generate probability distributions of outcomes. This reveals the range of possible results, identifies major risk factors, and quantifies uncertainty better than single-point estimates.",
+      "sampleAnswer": "Monte Carlo simulations run thousands of scenarios with random variations in key variables to generate probability distributions of outcomes. This reveals the range of possible results, identifies major risk factors, and quantifies uncertainty better than single-point estimates.",
       "explanation": "Monte Carlo methods handle complex uncertainties by exploring the full space of possible outcomes through repeated random sampling."
     },
     {
@@ -259,6 +278,7 @@
       "contentBlock": "decision-ethics",
       "question": "What are potential biases in mathematical models and data?",
       "correctAnswer": "Biases can enter through biased training data, flawed assumptions, selective variable choices, or measurement errors. Models can perpetuate historical discrimination, ignore marginalized groups, or optimize for metrics that harm certain populations if not carefully designed.",
+      "sampleAnswer": "Biases can enter through biased training data, flawed assumptions, selective variable choices, or measurement errors. Models can perpetuate historical discrimination, ignore marginalized groups, or optimize for metrics that harm certain populations if not carefully designed.",
       "explanation": "Recognizing bias in quantitative systems is crucial for creating fair, equitable models that serve all people."
     },
     {
@@ -283,6 +303,7 @@
       "contentBlock": "scenario-modeling",
       "question": "What is scenario modeling and why is it useful?",
       "correctAnswer": "Scenario modeling explores multiple plausible futures by changing key assumptions or variables. It helps organizations prepare for uncertainty by understanding how different conditions lead to different outcomes, enabling better strategic planning and risk management.",
+      "sampleAnswer": "Scenario modeling explores multiple plausible futures by changing key assumptions or variables. It helps organizations prepare for uncertainty by understanding how different conditions lead to different outcomes, enabling better strategic planning and risk management.",
       "explanation": "Scenario analysis acknowledges uncertainty and helps decision-makers prepare for multiple possible futures rather than relying on single predictions."
     },
     {

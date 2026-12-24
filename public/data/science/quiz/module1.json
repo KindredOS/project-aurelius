@@ -1,337 +1,378 @@
 {
-  "id": "module 1",
-  "title": "Module 1 Problem Set",
+  "id": "module1",
+  "title": "The Physical World",
+  "metadata": {
+    "subject": "science",
+    "totalQuestions": 25,
+    "difficultyDistribution": {
+      "easy": 8,
+      "medium": 11,
+      "hard": 6
+    },
+    "contentBlocks": [
+      "atoms-and-matter",
+      "forces-and-motion",
+      "forms-of-energy",
+      "systems-thinking",
+      "measurement-and-observation",
+      "materials-science",
+      "simple-machines",
+      "real-world-design-integration"
+    ]
+  },
   "questions": [
     {
       "id": 1,
       "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
+      "difficulty": "easy",
+      "contentBlock": "atoms-and-matter",
+      "question": "What distinguishes a chemical compound from a physical mixture?",
       "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+        "A compound can always be separated by hand or a magnet",
+        "A mixture has a fixed ratio of elements that never varies",
+        "A compound has different elements chemically bonded in fixed ratios, while a mixture combines substances without bonding",
+        "A mixture only exists as a gas, while a compound only exists as a solid"
+      ],
+      "correctAnswer": 2,
+      "explanation": "In a compound like water (H₂O), atoms of different elements are chemically bonded in fixed ratios; in a mixture, substances remain physically blended without forming new chemical bonds."
     },
     {
       "id": 2,
       "type": "true-false",
-      "question": "True or false: Electrons are found in the nucleus of an atom.",
+      "difficulty": "easy",
+      "contentBlock": "atoms-and-matter",
+      "question": "Changing the number of neutrons in an atom changes which chemical element that atom belongs to.",
       "correctAnswer": false,
-      "explanation": "Electrons orbit around the nucleus."
+      "explanation": "An element's identity is set by its number of protons (atomic number). Changing the neutron count produces a different isotope of the same element."
     },
     {
       "id": 3,
       "type": "short-answer",
-      "question": "Describe the difference between an element and a compound.",
-      "correctAnswer": "sample answer",
-      "explanation": "Elements are pure substances, while compounds are bonded atoms.",
-      "sampleAnswer": "Elements are made of one kind of atom; compounds are bonded atoms of different elements."
+      "difficulty": "medium",
+      "contentBlock": "atoms-and-matter",
+      "question": "How do particle motion and spacing explain why a gas fills its entire container while a liquid keeps a fixed volume?",
+      "correctAnswer": "Gas particles move rapidly and are far apart with weak attractions, so they spread to fill any container; liquid particles stay closely packed while sliding past one another, keeping a fixed volume even as they flow.",
+      "sampleAnswer": "Gas particles move rapidly and are far apart with weak attractions, so they spread to fill any container; liquid particles stay closely packed while sliding past one another, keeping a fixed volume even as they flow.",
+      "explanation": "Macroscopic states of matter reflect how closely particles are held together and how much kinetic energy they have to overcome attractions."
     },
     {
       "id": 4,
-      "type": "matching",
-      "question": "Match the form of energy with its source.",
-      "correctAnswer": {
-        "Kinetic": "Motion",
-        "Chemical": "Bonds",
-        "Thermal": "Heat"
-      },
-      "explanation": "Each form of energy has a unique origin.",
-      "pairs": [
-        {
-          "left": "Kinetic",
-          "right": "Motion"
-        },
-        {
-          "left": "Chemical",
-          "right": "Bonds"
-        },
-        {
-          "left": "Thermal",
-          "right": "Heat"
-        }
-      ]
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "forces-and-motion",
+      "question": "According to Newton's First Law, what is inertia?",
+      "options": [
+        "The upward push exerted by a solid surface on a resting object",
+        "The tendency of an object to resist changes in its state of motion",
+        "The force that slows sliding objects down on rough surfaces",
+        "The attraction between any two objects that have mass"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Inertia is an object's resistance to starting, stopping, or changing direction unless acted on by a net external force."
     },
     {
       "id": 5,
       "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
+      "difficulty": "medium",
+      "contentBlock": "forces-and-motion",
+      "question": "A 4 kg cart and an 8 kg cart are pushed with the same net force on a low-friction track. How do their accelerations compare?",
       "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+        "The 4 kg cart accelerates twice as fast as the 8 kg cart",
+        "The 8 kg cart accelerates twice as fast as the 4 kg cart",
+        "Both carts accelerate at the exact same rate because the force is equal",
+        "Neither cart accelerates unless the force exceeds 8 N"
+      ],
+      "correctAnswer": 0,
+      "explanation": "By Newton's Second Law (F = ma, or a = F/m), acceleration is inversely proportional to mass when net force is constant, so half the mass yields twice the acceleration."
     },
     {
       "id": 6,
       "type": "true-false",
-      "question": "True or false: Electrons are found in the nucleus of an atom.",
-      "correctAnswer": false,
-      "explanation": "Electrons orbit around the nucleus."
+      "difficulty": "medium",
+      "contentBlock": "forces-and-motion",
+      "question": "When a swimmer pushes water backward, the water exerts an equal force forward on the swimmer.",
+      "correctAnswer": true,
+      "explanation": "Newton's Third Law states that forces always act in equal and opposite pairs between interacting objects—the swimmer pushes the water backward, and the water pushes the swimmer forward."
     },
     {
       "id": 7,
-      "type": "short-answer",
-      "question": "Describe the difference between an element and a compound.",
-      "correctAnswer": "sample answer",
-      "explanation": "Elements are pure substances, while compounds are bonded atoms.",
-      "sampleAnswer": "Elements are made of one kind of atom; compounds are bonded atoms of different elements."
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "contentBlock": "forces-and-motion",
+      "question": "As a skydiver falls, upward air resistance increases until it equals the downward force of gravity. What happens to the skydiver's motion at that point?",
+      "options": [
+        "The skydiver stops moving in midair because the forces cancel",
+        "The skydiver continues accelerating downward at 9.8 m/s²",
+        "The skydiver immediately reverses direction and rises upward",
+        "The net force becomes zero, so the skydiver falls at a steady terminal velocity"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Balanced forces produce zero acceleration rather than zero motion; once air resistance balances weight, the skydiver maintains a constant downward speed."
     },
     {
       "id": 8,
-      "type": "matching",
-      "question": "Match the form of energy with its source.",
-      "correctAnswer": {
-        "Kinetic": "Motion",
-        "Chemical": "Bonds",
-        "Thermal": "Heat"
-      },
-      "explanation": "Each form of energy has a unique origin.",
-      "pairs": [
-        {
-          "left": "Kinetic",
-          "right": "Motion"
-        },
-        {
-          "left": "Chemical",
-          "right": "Bonds"
-        },
-        {
-          "left": "Thermal",
-          "right": "Heat"
-        }
-      ]
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "forms-of-energy",
+      "question": "Which form of energy is stored in the bonds between atoms in food, fuels, and batteries?",
+      "options": [
+        "Kinetic energy",
+        "Chemical energy",
+        "Sound energy",
+        "Radiant energy"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Chemical energy is potential energy stored in atomic bonds and released or absorbed when bonds rearrange during chemical reactions."
     },
     {
       "id": 9,
-      "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
-      "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+      "type": "matching",
+      "difficulty": "medium",
+      "contentBlock": "forms-of-energy",
+      "question": "Match each form of energy with its primary physical source or mechanism.",
+      "pairs": [
+        {
+          "left": "Kinetic energy",
+          "right": "Motion of an object"
+        },
+        {
+          "left": "Gravitational potential energy",
+          "right": "Height and mass in a gravitational field"
+        },
+        {
+          "left": "Thermal energy",
+          "right": "Random motion of particles within a substance"
+        },
+        {
+          "left": "Nuclear energy",
+          "right": "Splitting or fusing atomic nuclei"
+        }
+      ],
+      "correctAnswer": {
+        "Kinetic energy": "Motion of an object",
+        "Gravitational potential energy": "Height and mass in a gravitational field",
+        "Thermal energy": "Random motion of particles within a substance",
+        "Nuclear energy": "Splitting or fusing atomic nuclei"
+      },
+      "explanation": "Different forms of energy reflect whether energy resides in bulk motion, position in a field, microscopic particle motion, or nuclear binding."
     },
     {
       "id": 10,
-      "type": "true-false",
-      "question": "True or false: Electrons are found in the nucleus of an atom.",
-      "correctAnswer": false,
-      "explanation": "Electrons orbit around the nucleus."
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "contentBlock": "forms-of-energy",
+      "question": "A hydroelectric dam converts the gravitational potential energy of elevated water into electricity, yet the electrical energy delivered is always less than the water's initial potential energy. Why?",
+      "options": [
+        "Gravity destroys a fraction of the energy as water flows downhill",
+        "Water loses mass as it passes through the turbine blades",
+        "Some energy transforms into thermal and sound energy through friction and turbulence, so total energy is conserved even though useful output is lower",
+        "Generators only conserve energy when operating at zero electrical load"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Energy conservation holds across the whole system: no energy disappears, but unavoidable friction and resistance convert a portion into less-usable heat and sound."
     },
     {
       "id": 11,
-      "type": "short-answer",
-      "question": "Describe the difference between an element and a compound.",
-      "correctAnswer": "sample answer",
-      "explanation": "Elements are pure substances, while compounds are bonded atoms.",
-      "sampleAnswer": "Elements are made of one kind of atom; compounds are bonded atoms of different elements."
+      "type": "true-false",
+      "difficulty": "easy",
+      "contentBlock": "systems-thinking",
+      "question": "An open system exchanges matter or energy with its surroundings, whereas a closed system does not.",
+      "correctAnswer": true,
+      "explanation": "Real-world ecosystems and machines are typically open systems because energy and materials cross their boundaries, unlike idealized sealed systems."
     },
     {
       "id": 12,
-      "type": "matching",
-      "question": "Match the form of energy with its source.",
-      "correctAnswer": {
-        "Kinetic": "Motion",
-        "Chemical": "Bonds",
-        "Thermal": "Heat"
-      },
-      "explanation": "Each form of energy has a unique origin.",
-      "pairs": [
-        {
-          "left": "Kinetic",
-          "right": "Motion"
-        },
-        {
-          "left": "Chemical",
-          "right": "Bonds"
-        },
-        {
-          "left": "Thermal",
-          "right": "Heat"
-        }
-      ]
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "systems-thinking",
+      "question": "In a building's heating system, a thermostat measures indoor air temperature and switches the furnace off once the target temperature is reached. What role does that temperature signal play?",
+      "options": [
+        "Feedback that regulates the system's next action",
+        "An external boundary that isolates the building from weather",
+        "A structural material property of the furnace",
+        "A one-way output that cannot influence future inputs"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Feedback loops compare a system's current output against a goal and adjust the process accordingly to stabilize behavior."
     },
     {
       "id": 13,
-      "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
-      "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+      "type": "short-answer",
+      "difficulty": "medium",
+      "contentBlock": "systems-thinking",
+      "question": "Why is defining clear system boundaries important before analyzing a complex process such as an urban transit network?",
+      "correctAnswer": "Clear boundaries specify which components and interactions are inside the analysis and which count as external inputs or outputs, preventing overlooked variables or distorted conclusions.",
+      "sampleAnswer": "Clear boundaries specify which components and interactions are inside the analysis and which count as external inputs or outputs, preventing overlooked variables or distorted conclusions.",
+      "explanation": "Where you draw the system boundary determines what flows you measure, model, and hold accountable when evaluating performance."
     },
     {
       "id": 14,
-      "type": "true-false",
-      "question": "True or false: Electrons are found in the nucleus of an atom.",
-      "correctAnswer": false,
-      "explanation": "Electrons orbit around the nucleus."
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "measurement-and-observation",
+      "question": "Which SI unit is the international standard for measuring mass?",
+      "options": [
+        "Meter",
+        "Liter",
+        "Newton",
+        "Kilogram"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The kilogram (kg) is the SI base unit for mass, whereas the newton measures force/weight, the meter measures length, and the liter measures volume."
     },
     {
       "id": 15,
-      "type": "short-answer",
-      "question": "Describe the difference between an element and a compound.",
-      "correctAnswer": "sample answer",
-      "explanation": "Elements are pure substances, while compounds are bonded atoms.",
-      "sampleAnswer": "Elements are made of one kind of atom; compounds are bonded atoms of different elements."
+      "type": "true-false",
+      "difficulty": "medium",
+      "contentBlock": "measurement-and-observation",
+      "question": "Repeated balance readings of 9.21 g, 9.20 g, and 9.21 g for a standard mass known to be 10.00 g are precise even though they are not accurate.",
+      "correctAnswer": true,
+      "explanation": "Precision describes how tightly repeated measurements agree with one another, while accuracy describes how close measurements are to the true value."
     },
     {
       "id": 16,
-      "type": "matching",
-      "question": "Match the form of energy with its source.",
-      "correctAnswer": {
-        "Kinetic": "Motion",
-        "Chemical": "Bonds",
-        "Thermal": "Heat"
-      },
-      "explanation": "Each form of energy has a unique origin.",
-      "pairs": [
-        {
-          "left": "Kinetic",
-          "right": "Motion"
-        },
-        {
-          "left": "Chemical",
-          "right": "Bonds"
-        },
-        {
-          "left": "Thermal",
-          "right": "Heat"
-        }
-      ]
+      "type": "short-answer",
+      "difficulty": "medium",
+      "contentBlock": "measurement-and-observation",
+      "question": "How can you measure the volume of an irregularly shaped stone using only a graduated cylinder and water?",
+      "correctAnswer": "Record the initial water level in the cylinder, gently submerge the stone completely, record the new water level, and subtract the initial volume from the final volume.",
+      "sampleAnswer": "Record the initial water level in the cylinder, gently submerge the stone completely, record the new water level, and subtract the initial volume from the final volume.",
+      "explanation": "By water displacement, an object submerged in water pushes aside a volume of water equal to its own volume."
     },
     {
       "id": 17,
-      "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
-      "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+      "type": "matching",
+      "difficulty": "easy",
+      "contentBlock": "materials-science",
+      "question": "Match each class of material with its characteristic properties and common use.",
+      "pairs": [
+        {
+          "left": "Metals",
+          "right": "Conductive and malleable; used in wiring and structural frames"
+        },
+        {
+          "left": "Ceramics",
+          "right": "Heat-resistant and brittle; used in kiln tiles and cookware"
+        },
+        {
+          "left": "Plastics (Polymers)",
+          "right": "Lightweight and moldable; used in packaging and cable insulation"
+        },
+        {
+          "left": "Composites",
+          "right": "Blended materials combining strengths; used in aircraft and helmets"
+        }
+      ],
+      "correctAnswer": {
+        "Metals": "Conductive and malleable; used in wiring and structural frames",
+        "Ceramics": "Heat-resistant and brittle; used in kiln tiles and cookware",
+        "Plastics (Polymers)": "Lightweight and moldable; used in packaging and cable insulation",
+        "Composites": "Blended materials combining strengths; used in aircraft and helmets"
+      },
+      "explanation": "Material selection matches microscopic bonding and structure—metallic, ceramic, polymeric, or composite—to the mechanical, thermal, or electrical demands of a job."
     },
     {
       "id": 18,
       "type": "true-false",
-      "question": "True or false: Electrons are found in the nucleus of an atom.",
+      "difficulty": "medium",
+      "contentBlock": "materials-science",
+      "question": "Ceramics are commonly used as the conductive core of household electrical wires because they carry current better than copper.",
       "correctAnswer": false,
-      "explanation": "Electrons orbit around the nucleus."
+      "explanation": "Ceramics are electrical and thermal insulators, not conductors; metals like copper are used as wire cores while polymers or ceramics serve as insulating barriers."
     },
     {
       "id": 19,
-      "type": "short-answer",
-      "question": "Describe the difference between an element and a compound.",
-      "correctAnswer": "sample answer",
-      "explanation": "Elements are pure substances, while compounds are bonded atoms.",
-      "sampleAnswer": "Elements are made of one kind of atom; compounds are bonded atoms of different elements."
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "contentBlock": "materials-science",
+      "question": "A racing bicycle frame must resist bending under pedaling loads while staying as light as possible. Which material choice best resolves this design tradeoff?",
+      "options": [
+        "Pure cast iron, because high density guarantees stiffness",
+        "Unreinforced soft rubber, because flexibility absorbs all road bumps",
+        "A carbon-fiber composite, which embeds high-strength fibers in a light resin matrix for high stiffness-to-weight ratio",
+        "Solid ceramic tubing, because ceramics never crack under sudden impacts"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Composites combine strong reinforcing fibers with a lightweight matrix to achieve high strength and stiffness at a fraction of the mass of dense metals."
     },
     {
       "id": 20,
-      "type": "matching",
-      "question": "Match the form of energy with its source.",
-      "correctAnswer": {
-        "Kinetic": "Motion",
-        "Chemical": "Bonds",
-        "Thermal": "Heat"
-      },
-      "explanation": "Each form of energy has a unique origin.",
-      "pairs": [
-        {
-          "left": "Kinetic",
-          "right": "Motion"
-        },
-        {
-          "left": "Chemical",
-          "right": "Bonds"
-        },
-        {
-          "left": "Thermal",
-          "right": "Heat"
-        }
-      ]
+      "type": "multiple-choice",
+      "difficulty": "easy",
+      "contentBlock": "simple-machines",
+      "question": "Which simple machine consists of an inclined plane wrapped spirally around a central cylinder?",
+      "options": [
+        "Lever",
+        "Screw",
+        "Wedge",
+        "Pulley"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A screw converts rotational force into linear motion by wrapping an inclined plane around a shaft, making it effective for fastening and lifting."
     },
     {
       "id": 21,
       "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
+      "difficulty": "medium",
+      "contentBlock": "simple-machines",
+      "question": "How does pushing a heavy crate up an inclined plane make the task easier than lifting it straight up onto a truck bed?",
       "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+        "It lowers the required input force by spreading the elevation gain over a longer distance",
+        "It eliminates Earth's gravitational pull on the crate",
+        "It reduces the crate's mass while it rests on the ramp",
+        "It increases sliding friction so the crate cannot move backward"
+      ],
+      "correctAnswer": 0,
+      "explanation": "An inclined plane trades increased distance for reduced force, allowing the same vertical rise with less instantaneous effort."
     },
     {
       "id": 22,
       "type": "true-false",
-      "question": "True or false: Electrons are found in the nucleus of an atom.",
+      "difficulty": "hard",
+      "contentBlock": "simple-machines",
+      "question": "A simple machine with a high mechanical advantage reduces the total amount of work required to raise a load, even if friction is ignored.",
       "correctAnswer": false,
-      "explanation": "Electrons orbit around the nucleus."
+      "explanation": "In an ideal frictionless machine, input work equals output work (force × distance); mechanical advantage reduces required force only by increasing the distance over which that force acts."
     },
     {
       "id": 23,
-      "type": "short-answer",
-      "question": "Describe the difference between an element and a compound.",
-      "correctAnswer": "sample answer",
-      "explanation": "Elements are pure substances, while compounds are bonded atoms.",
-      "sampleAnswer": "Elements are made of one kind of atom; compounds are bonded atoms of different elements."
+      "type": "multiple-choice",
+      "difficulty": "medium",
+      "contentBlock": "real-world-design-integration",
+      "question": "Why do engineers build and test prototypes before manufacturing a final bridge, turbine, or medical device?",
+      "options": [
+        "To skip calculating forces and material limits altogether",
+        "To guarantee that no further improvements will ever be needed",
+        "To avoid writing specifications or consulting users",
+        "To reveal failure modes under realistic conditions and refine the design iteratively"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Prototyping exposes unexpected interactions between forces, materials, and users early, enabling safe, cost-effective iteration."
     },
     {
       "id": 24,
-      "type": "matching",
-      "question": "Match the form of energy with its source.",
-      "correctAnswer": {
-        "Kinetic": "Motion",
-        "Chemical": "Bonds",
-        "Thermal": "Heat"
-      },
-      "explanation": "Each form of energy has a unique origin.",
-      "pairs": [
-        {
-          "left": "Kinetic",
-          "right": "Motion"
-        },
-        {
-          "left": "Chemical",
-          "right": "Bonds"
-        },
-        {
-          "left": "Thermal",
-          "right": "Heat"
-        }
-      ]
+      "type": "multiple-choice",
+      "difficulty": "hard",
+      "contentBlock": "real-world-design-integration",
+      "question": "Modern wind turbines pair composite blades, tall support towers, and electromagnetic generators. How does this design integrate multiple principles from the physical world?",
+      "options": [
+        "It stores wind directly as chemical bonds inside steel towers",
+        "It selects lightweight high-strength materials to withstand aerodynamic forces while converting wind's kinetic energy into electrical energy",
+        "It relies on closed-system insulation to prevent air from touching the blades",
+        "It uses single fixed pulleys to multiply the mass of moving air"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Wind turbines unite materials science (composite blades), mechanics (aerodynamic lift and structural loads), and energy transformation (kinetic energy to electricity)."
     },
     {
       "id": 25,
-      "type": "multiple-choice",
-      "question": "What is matter made of?",
-      "correctAnswer": 0,
-      "explanation": "All matter is composed of atoms.",
-      "options": [
-        "Atoms",
-        "Light",
-        "Sound",
-        "Energy"
-      ]
+      "type": "short-answer",
+      "difficulty": "hard",
+      "contentBlock": "real-world-design-integration",
+      "question": "An engineering team is designing a prosthetic hand capable of picking up an egg without cracking it while also lifting a heavy bag. Identify two physical or materials principles they must balance in their design.",
+      "correctAnswer": "They must balance force control and feedback (using sensors and variable grip force so fragile objects are not crushed) with material strength and friction (lightweight, durable structural materials paired with high-friction grip pads so heavy objects do not slip).",
+      "sampleAnswer": "They must balance force control and feedback (using sensors and variable grip force so fragile objects are not crushed) with material strength and friction (lightweight, durable structural materials paired with high-friction grip pads so heavy objects do not slip).",
+      "explanation": "Real-world design requires integrating feedback control, surface friction, mechanical advantage, and material strength-to-weight tradeoffs simultaneously."
     }
   ]
 }

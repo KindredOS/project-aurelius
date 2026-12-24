@@ -13,22 +13,25 @@
         "Culture is about beliefs; society is about structure",
         "Society means tradition",
         "Culture means language"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 2,
       "type": "true-false",
       "question": "Belief systems can unify or divide societies.",
       "correctAnswer": true,
-      "explanation": "Belief systems shape ethics and laws but can also cause conflict when they differ."
+      "explanation": "Belief systems shape ethics and laws but can also cause conflict when they differ.",
+      "difficulty": "easy"
     },
     {
       "id": 3,
       "type": "short-answer",
       "question": "Why is understanding economic scarcity important?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "Because it helps us make smart choices about limited resources.",
       "explanation": "Scarcity forces us to make choices; understanding it helps allocate resources effectively.",
-      "sampleAnswer": "Because it helps us make smart choices about limited resources."
+      "sampleAnswer": "Because it helps us make smart choices about limited resources.",
+      "difficulty": "medium"
     },
     {
       "id": 4,
@@ -41,14 +44,16 @@
         "The best choice available",
         "The next best alternative given up",
         "What someone else pays"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 5,
       "type": "true-false",
       "question": "A mixed economy blends market and command systems.",
       "correctAnswer": true,
-      "explanation": "Mixed economies combine private decision-making with some government control."
+      "explanation": "Mixed economies combine private decision-making with some government control.",
+      "difficulty": "easy"
     },
     {
       "id": 6,
@@ -61,15 +66,17 @@
         "Fairness and accountability",
         "Quick results",
         "Ignoring feedback"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 7,
       "type": "short-answer",
       "question": "What makes an ethical decision fair?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "A fair decision considers impact and treats everyone justly.",
       "explanation": "Considering consequences and acting with fairness for all stakeholders.",
-      "sampleAnswer": "A fair decision considers impact and treats everyone justly."
+      "sampleAnswer": "A fair decision considers impact and treats everyone justly.",
+      "difficulty": "hard"
     },
     {
       "id": 8,
@@ -82,14 +89,16 @@
         "It always leads to bad choices",
         "It can shape decisions positively or negatively",
         "Only adults are affected"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 9,
       "type": "true-false",
       "question": "Group identity can influence how we see ourselves and others.",
       "correctAnswer": true,
-      "explanation": "Belonging to a group shapes self-perception and inclusion."
+      "explanation": "Belonging to a group shapes self-perception and inclusion.",
+      "difficulty": "easy"
     },
     {
       "id": 10,
@@ -102,22 +111,25 @@
         "Frontal lobe",
         "Spinal cord",
         "Heart"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 11,
       "type": "short-answer",
       "question": "How do emotions affect our relationships?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "They influence how we connect with people and handle conflicts.",
       "explanation": "Emotions guide how we respond to others, shaping bonds and behavior.",
-      "sampleAnswer": "They influence how we connect with people and handle conflicts."
+      "sampleAnswer": "They influence how we connect with people and handle conflicts.",
+      "difficulty": "medium"
     },
     {
       "id": 12,
       "type": "true-false",
       "question": "Habits form through repetition and social feedback.",
       "correctAnswer": true,
-      "explanation": "Repeated actions become habits, and social cues can reinforce them."
+      "explanation": "Repeated actions become habits, and social cues can reinforce them.",
+      "difficulty": "easy"
     },
     {
       "id": 13,
@@ -130,22 +142,25 @@
         "Brain function",
         "Laws and governance",
         "Cultural norms"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 14,
       "type": "short-answer",
       "question": "Why is civic participation important in a democracy?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "To help shape fair laws and represent different voices.",
       "explanation": "It allows people to influence decisions and hold leaders accountable.",
-      "sampleAnswer": "To help shape fair laws and represent different voices."
+      "sampleAnswer": "To help shape fair laws and represent different voices.",
+      "difficulty": "medium"
     },
     {
       "id": 15,
       "type": "true-false",
       "question": "Human rights include freedom of speech and equality.",
       "correctAnswer": true,
-      "explanation": "Rights like speech and equality are essential to protecting dignity and justice."
+      "explanation": "Rights like speech and equality are essential to protecting dignity and justice.",
+      "difficulty": "easy"
     },
     {
       "id": 16,
@@ -158,22 +173,25 @@
         "Enforce power only",
         "Ensure fairness and order",
         "Divide people"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 17,
       "type": "short-answer",
-      "question": "What\u2019s the difference between equality and equity?",
-      "correctAnswer": "sample answer",
+      "question": "What’s the difference between equality and equity?",
+      "correctAnswer": "Equality means same treatment; equity means fair support based on needs.",
       "explanation": "Equality gives everyone the same thing; equity adjusts to meet different needs.",
-      "sampleAnswer": "Equality means same treatment; equity means fair support based on needs."
+      "sampleAnswer": "Equality means same treatment; equity means fair support based on needs.",
+      "difficulty": "medium"
     },
     {
       "id": 18,
       "type": "true-false",
       "question": "Bias can be unconscious and affect fairness.",
       "correctAnswer": true,
-      "explanation": "Bias can shape decisions in ways people may not notice."
+      "explanation": "Bias can shape decisions in ways people may not notice.",
+      "difficulty": "easy"
     },
     {
       "id": 19,
@@ -186,7 +204,8 @@
         "Malls",
         "Restaurants",
         "Theme parks"
-      ]
+      ],
+      "difficulty": "easy"
     },
     {
       "id": 20,
@@ -199,22 +218,25 @@
         "It spreads and shapes cultural values",
         "Only entertains",
         "Only reflects reality"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 21,
       "type": "true-false",
       "question": "Culture is passed down through language, media, and storytelling.",
       "correctAnswer": true,
-      "explanation": "These channels help preserve and transmit cultural knowledge."
+      "explanation": "These channels help preserve and transmit cultural knowledge.",
+      "difficulty": "easy"
     },
     {
       "id": 22,
       "type": "short-answer",
       "question": "Why is it important to respect cultural differences?",
-      "correctAnswer": "sample answer",
+      "correctAnswer": "It helps avoid misunderstanding and supports peaceful society.",
       "explanation": "Respecting other cultures promotes inclusion and global cooperation.",
-      "sampleAnswer": "It helps avoid misunderstanding and supports peaceful society."
+      "sampleAnswer": "It helps avoid misunderstanding and supports peaceful society.",
+      "difficulty": "medium"
     },
     {
       "id": 23,
@@ -227,22 +249,25 @@
         "Reduces connection",
         "Links people and resources worldwide",
         "Keeps prices high"
-      ]
+      ],
+      "difficulty": "medium"
     },
     {
       "id": 24,
       "type": "true-false",
       "question": "AI can improve lives but must be designed ethically.",
       "correctAnswer": true,
-      "explanation": "Designing AI with fairness helps avoid harm and support society."
+      "explanation": "Designing AI with fairness helps avoid harm and support society.",
+      "difficulty": "easy"
     },
     {
       "id": 25,
       "type": "short-answer",
       "question": "What future would you like to help build, and why?",
-      "correctAnswer": "sample answer",
-      "explanation": "A fair, sustainable, inclusive world\u2014built through thoughtful choices and innovation.",
-      "sampleAnswer": "One that is fair and sustainable, where everyone has opportunity."
+      "correctAnswer": "One that is fair and sustainable, where everyone has opportunity.",
+      "explanation": "A fair, sustainable, inclusive world—built through thoughtful choices and innovation.",
+      "sampleAnswer": "One that is fair and sustainable, where everyone has opportunity.",
+      "difficulty": "hard"
     }
   ]
 }

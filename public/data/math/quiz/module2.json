@@ -9,7 +9,15 @@
       "medium": 12,
       "hard": 5
     },
-    "contentBlocks": ["intro-patterns", "linear-functions", "function-notation", "inequalities", "multiple-representations", "real-world-interpretation", "steam-skills"]
+    "contentBlocks": [
+      "intro-patterns",
+      "linear-functions",
+      "function-notation",
+      "inequalities",
+      "multiple-representations",
+      "real-world-interpretation",
+      "steam-skills"
+    ]
   },
   "questions": [
     {
@@ -34,6 +42,7 @@
       "contentBlock": "intro-patterns",
       "question": "How can you identify a pattern in a sequence of numbers?",
       "correctAnswer": "Look for consistent changes or rules between consecutive terms, such as adding the same number, multiplying by a constant, or following a more complex pattern like adding consecutive odd numbers.",
+      "sampleAnswer": "Look for consistent changes or rules between consecutive terms, such as adding the same number, multiplying by a constant, or following a more complex pattern like adding consecutive odd numbers.",
       "explanation": "Pattern recognition involves finding the rule or operation that generates each term from previous ones."
     },
     {
@@ -58,6 +67,7 @@
       "contentBlock": "linear-functions",
       "question": "What makes a function linear?",
       "correctAnswer": "A function is linear when it has a constant rate of change and can be written in the form y = mx + b, where m is the slope and b is the y-intercept. Its graph is always a straight line.",
+      "sampleAnswer": "A function is linear when it has a constant rate of change and can be written in the form y = mx + b, where m is the slope and b is the y-intercept. Its graph is always a straight line.",
       "explanation": "Linearity means the relationship between variables changes at a constant rate, creating a straight-line graph."
     },
     {
@@ -82,6 +92,7 @@
       "contentBlock": "linear-functions",
       "question": "How do you find the slope between two points (x₁, y₁) and (x₂, y₂)?",
       "correctAnswer": "Use the slope formula: m = (y₂ - y₁)/(x₂ - x₁), which calculates the change in y divided by the change in x, or rise over run.",
+      "sampleAnswer": "Use the slope formula: m = (y₂ - y₁)/(x₂ - x₁), which calculates the change in y divided by the change in x, or rise over run.",
       "explanation": "The slope formula quantifies the rate of change between any two points on a line."
     },
     {
@@ -106,6 +117,7 @@
       "contentBlock": "function-notation",
       "question": "What does f(x) mean in function notation?",
       "correctAnswer": "f(x) represents the output value of function f for a given input x. It's read as 'f of x' and shows the dependent variable's value based on the independent variable x.",
+      "sampleAnswer": "f(x) represents the output value of function f for a given input x. It's read as 'f of x' and shows the dependent variable's value based on the independent variable x.",
       "explanation": "Function notation provides a clear way to express the relationship between inputs and outputs."
     },
     {
@@ -130,6 +142,7 @@
       "contentBlock": "function-notation",
       "question": "What is the difference between independent and dependent variables?",
       "correctAnswer": "The independent variable is the input that you control or choose (usually x), while the dependent variable is the output that depends on the independent variable (usually y or f(x)).",
+      "sampleAnswer": "The independent variable is the input that you control or choose (usually x), while the dependent variable is the output that depends on the independent variable (usually y or f(x)).",
       "explanation": "Understanding variable roles is crucial for interpreting functions and their real-world applications."
     },
     {
@@ -154,6 +167,7 @@
       "contentBlock": "inequalities",
       "question": "How do you graph an inequality like x > 3 on a number line?",
       "correctAnswer": "Use an open circle at 3 to show 3 is not included, then shade or draw an arrow to the right to show all numbers greater than 3 are solutions.",
+      "sampleAnswer": "Use an open circle at 3 to show 3 is not included, then shade or draw an arrow to the right to show all numbers greater than 3 are solutions.",
       "explanation": "Open circles indicate strict inequalities (> or <), while closed circles indicate inclusive inequalities (≥ or ≤)."
     },
     {
@@ -178,6 +192,7 @@
       "contentBlock": "inequalities",
       "question": "What happens when you multiply or divide both sides of an inequality by a negative number?",
       "correctAnswer": "You must reverse the inequality symbol. For example, if -2x > 6, dividing by -2 gives x < -3, flipping the > to <.",
+      "sampleAnswer": "You must reverse the inequality symbol. For example, if -2x > 6, dividing by -2 gives x < -3, flipping the > to <.",
       "explanation": "This rule maintains the truth of the inequality and is essential for solving inequalities correctly."
     },
     {
@@ -202,6 +217,7 @@
       "contentBlock": "multiple-representations",
       "question": "Why is it useful to represent the same relationship in multiple ways?",
       "correctAnswer": "Different representations highlight different features: tables show specific values, graphs show visual patterns and trends, equations show the exact mathematical rule, and words explain the context and meaning.",
+      "sampleAnswer": "Different representations highlight different features: tables show specific values, graphs show visual patterns and trends, equations show the exact mathematical rule, and words explain the context and meaning.",
       "explanation": "Using multiple representations deepens understanding and allows you to choose the best tool for each situation."
     },
     {
@@ -226,6 +242,7 @@
       "contentBlock": "real-world-interpretation",
       "question": "What does the slope represent in a real-world distance-time graph?",
       "correctAnswer": "The slope represents speed or velocity - how fast distance changes over time. A steeper slope means faster movement, while a horizontal line means no movement.",
+      "sampleAnswer": "The slope represents speed or velocity - how fast distance changes over time. A steeper slope means faster movement, while a horizontal line means no movement.",
       "explanation": "In context, slope always represents a rate of change connecting the two quantities being graphed."
     },
     {
@@ -250,6 +267,7 @@
       "contentBlock": "real-world-interpretation",
       "question": "How can you interpret the y-intercept in a real-world problem?",
       "correctAnswer": "The y-intercept represents the starting value or initial amount before any changes occur - such as a flat fee, starting balance, or initial measurement when the independent variable is zero.",
+      "sampleAnswer": "The y-intercept represents the starting value or initial amount before any changes occur - such as a flat fee, starting balance, or initial measurement when the independent variable is zero.",
       "explanation": "Understanding the y-intercept in context helps make sense of what happens at the beginning of a situation."
     },
     {
@@ -283,6 +301,7 @@
       "contentBlock": "steam-skills",
       "question": "How do engineers use linear functions in their work?",
       "correctAnswer": "Engineers use linear functions to model relationships like force and displacement, cost and materials, load and stress, or to make predictions and optimize designs based on constant rates of change.",
+      "sampleAnswer": "Engineers use linear functions to model relationships like force and displacement, cost and materials, load and stress, or to make predictions and optimize designs based on constant rates of change.",
       "explanation": "Linear modeling is essential in engineering for design, analysis, and optimization of systems."
     },
     {
@@ -307,6 +326,7 @@
       "contentBlock": "steam-skills",
       "question": "Give an example of how patterns and functions are used in technology or computer science.",
       "correctAnswer": "Patterns and functions are used in algorithms, coding loops, data structures, machine learning models, graphics rendering, and game physics. For example, linear functions model screen coordinates or calculate game character movement.",
+      "sampleAnswer": "Patterns and functions are used in algorithms, coding loops, data structures, machine learning models, graphics rendering, and game physics. For example, linear functions model screen coordinates or calculate game character movement.",
       "explanation": "Computational thinking relies heavily on recognizing patterns and defining functional relationships in code."
     }
   ]
